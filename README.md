@@ -6,6 +6,8 @@ Ejecute `python server.py` desde esta carpeta y abra la URL local que imprime. E
 
 Para regenerar métricas y seis escenarios: `python results/generate.py`. Para las pruebas: `python -m unittest discover -s tests -v`. Los CSV y JSON resultantes están en `results/`.
 
+Para reproducir la curva teórica de Adler: `python p2_atlas/adler_reference.py`. El reporte PDF se genera con `python docs/build_report.py` (requiere `reportlab`) y también se entrega ya compilado en `docs/REPORTE_TECNICO_MIRA_E17.pdf`.
+
 `legado/` conserva sin modificaciones los archivos del Atlas v0.4. No se ejecutó MATLAB ni Simulink en este equipo.
 
 ## Procedencia y límites
@@ -28,7 +30,7 @@ Las pérdidas por gases y lluvia del prototipo son coeficientes ilustrativos tom
 
 1. Obtener `mediciones.xlsx` original y verificar procedencia.
 2. Ejecutar MATLAB/Simulink en un entorno con licencia, guardar versión, comandos y salidas.
-3. Comparar v0/v1 bajo entradas comunes y medir 20 tiempos por versión.
+3. Completar la comparación funcional de v0/v1 y verificar cada lámina del Atlas por dos vías. Los tiempos de 20 ejecuciones por versión ya están en `results/metricas.json`; las tareas medidas son distintas.
 4. Realizar prueba cruzada real con E05 y completar acta.
 
 
