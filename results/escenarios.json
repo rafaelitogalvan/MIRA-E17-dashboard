@@ -1,0 +1,122 @@
+{
+  "nominal": {
+    "parameters": {
+      "frequency_hz": 300000000000.0,
+      "speed_m_s": 3.0,
+      "offset_m": 100.0,
+      "gain_rad_s": 100,
+      "residual_fraction": 1.0,
+      "tx_dbm": 20.0,
+      "gains_db": 60.0,
+      "sensitivity_dbm": -70.0,
+      "gas_db_km": 10.5,
+      "rain_db_km": 0.0,
+      "obstacle_db": 0.0,
+      "duration_s": 1,
+      "step_s": 0.001
+    },
+    "source": "Escenario ilustrativo MIRA; no es medición",
+    "csv": "results/nominal.csv",
+    "min_margin_db": 26.955412397488956
+  },
+  "alta_movilidad": {
+    "parameters": {
+      "frequency_hz": 300000000000.0,
+      "speed_m_s": 15,
+      "offset_m": 100.0,
+      "gain_rad_s": 100,
+      "residual_fraction": 1.0,
+      "tx_dbm": 20.0,
+      "gains_db": 60.0,
+      "sensitivity_dbm": -70.0,
+      "gas_db_km": 10.5,
+      "rain_db_km": 0.0,
+      "obstacle_db": 0.0,
+      "duration_s": 1,
+      "step_s": 0.001
+    },
+    "source": "Escenario ilustrativo MIRA; no es medición",
+    "csv": "results/alta_movilidad.csv",
+    "min_margin_db": 26.851411725081363
+  },
+  "potencia_insuficiente": {
+    "parameters": {
+      "frequency_hz": 300000000000.0,
+      "speed_m_s": 3.0,
+      "offset_m": 100.0,
+      "gain_rad_s": 100,
+      "residual_fraction": 1.0,
+      "tx_dbm": -30,
+      "gains_db": 60.0,
+      "sensitivity_dbm": -70.0,
+      "gas_db_km": 10.5,
+      "rain_db_km": 0.0,
+      "obstacle_db": 0.0,
+      "duration_s": 1,
+      "step_s": 0.001
+    },
+    "source": "Escenario ilustrativo MIRA; no es medición",
+    "csv": "results/potencia_insuficiente.csv",
+    "min_margin_db": -23.044587602511044
+  },
+  "bloqueo": {
+    "parameters": {
+      "frequency_hz": 300000000000.0,
+      "speed_m_s": 3.0,
+      "offset_m": 100.0,
+      "gain_rad_s": 100,
+      "residual_fraction": 1.0,
+      "tx_dbm": 20.0,
+      "gains_db": 60.0,
+      "sensitivity_dbm": -70.0,
+      "gas_db_km": 10.5,
+      "rain_db_km": 0.0,
+      "obstacle_db": 30,
+      "duration_s": 1,
+      "step_s": 0.001
+    },
+    "source": "Escenario ilustrativo MIRA; no es medición",
+    "csv": "results/bloqueo.csv",
+    "min_margin_db": -3.044587602511058
+  },
+  "lluvia_intensa_supuesta": {
+    "parameters": {
+      "frequency_hz": 300000000000.0,
+      "speed_m_s": 3.0,
+      "offset_m": 100.0,
+      "gain_rad_s": 100,
+      "residual_fraction": 1.0,
+      "tx_dbm": 20.0,
+      "gains_db": 60.0,
+      "sensitivity_dbm": -70.0,
+      "gas_db_km": 10.5,
+      "rain_db_km": 25,
+      "obstacle_db": 0.0,
+      "duration_s": 1,
+      "step_s": 0.001
+    },
+    "source": "Escenario ilustrativo MIRA; no es medición",
+    "csv": "results/lluvia_intensa_supuesta.csv",
+    "min_margin_db": 24.45428765050012
+  },
+  "perdida_umbral_estatico": {
+    "parameters": {
+      "frequency_hz": 300000000000.0,
+      "speed_m_s": 3.0,
+      "offset_m": 100.0,
+      "gain_rad_s": 100,
+      "residual_fraction": 1.0,
+      "tx_dbm": 20.0,
+      "gains_db": 60.0,
+      "sensitivity_dbm": -70.0,
+      "gas_db_km": 10.5,
+      "rain_db_km": 0.0,
+      "obstacle_db": 0.0,
+      "duration_s": 1,
+      "step_s": 0.001
+    },
+    "source": "Escenario ilustrativo MIRA; no es medición",
+    "csv": "results/perdida_umbral_estatico.csv",
+    "min_margin_db": 26.955412397488956
+  }
+}
