@@ -4,6 +4,8 @@ Pregunta Faro: ¿Cómo podemos modelar y simular un radioenlace móvil de alta f
 
 Abra `dashboard/index.html` en un navegador. El tablero es un prototipo P3 local, calculado en JavaScript, con versiones v0 y v1 y un contraste analítico de Adler. El caso ilustrativo es 300 GHz. No constituye validación con mediciones de Santa Marta.
 
+Para regenerar métricas y seis escenarios: `python results/generate.py`. Para las pruebas: `python -m unittest discover -s tests -v`. Los CSV y JSON resultantes están en `results/`. El tablero visual aún no lee el motor Python; ambos deben integrarse antes de usarlo como producto final.
+
 `legado/` conserva sin modificaciones los archivos del Atlas v0.4. No se ejecutó MATLAB ni Simulink en este equipo.
 
 ## Procedencia y límites
