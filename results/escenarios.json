@@ -104,7 +104,7 @@
       "frequency_hz": 300000000000.0,
       "speed_m_s": 3.0,
       "offset_m": 100.0,
-      "gain_rad_s": 100,
+      "gain_rad_s": 1,
       "residual_fraction": 1.0,
       "tx_dbm": 20.0,
       "gains_db": 60.0,
