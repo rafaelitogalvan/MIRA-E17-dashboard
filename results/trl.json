@@ -1,0 +1,10 @@
+{
+  "nivel_actual": "TRL 3 preliminar",
+  "sustento": ["legado/matlab/E17_atlas.m", "tests/test_core.py", "results/metricas.json"],
+  "limite": "Falta cerrar verificación analítica-numérica de cada lámina y validar la procedencia experimental",
+  "hitos": [
+    {"nivel": 4, "fecha_propuesta": "2026-12-22", "entregable": "Atlas y tablero con verificación cruzada y datos trazables", "criterio": "Pruebas MATLAB-Simulink-ode45 reproducidas y fuente de mediciones cotejada", "riesgo": "No recuperar mediciones.xlsx", "recurso": "MATLAB, Simulink y fuente original"},
+    {"nivel": 5, "fecha_propuesta": "Por definir tras campaña", "entregable": "Contraste con mediciones del caso Santa Marta", "criterio": "Error medido en conjunto independiente y calibración documentada", "riesgo": "Ausencia de campaña experimental", "recurso": "Instrumentación y equipo de medición"}
+  ]
+}
+
