@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from p1_modelo.core import Params, simulate, summarize_service
+from p1_modelo.versions import REGISTRY, comparable_outputs
 
 ROOT = Path(__file__).parent
 ALLOWED = {field.name for field in fields(Params)}
@@ -32,6 +33,8 @@ class Handler(BaseHTTPRequestHandler):
             self.respond(200, {"status": "ok", "model": "MIRA v1"})
         elif self.path == "/api/evidence":
             self.respond(200, {key: json.loads((ROOT / "results" / f"{key}.json").read_text(encoding="utf-8")) for key in ("metricas", "trl", "escenarios")})
+        elif self.path == "/api/versions":
+            self.respond(200, {"registry": REGISTRY, "comparable_v0_v1": comparable_outputs("v0", "v1")})
         else:
             self.respond(404, {"error": "Ruta desconocida"})
 
