@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T21:46:51.851912+00:00",
+  "generated_at": "2026-12-17T21:55:44.256403+00:00",
   "machine": "Windows-10-10.0.19045-SP0",
   "python": "3.15.2",
   "script": "results/generate.py",
@@ -8,10 +8,17 @@
     "max_abs_rad": 0.0,
     "experimental": "pendiente"
   },
+  "compute_time_v0": {
+    "median_ms": 0.02134998794645071,
+    "p95_ms": 0.12750003952533007,
+    "runs": 20,
+    "task": "21 soluciones analíticas para Doppler constante"
+  },
   "compute_time_v1": {
-    "median_ms": 65.11989998398349,
-    "p95_ms": 271.61910000722855,
-    "runs": 20
+    "median_ms": 15.075999952387065,
+    "p95_ms": 43.052599998191,
+    "runs": 20,
+    "task": "1001 muestras temporales con RK4; tareas distintas a v0"
   },
   "robustness": {
     "step_comparison_s": [
