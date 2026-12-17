@@ -1,0 +1,21 @@
+import unittest,sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+from p1_modelo.core import *
+class CoreTests(unittest.TestCase):
+ def test_zero_speed(self):
+  p=Params(speed_m_s=0); self.assertEqual(geometry(4,p)[1],0)
+ def test_distance_loss(self):
+  p=Params(speed_m_s=10); self.assertGreater(link(10,p)['total_loss_db'],link(0,p)['total_loss_db'])
+ def test_rain(self):
+  p=Params(); self.assertLess(link(0,Params(rain_db_km=20))['margin_db'],link(0,p)['margin_db'])
+ def test_adler(self):
+  self.assertEqual(adler_equilibrium(0,1),0); self.assertIsNone(adler_equilibrium(1,1))
+ def test_equal(self):
+  p=Params(duration_s=0.1); self.assertEqual(simulate(p),simulate(p))
+ def test_bad_domain(self):
+  with self.assertRaises(ValueError): simulate(Params(offset_m=0))
+ def test_finite(self):
+  self.assertTrue(all(isfinite(x['phase_rad']) for x in simulate(Params(duration_s=0.1))))
+if __name__=='__main__': unittest.main()
+
