@@ -32,5 +32,10 @@ class CoreTests(unittest.TestCase):
  def test_adler_reference_curve(self):
   from p2_atlas.adler_reference import curve
   self.assertLess(max(row['abs_error_rad'] for row in curve()),1e-8)
+ def test_version_registry(self):
+  from p1_modelo.versions import register, comparable_outputs
+  self.assertEqual(comparable_outputs('v0','v1'),['doppler_hz','phase_rad'])
+  register('temp_test',{'title':'temporal','outputs':['phase_rad']})
+  self.assertEqual(comparable_outputs('temp_test','v1'),['phase_rad'])
 if __name__=='__main__': unittest.main()
 
