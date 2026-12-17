@@ -38,4 +38,3 @@ class CoreTests(unittest.TestCase):
   register('temp_test',{'title':'temporal','outputs':['phase_rad']})
   self.assertEqual(comparable_outputs('temp_test','v1'),['phase_rad'])
 if __name__=='__main__': unittest.main()
-

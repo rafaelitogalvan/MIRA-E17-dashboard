@@ -1,33 +1,94 @@
 {
-  "generated_at": "2026-12-17T21:55:44.256403+00:00",
+  "generated_at": "2026-12-17T23:24:10.385973+00:00",
   "machine": "Windows-10-10.0.19045-SP0",
   "python": "3.15.2",
   "script": "results/generate.py",
   "error": {
     "reference": "A=A",
     "max_abs_rad": 0.0,
-    "experimental": "pendiente"
+    "adler_analytic_max_abs_rad": 1.871969246280969e-10,
+    "step_refinement_max_abs_rad": 0.0005642310076439117,
+    "experimental": "pendiente (mediciones.xlsx no verificado)"
   },
   "compute_time_v0": {
-    "median_ms": 0.02134998794645071,
-    "p95_ms": 0.12750003952533007,
+    "median_ms": 0.0085500068962574,
+    "p95_ms": 0.016900012269616127,
     "runs": 20,
     "task": "21 soluciones analíticas para Doppler constante"
   },
   "compute_time_v1": {
-    "median_ms": 15.075999952387065,
-    "p95_ms": 43.052599998191,
+    "median_ms": 7.39169999724254,
+    "p95_ms": 8.995300042442977,
     "runs": 20,
-    "task": "1001 muestras temporales con RK4; tareas distintas a v0"
+    "task": "1001 muestras temporales con RK4 + balance de potencia"
   },
   "robustness": {
+    "R": 1.0,
+    "passed": 13,
+    "total": 13,
+    "threshold_green": 0.9,
     "step_comparison_s": [
       0.001,
       0.0005
     ],
+    "cases": [
+      {
+        "name": "step_h_over_2",
+        "consistent": true
+      },
+      {
+        "name": "ci_-1.5",
+        "consistent": true
+      },
+      {
+        "name": "ci_0.0",
+        "consistent": true
+      },
+      {
+        "name": "ci_1.5",
+        "consistent": true
+      },
+      {
+        "name": "ida_vuelta_sin_histeresis",
+        "consistent": true
+      },
+      {
+        "name": "speed_m_s_0.8",
+        "consistent": true
+      },
+      {
+        "name": "speed_m_s_1.2",
+        "consistent": true
+      },
+      {
+        "name": "offset_m_0.8",
+        "consistent": true
+      },
+      {
+        "name": "offset_m_1.2",
+        "consistent": true
+      },
+      {
+        "name": "gain_rad_s_0.8",
+        "consistent": true
+      },
+      {
+        "name": "gain_rad_s_1.2",
+        "consistent": true
+      },
+      {
+        "name": "gas_db_km_0.8",
+        "consistent": true
+      },
+      {
+        "name": "gas_db_km_1.2",
+        "consistent": true
+      }
+    ],
     "max_abs_phase_rad": 0.0005642310076439117
   },
   "utility": {
-    "status": "pendiente de prueba real con usuario"
+    "status": "pendiente de prueba real con usuario",
+    "exploratory_comparison": "v0 evalúa solo sincronización de fase; v1 agrega margen de potencia e intervalos de pérdida, cambiando la decisión cuando falla el presupuesto RF."
   }
 }

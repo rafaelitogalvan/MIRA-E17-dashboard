@@ -44,4 +44,3 @@ if __name__ == "__main__":
         writer.writeheader()
         writer.writerows(rows)
     print(f"{len(rows)} puntos, error máximo {max(row['abs_error_rad'] for row in rows):.6g} rad")
-

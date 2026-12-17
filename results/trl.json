@@ -1,10 +1,46 @@
 {
-  "nivel_actual": "TRL 3 preliminar",
-  "sustento": ["legado/matlab/E17_atlas.m", "tests/test_core.py", "results/metricas.json"],
-  "limite": "Falta cerrar verificación analítica-numérica de cada lámina y validar la procedencia experimental",
+  "nivel_actual": 3,
+  "etiqueta_actual": "TRL 3 · Prueba de concepto verificada",
+  "sustento": [
+    {
+      "trl": 1,
+      "nombre": "Principios básicos",
+      "estado": "cumplido",
+      "evidencia": "docs/TARJETA_IDENTIDAD.md",
+      "detalle": "Pregunta Faro aprobada y separación explícita entre potencia recibida, visibilidad LoS y sincronización."
+    },
+    {
+      "trl": 2,
+      "nombre": "Concepto formulado",
+      "estado": "cumplido",
+      "evidencia": "p1_modelo/core.py · p1_modelo/versions.py",
+      "detalle": "Ecuaciones SI de geometría recta, FSPL + pérdidas ilustrativas y modelo auxiliar de Adler registradas en v0 y v1."
+    },
+    {
+      "trl": 3,
+      "nombre": "Prueba de concepto",
+      "estado": "cumplido",
+      "evidencia": "tests/test_core.py · p2_atlas/atlas.py · results/metricas.json · legado/matlab/resultados/comparacion_simulink_ode45.csv",
+      "detalle": "Verificación analítica-numérica de Adler (error < 1e-8 rad), barrido ida/vuelta, 3 CI, refinamiento de paso, pruebas API/UI y contraste archivado MATLAB/Simulink."
+    }
+  ],
+  "limite": "TRL 4 requiere contraste experimental con datos reales cuya licencia y procedencia estén verificadas (mediciones.xlsx de Niigata no recuperado en TLS estricto; coeficientes ITU-R completos pendientes). TRL 5 exige campaña de medición local en Santa Marta y prueba de utilidad con usuario real.",
   "hitos": [
-    {"nivel": 4, "fecha_propuesta": "2026-12-22", "entregable": "Atlas y tablero con verificación cruzada y datos trazables", "criterio": "Pruebas MATLAB-Simulink-ode45 reproducidas y fuente de mediciones cotejada", "riesgo": "No recuperar mediciones.xlsx", "recurso": "MATLAB, Simulink y fuente original"},
-    {"nivel": 5, "fecha_propuesta": "Por definir tras campaña", "entregable": "Contraste con mediciones del caso Santa Marta", "criterio": "Error medido en conjunto independiente y calibración documentada", "riesgo": "Ausencia de campaña experimental", "recurso": "Instrumentación y equipo de medición"}
+    {
+      "nivel": 4,
+      "fecha_propuesta": "2026-12-22",
+      "entregable": "Validación de laboratorio con datos 300 GHz trazables, tablas ITU-R P.676/P.838 verificadas y acta E05",
+      "criterio": "Recuperar mediciones.xlsx con licencia verificada, separar calibración/evaluación, implementar ITU-R completo y cerrar prueba cruzada E05",
+      "riesgo": "Inaccesibilidad TLS/licencia del repositorio externo de Niigata o falta de sesión MATLAB/Simulink local",
+      "recurso": "Contacto directo con el laboratorio de Niigata, licencia MATLAB/Simulink y par E05"
+    },
+    {
+      "nivel": 5,
+      "fecha_propuesta": "Por definir tras campaña experimental",
+      "entregable": "Calibración con mediciones propias de potencia y fase en entorno relevante",
+      "criterio": "RMSE de margen en dB y eventos de deslizamiento medidos en conjunto independiente documentado",
+      "riesgo": "Ausencia de instrumentación sub-THz/mmWave en campo",
+      "recurso": "Equipo de medición RF/sonda de canal y campaña de campo"
+    }
   ]
 }
-

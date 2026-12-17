@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" style="background:#ffffff;font-family:Segoe UI,Arial,sans-serif">
+<text x="380.0" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#0d2b45">A04 · Geometría de visibilidad y contacto LoS/NLoS</text>
+<rect x="72" y="44" width="660" height="324" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
+<line x1="72.0" y1="44" x2="72.0" y2="368" stroke="#e2e8f0"/>
+<line x1="72" y1="44.0" x2="732" y2="44.0" stroke="#e2e8f0"/>
+<text x="72.0" y="384" text-anchor="middle" font-size="10" fill="#334155">55</text>
+<text x="64" y="48.0" text-anchor="end" font-size="10" fill="#334155">1e+02</text>
+<line x1="237.0" y1="44" x2="237.0" y2="368" stroke="#e2e8f0"/>
+<line x1="72" y1="125.0" x2="732" y2="125.0" stroke="#e2e8f0"/>
+<text x="237.0" y="384" text-anchor="middle" font-size="10" fill="#334155">79</text>
+<text x="64" y="129.0" text-anchor="end" font-size="10" fill="#334155">86</text>
+<line x1="402.0" y1="44" x2="402.0" y2="368" stroke="#e2e8f0"/>
+<line x1="72" y1="206.0" x2="732" y2="206.0" stroke="#e2e8f0"/>
+<text x="402.0" y="384" text-anchor="middle" font-size="10" fill="#334155">1e+02</text>
+<text x="64" y="210.0" text-anchor="end" font-size="10" fill="#334155">72</text>
+<line x1="567.0" y1="44" x2="567.0" y2="368" stroke="#e2e8f0"/>
+<line x1="72" y1="287.0" x2="732" y2="287.0" stroke="#e2e8f0"/>
+<text x="567.0" y="384" text-anchor="middle" font-size="10" fill="#334155">1.3e+02</text>
+<text x="64" y="291.0" text-anchor="end" font-size="10" fill="#334155">57</text>
+<line x1="732.0" y1="44" x2="732.0" y2="368" stroke="#e2e8f0"/>
+<line x1="72" y1="368.0" x2="732" y2="368.0" stroke="#e2e8f0"/>
+<text x="732.0" y="384" text-anchor="middle" font-size="10" fill="#334155">1.5e+02</text>
+<text x="64" y="372.0" text-anchor="end" font-size="10" fill="#334155">43</text>
+<polyline fill="none" stroke="#7e2f8e" stroke-width="2" points="72.0,368.0 106.7,345.3 141.5,322.5 176.2,299.8 210.9,277.1 245.7,254.3 280.4,231.6 315.2,208.8 349.9,186.1 384.6,163.4 419.4,140.6 454.1,117.9 488.8,95.2 523.6,72.4 558.3,49.7 593.1,44.0 627.8,44.0 662.5,44.0 697.3,44.0 732.0,44.0"/>
+<line x1="84" y1="58" x2="104" y2="58" stroke="#7e2f8e" stroke-width="2.5"/>
+<text x="110" y="62" font-size="10.5" fill="#0f172a">Bloqueo segmento Tx-Rx</text>
+<text x="402.0" y="408" text-anchor="middle" font-size="11" fill="#0f172a">Despeje lateral b (m)</text>
+<text x="18" y="206.0" text-anchor="middle" font-size="11" fill="#0f172a" transform="rotate(-90 18 206.0)">% del horizonte bloqueado</text>
+</svg>

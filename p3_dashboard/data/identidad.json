@@ -1,0 +1,22 @@
+{
+  "paquete": "MIRA",
+  "nombre_completo": "Modelado e Ingeniería de Radioenlaces Avanzados",
+  "modelo_p1": "MIRA Enlace v1.0.0",
+  "dashboard": "MIRA Explorador",
+  "version_dashboard": "1.0.0",
+  "usuario": "Diseñador o planificador de radioenlaces móviles de alta frecuencia",
+  "decision": "Reconocer condiciones de movimiento, atmósfera y geometría que mantienen sincronización y margen de potencia; identificar cuándo cambiar distancia, trayectoria o parámetros del enlace",
+  "proposito": "Para planificadores de radioenlaces móviles, MIRA explora condiciones de movimiento, atmósfera y geometría que permiten conservar sincronización y margen de potencia, y muestra cuándo revisar la trayectoria o los parámetros del enlace.",
+  "pregunta_faro": "¿Cómo podemos modelar y simular un radioenlace móvil de alta frecuencia para identificar en qué condiciones de movimiento, atmósfera y geometría se mantiene la sincronización y llega suficiente potencia al receptor?",
+  "caso_demostrativo": "300 GHz (caso del curso)",
+  "alcance_conceptual": "mmWave, sub-THz y THz (sin extrapolación automática entre bandas)",
+  "nota_otfs": "Centrado en radioenlace móvil, sincronización y potencia recibida; no propone OTFS ni comparación de formas de onda.",
+  "autoria": {
+    "estudiante": "Sheyla Castañeda Rubio",
+    "codigo": "E17",
+    "triada": "T4",
+    "bina": "E17 + E05",
+    "curso": "Modelado y Simulación (M&S 2026-II) · Maestría en Ingeniería · Universidad del Magdalena"
+  },
+  "respaldo": "Un paquete M&S 2026-II · PROTOPIA"
+}
