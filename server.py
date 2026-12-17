@@ -1,66 +1,267 @@
-"""Servidor local del Dashboard MIRA. Sin dependencias externas."""
+"""Servidor científico FastAPI + SPA local de MIRA E17.
+
+Sirve la API tipada sobre p1_modelo/p2_atlas y el bundle compilado en dashboard/dist/ (sin CDN).
+Uso: python server.py [--port 8765]
+"""
+from __future__ import annotations
+
+import argparse
 import json
-from dataclasses import fields
-from dataclasses import replace
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import os
+import socket
+import sys
+from dataclasses import fields, replace
 from pathlib import Path
+from typing import Any, Dict, Optional
 
-from p1_modelo.core import Params, simulate, summarize_service
-from p1_modelo.versions import REGISTRY, comparable_outputs
+import uvicorn
+from fastapi import FastAPI, Query
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, ConfigDict
 
-ROOT = Path(__file__).parent
-ALLOWED = {field.name for field in fields(Params)}
+ROOT = Path(__file__).resolve().parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from p1_modelo.core import Params, params_to_dict, simulate, summarize_service  # noqa: E402
+from p1_modelo.versions import (  # noqa: E402
+    REGISTRY,
+    comparable_outputs,
+    compare_versions,
+    list_versions,
+    simulate_version,
+)
+from p2_atlas.adler_reference import curve as adler_curve  # noqa: E402
+from p2_atlas.atlas import build_all_atlas  # noqa: E402
+from results.generate import SCENARIOS, compute_metrics  # noqa: E402
+
+ALLOWED_PARAMS = {f.name for f in fields(Params)}
+DIST_DIR = ROOT / "dashboard" / "dist"
+LEGACY_HTML = ROOT / "dashboard" / "index.html"
+DATA_DIR = ROOT / "p3_dashboard" / "data"
+RESULTS_DIR = ROOT / "results"
 
 
-class Handler(BaseHTTPRequestHandler):
-    def respond(self, code, payload):
-        body = json.dumps(payload, allow_nan=False, ensure_ascii=False).encode("utf-8")
-        self.send_response(code)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+class CompareBody(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    left_id: str = "v0"
+    right_id: str = "v1"
+    parameters: Dict[str, Any] = {}
 
-    def do_GET(self):
-        if self.path == "/":
-            body = (ROOT / "dashboard" / "index.html").read_bytes()
-            self.send_response(200)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
-            self.send_header("Content-Length", str(len(body)))
-            self.end_headers()
-            self.wfile.write(body)
-        elif self.path == "/api/health":
-            self.respond(200, {"status": "ok", "model": "MIRA v1"})
-        elif self.path == "/api/evidence":
-            self.respond(200, {key: json.loads((ROOT / "results" / f"{key}.json").read_text(encoding="utf-8")) for key in ("metricas", "trl", "escenarios")})
-        elif self.path == "/api/versions":
-            self.respond(200, {"registry": REGISTRY, "comparable_v0_v1": comparable_outputs("v0", "v1")})
+
+def _build_params(raw: Dict[str, Any]) -> Params:
+    unknown = set(raw.keys()) - ALLOWED_PARAMS
+    if unknown:
+        raise ValueError(f"Parámetros desconocidos: {', '.join(sorted(unknown))}")
+    cleaned: Dict[str, Any] = {}
+    for k, v in raw.items():
+        if k == "obstacle_mode":
+            cleaned[k] = str(v)
         else:
-            self.respond(404, {"error": "Ruta desconocida"})
+            cleaned[k] = float(v)
+    p = replace(Params(), **cleaned)
+    # Validación temprana y guardia de paso
+    if p.gain_rad_s * p.step_s > 0.2:
+        raise ValueError("Paso demasiado grande para la ganancia K (K * step_s > 0.2); reduzca step_s")
+    return p
 
-    def do_POST(self):
-        if self.path != "/api/simulate":
-            return self.respond(404, {"error": "Ruta desconocida"})
-        try:
-            size = int(self.headers.get("Content-Length", "0"))
-            if size < 1 or size > 10000:
-                raise ValueError("Tamaño de solicitud no permitido")
-            data = json.loads(self.rfile.read(size))
-            if not isinstance(data, dict) or set(data) - ALLOWED:
-                raise ValueError("Parámetros desconocidos")
-            p = replace(Params(), **data)
+
+def _downsample(rows: list, max_pts: int = 500) -> list:
+    if not rows:
+        return rows
+    stride = max(1, len(rows) // max_pts)
+    selected = rows[::stride]
+    if selected[-1] is not rows[-1]:
+        selected.append(rows[-1])
+    return selected
+
+
+app = FastAPI(title="MIRA E17 Scientific API", version="1.0.0")
+
+
+@app.get("/api/health")
+def api_health() -> Dict[str, Any]:
+    return {
+        "status": "ok",
+        "model": "MIRA Enlace v1.0.0",
+        "dashboard": "MIRA Explorador v1.0.0",
+        "spa_built": (DIST_DIR / "index.html").exists(),
+    }
+
+
+@app.get("/api/identity")
+def api_identity() -> Dict[str, Any]:
+    return json.loads((DATA_DIR / "identidad.json").read_text(encoding="utf-8"))
+
+
+@app.get("/api/evidence")
+def api_evidence() -> Dict[str, Any]:
+    return {
+        key: json.loads((RESULTS_DIR / f"{key}.json").read_text(encoding="utf-8"))
+        for key in ("metricas", "trl", "escenarios")
+    }
+
+
+@app.get("/api/versions")
+def api_versions() -> Dict[str, Any]:
+    return {
+        "registry": REGISTRY,
+        "versions": list_versions(),
+        "comparable_v0_v1": comparable_outputs("v0", "v1"),
+    }
+
+
+@app.post("/api/simulate")
+def api_simulate(body: Dict[str, Any]):
+    try:
+        version_id = str(body.get("version_id", "v1"))
+        raw_params = {k: v for k, v in body.items() if k != "version_id"}
+        p = _build_params(raw_params)
+        if version_id == "v1":
             rows = simulate(p)
-            stride = max(1, len(rows) // 500)
-            selected = rows[::stride]
-            if selected[-1] is not rows[-1]:
-                selected.append(rows[-1])
-            self.respond(200, {"parameters": p.__dict__, "sample_count": len(rows), "summary": summarize_service(rows), "rows": selected})
-        except (ValueError, TypeError, OverflowError, KeyError) as exc:
-            self.respond(400, {"error": str(exc)})
+            summary = summarize_service(rows, params=p)
+        else:
+            sim_res = simulate_version(version_id, p)
+            rows = sim_res["rows"]
+            summary = sim_res["summary"]
+        return {
+            "version_id": version_id,
+            "parameters": params_to_dict(p),
+            "sample_count": len(rows),
+            "summary": summary,
+            "rows": _downsample(rows, 500),
+            "scenario_presets": {
+                k: {
+                    "title": v["title"],
+                    "question": v["question"],
+                    "expected": v["expected"],
+                    "limit": v["limit"],
+                }
+                for k, v in SCENARIOS.items()
+            },
+        }
+    except (ValueError, TypeError, OverflowError, KeyError) as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+
+
+@app.post("/api/compare")
+def api_compare(body: CompareBody):
+    try:
+        p = _build_params(body.parameters)
+        return compare_versions(body.left_id, body.right_id, p)
+    except (ValueError, TypeError, OverflowError, KeyError) as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+
+
+_ATLAS_CACHE: Optional[Dict[str, Any]] = None
+
+
+@app.get("/api/atlas")
+def api_atlas(
+    df_hz: float = Query(9.0),
+    k_rad_s: float = Query(100.0),
+) -> Dict[str, Any]:
+    global _ATLAS_CACHE
+    if _ATLAS_CACHE is None:
+        _ATLAS_CACHE = build_all_atlas(current_df_hz=df_hz, current_k=k_rad_s)
+        return _ATLAS_CACHE
+    # Actualiza solo el punto operativo en A03 sin recomputar las 6 láminas pesadas
+    out = dict(_ATLAS_CACHE)
+    out["A03"] = {**out["A03"], "operating_point": {"df_hz": df_hz, "k_rad_s": k_rad_s}}
+    return out
+
+
+@app.get("/api/literature")
+def api_literature() -> Dict[str, Any]:
+    adler_pts = adler_curve()
+    max_err = max(row["abs_error_rad"] for row in adler_pts)
+    return {
+        "primary_model": {
+            "id": "lit-Adler1946",
+            "citation_apa": "Adler, R. (1946). A study of locking phenomena in oscillators. Proceedings of the IRE, 34(6), 351–357. https://doi.org/10.1109/JRPROC.1946.229930",
+            "doi": "10.1109/JRPROC.1946.229930",
+            "reproduction_test": {
+                "description": "Reproducción de la curva analítica de equilibrio estable φ_s = arcsin(r) frente a integración numérica RK4 para r ∈ [-0,9; 0,9] (19 puntos).",
+                "points_count": len(adler_pts),
+                "max_abs_error_rad": max_err,
+                "tolerance_rad": 1e-8,
+                "passed": max_err < 1e-8,
+                "rows": adler_pts,
+            },
+            "equivalence_table": [
+                {"lit_var": "Δω0 (2πΔf0)", "lit_unit": "rad/s", "mira_var": "2π·ρ·f_D(t)", "mira_unit": "rad/s", "assumption": "En Adler (1946) Δf0 es constante; en MIRA varía con la trayectoria r(t)=[vt, b] y fracción residual ρ."},
+                {"lit_var": "B (ancho de enganche / ganancia)", "lit_unit": "rad/s", "mira_var": "K", "mira_unit": "rad/s", "assumption": "Capacidad de corrección del lazo de fase auxiliar de primer orden."},
+                {"lit_var": "α (diferencia de fase)", "lit_unit": "rad", "mira_var": "φ(t)", "mira_unit": "rad", "assumption": "MIRA separa fase continua φ y fase envuelta [-π, π)."},
+            ],
+        },
+        "secondary_references": [
+            {
+                "id": "ITU-R-P.676-13",
+                "citation": "ITU-R Recommendation P.676-13 (2022). Attenuation by atmospheric gases and related effects.",
+                "status": "Aproximación ilustrativa: MIRA usa γ_g configurable (10,5 dB/km por defecto) marcado como supuesto sin implementar las líneas espectrales completas de P.676.",
+            },
+            {
+                "id": "ITU-R-P.838-3",
+                "citation": "ITU-R Recommendation P.838-3 (2005). Specific attenuation model for rain for use in prediction methods.",
+                "status": "Aproximación ilustrativa: MIRA usa γ_R directo (dB/km) marcado como supuesto sin tablas completas de polarización.",
+            },
+        ],
+        "experimental_audit": {
+            "source_name": "Niigata University Sub-THz Channel Sounding Dataset (154 / 300 GHz)",
+            "url": "https://radio.eng.niigata-u.ac.jp/datasets/sub-thz/",
+            "status": "Pendiente de validación experimental",
+            "reason": "El archivo mediciones.xlsx no venía en el paquete legado; el script E17_maestro_300GHz.m generaba 23 puntos de respaldo sintético como FSPL − 3,02 dB (R²=1). La descarga HTTPS estricta desde Niigata falló por verificación de certificado TLS y tiempo de espera; no se desactivó TLS ni se redistribuyeron datos sin licencia confirmada.",
+        },
+    }
+
+
+@app.post("/api/metrics/recompute")
+def api_recompute_metrics() -> Dict[str, Any]:
+    metrics = compute_metrics()
+    (RESULTS_DIR / "metricas.json").write_text(json.dumps(metrics, indent=2, ensure_ascii=False), encoding="utf-8")
+    return metrics
+
+
+if (DIST_DIR / "assets").exists():
+    app.mount("/assets", StaticFiles(directory=str(DIST_DIR / "assets")), name="assets")
+
+
+@app.get("/{full_path:path}", response_class=HTMLResponse)
+def serve_spa(full_path: str = ""):
+    if full_path.startswith("api/"):
+        return JSONResponse(status_code=404, content={"error": "Ruta API desconocida"})
+    if full_path:
+        candidate = (DIST_DIR / full_path).resolve()
+        if candidate.is_file() and str(candidate).startswith(str(DIST_DIR.resolve())):
+            return FileResponse(str(candidate))
+    if (DIST_DIR / "index.html").exists():
+        return HTMLResponse((DIST_DIR / "index.html").read_text(encoding="utf-8"))
+    if LEGACY_HTML.exists():
+        return HTMLResponse(LEGACY_HTML.read_text(encoding="utf-8"))
+    return HTMLResponse("<h1>MIRA E17 · Frontend no compilado</h1>", status_code=500)
+
+
+def _find_port(preferred: int) -> int:
+    if preferred == 0:
+        return 0
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        if s.connect_ex(("127.0.0.1", preferred)) != 0:
+            return preferred
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return int(s.getsockname()[1])
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
-    print(f"MIRA: http://127.0.0.1:{server.server_port}/", flush=True)
-    server.serve_forever()
-
+    parser = argparse.ArgumentParser(description="Servidor científico MIRA E17")
+    parser.add_argument("--host", default=os.environ.get("MIRA_HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("MIRA_PORT", "8765")))
+    args = parser.parse_args()
+    chosen_port = _find_port(args.port)
+    if chosen_port == 0:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind((args.host, 0))
+            chosen_port = int(s.getsockname()[1])
+    print(f"MIRA: http://{args.host}:{chosen_port}/", flush=True)
+    uvicorn.run(app, host=args.host, port=chosen_port, log_level="warning")

@@ -1,0 +1,17 @@
+import { describe, expect, it } from 'vitest';
+import { DEFAULT_PARAMS, useMiraStore } from '../store/useMiraStore';
+import { NAV_ITEMS } from '../components/NavRail';
+
+describe('MIRA Explorador store y rutas', () => {
+  it('mantiene caso demostrativo a 300 GHz y 8 vistas independientes', () => {
+    expect(DEFAULT_PARAMS.frequency_hz).toBe(300e9);
+    expect(NAV_ITEMS.length).toBe(8);
+  });
+
+  it('actualiza parámetros locales marcando escenario como personalizado', () => {
+    useMiraStore.getState().setParam('rain_db_km', 25);
+    const st = useMiraStore.getState();
+    expect(st.params.rain_db_km).toBe(25);
+    expect(st.selectedScenario).toBe('personalizado');
+  });
+});
