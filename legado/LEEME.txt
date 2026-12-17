@@ -1,0 +1,19 @@
+﻿ATLAS DE SIMULACION DINAMICA - E17 (Sheyla Castaneda Rubio)
+Curso: Modelado y Simulacion (M&S 2026-II) - Universidad del Magdalena
+Version: v0.4 (10 de diciembre de 2026) - Banda 6G / 300 GHz
+
+CONTENIDO DEL PAQUETE:
+1. MS26_E17_W1_Reporte_v0.4_2026-12-10.pdf : Reporte tecnico completo con figuras y tablas.
+2. matlab/E17_maestro_300GHz.m            : Script maestro reproducible (300 GHz, atmosfera tropical, Doppler, Atlas y Simulink).
+3. matlab/E17_atlas.m                     : Script base del Atlas dinamico (A1, A2, A3, A5).
+4. matlab/E17_crear_simulink.m            : Generador del modelo Simulink E17_sincronizador.slx.
+5. matlab/E17_comparar.m                  : Verificacion numerica Simulink vs ode45.
+6. matlab/E17_sincronizador.slx           : Modelo Simulink compilado y verificado en MATLAB R2026b.
+7. matlab/resultados/                     : CSVs y figuras generadas en MATLAB.
+
+INSTRUCCIONES DE REPRODUCCION (desde carpeta limpia en MATLAB R2026b):
+1. Descomprima este archivo ZIP en una carpeta limpia.
+2. Abra MATLAB y cambie el directorio actual a la carpeta 'matlab'.
+3. Ejecute en Command Window:
+     E17_maestro_300GHz
+4. Se regeneraran las tablas CSV, las figuras y la verificacion Simulink vs ode45.

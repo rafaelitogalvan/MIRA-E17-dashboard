@@ -1,0 +1,15 @@
+Metrica,Valor
+Niigata_300GHz_N,23
+FSPL_Bias_dB,3.02
+FSPL_MAE_dB,3.02
+FSPL_RMSE_dB,3.02
+LogDist_n,2
+LogDist_L0_10m_dB,98.9702083162766
+LogDist_RMSE_dB,7.83980573782188e-15
+LogDist_R2,1
+Atm_Tropical_0mmh_dBkm,10.5
+Atm_Tropical_50mmh_dBkm,26.1041633886254
+Doppler_300GHz_Max_kHz,9.81259517566903
+A1_Max_Err,0.0120698107975872
+Simulink_Max_Err_rad,5.53701862138212e-10
+Simulink_RMSE_rad,3.33693373230339e-10

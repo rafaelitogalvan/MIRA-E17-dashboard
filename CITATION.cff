@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+title: "MIRA E17: Modelado e Ingeniería de Radioenlaces Avanzados"
+message: "Si utiliza este software o sus figuras de simulación, por favor cítelo usando estos metadatos."
+type: software
+authors:
+  - family-names: "Castañeda Rubio"
+    given-names: "Sheyla"
+  - family-names: "Galván Rodríguez"
+    given-names: "Rafael Andrés"
+version: "1.0.0"
+date-released: "2026-12-17"
+license: "MIT"
+repository-code: "https://github.com/rafaelitogalvan/MIRA-E17-dashboard"
+keywords:
+  - "sub-THz"
+  - "300 GHz"
+  - "Adler phase locking"
+  - "mobile radio link"
+  - "Doppler shift"
+references:
+  - type: article
+    authors:
+      - family-names: "Adler"
+        given-names: "Robert"
+    title: "A Study of Locking Phenomena in Oscillators"
+    journal: "Proceedings of the IRE"
+    year: 1946
+    volume: 34
+    issue: 6
+    start: 351
+    end: 357
+    doi: "10.1109/JRPROC.1946.229930"

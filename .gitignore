@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / Vite local build artifacts (dist/ is tracked intentionally for zero-CDN Python runtime)
+dashboard/web/node_modules/
+dashboard/web/.vite/
+results/screenshots/
+
+# OS / Editors
+.DS_Store
+Thumbs.db
