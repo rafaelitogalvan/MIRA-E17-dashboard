@@ -5,7 +5,7 @@ from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from p1_modelo.core import Params, simulate
+from p1_modelo.core import Params, simulate, summarize_service
 
 ROOT = Path(__file__).parent
 ALLOWED = {field.name for field in fields(Params)}
@@ -51,7 +51,7 @@ class Handler(BaseHTTPRequestHandler):
             selected = rows[::stride]
             if selected[-1] is not rows[-1]:
                 selected.append(rows[-1])
-            self.respond(200, {"parameters": p.__dict__, "sample_count": len(rows), "rows": selected})
+            self.respond(200, {"parameters": p.__dict__, "sample_count": len(rows), "summary": summarize_service(rows), "rows": selected})
         except (ValueError, TypeError, OverflowError, KeyError) as exc:
             self.respond(400, {"error": str(exc)})
 
