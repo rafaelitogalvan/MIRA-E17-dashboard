@@ -9,6 +9,8 @@ Tx fijo en (0,0); Rx en (vt,b). Distancia d(t)=√((vt)²+b²), en metros. Doppl
 ## Verificación ejecutada
 Siete pruebas Python aprobadas: velocidad cero, monotonicidad de pérdida con distancia, efecto de lluvia, equilibrio Adler, comparación A=A, dominio físico y finitud. No se ejecutó MATLAB/Simulink. La validación experimental y la reproducción de una figura publicada siguen pendientes.
 
+Se generaron seis escenarios en CSV. En la medición de cómputo local (20 ejecuciones de v1, Windows 10, Python 3.15.2), la mediana fue 11,47 ms y el percentil 95 fue 16,35 ms. A=A dio 0 rad. El contraste de pasos 0,001 y 0,0005 s dio una diferencia máxima de fase de 0,000564 rad. Estas cifras corresponden al escenario y equipo registrados en `results/metricas.json`; no miden error experimental. El motor rechaza pasos demasiado grandes para K.
+
 ## Evidencia y decisión
 El motor calcula potencia y fase separadamente. No hay aún criterio operacional validado de sincronización dinámica ni prueba de utilidad con usuario. Por eso no se declara desempeño de servicio real. TRL 3 es una estimación preliminar basada en formulación, Atlas legado y pruebas iniciales; falta cerrar la verificación por dos vías para sostenerlo plenamente.
 
