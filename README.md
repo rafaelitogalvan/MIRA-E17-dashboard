@@ -8,6 +8,8 @@ Para regenerar métricas y seis escenarios: `python results/generate.py`. Para l
 
 Para reproducir la curva teórica de Adler: `python p2_atlas/adler_reference.py`. El reporte PDF se genera con `python docs/build_report.py` (requiere `reportlab`) y también se entrega ya compilado en `docs/REPORTE_TECNICO_MIRA_E17.pdf`.
 
+El registro de versiones vive en `p1_modelo/versions.py` y se consulta mediante `/api/versions`. La comparación v0/v1 reconoce que Doppler y fase son comunes; margen y potencia solo existen en v1.
+
 `legado/` conserva sin modificaciones los archivos del Atlas v0.4. No se ejecutó MATLAB ni Simulink en este equipo.
 
 ## Procedencia y límites
