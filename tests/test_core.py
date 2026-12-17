@@ -29,5 +29,8 @@ class CoreTests(unittest.TestCase):
  def test_service_power_loss(self):
   x=summarize_service(simulate(Params(speed_m_s=0,tx_dbm=-40,duration_s=.1)))
   self.assertFalse(x['power_ok_all_horizon'])
+ def test_adler_reference_curve(self):
+  from p2_atlas.adler_reference import curve
+  self.assertLess(max(row['abs_error_rad'] for row in curve()),1e-8)
 if __name__=='__main__': unittest.main()
 
