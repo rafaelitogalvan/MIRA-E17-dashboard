@@ -21,7 +21,7 @@ class Params:
     step_s: float = 0.001
 
 def validate(p):
-    if not (p.frequency_hz > 0 and p.offset_m > 0 and p.speed_m_s >= 0 and p.gain_rad_s >= 0 and 0 <= p.residual_fraction <= 1 and p.duration_s > 0 and p.step_s > 0 and p.gas_db_km >= 0 and p.rain_db_km >= 0 and p.obstacle_db >= 0):
+    if not (p.frequency_hz > 0 and p.offset_m > 0 and p.speed_m_s >= 0 and p.gain_rad_s >= 0 and 0 <= p.residual_fraction <= 1 and p.duration_s > 0 and 0 < p.step_s <= p.duration_s and p.gas_db_km >= 0 and p.rain_db_km >= 0 and p.obstacle_db >= 0):
         raise ValueError('Parámetros fuera del dominio físico declarado')
 
 def geometry(t, p):
