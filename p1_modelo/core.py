@@ -59,3 +59,21 @@ def simulate(p):
             phi+=h*(k1+2*k2+2*k3+k4)/6
     return rows
 
+def summarize_service(rows, slope_tolerance_rad_s=1.0):
+    """Criterio operativo exploratorio sobre el último 20 % del horizonte.
+
+    No equivale a garantía de enganche de un PLL físico.
+    """
+    if not rows:
+        raise ValueError('Trayectoria vacía')
+    tail = rows[max(0, int(.8*len(rows))):]
+    turns = [int((r['phase_rad']+pi)//(2*pi)) for r in tail]
+    slips = sum(a != b for a,b in zip(turns,turns[1:]))
+    max_slope = max(abs(r['phase_slope_rad_s']) for r in tail)
+    power_ok = all(r['margin_db'] >= 0 for r in rows)
+    sync_ok = slips == 0 and max_slope <= slope_tolerance_rad_s
+    return {'power_ok_all_horizon': power_ok, 'sync_ok_last_20_percent': sync_ok,
+            'phase_slips_last_20_percent': slips, 'max_phase_slope_last_20_percent_rad_s': max_slope,
+            'service_exploratory': power_ok and sync_ok,
+            'criterion': 'potencia >= umbral todo el horizonte; sin deslizamientos y |dphi/dt|<=tolerancia en ultimo 20 %'}
+
