@@ -23,5 +23,11 @@ class CoreTests(unittest.TestCase):
   p=Params(speed_m_s=5);self.assertGreater(geometry(-1,p)[1],0);self.assertLess(geometry(1,p)[1],0)
  def test_doppler_zero_time(self):
   self.assertEqual(geometry(0,Params())[1],0)
+ def test_service_stationary(self):
+  x=summarize_service(simulate(Params(speed_m_s=0,duration_s=.1)))
+  self.assertTrue(x['service_exploratory']);self.assertEqual(x['phase_slips_last_20_percent'],0)
+ def test_service_power_loss(self):
+  x=summarize_service(simulate(Params(speed_m_s=0,tx_dbm=-40,duration_s=.1)))
+  self.assertFalse(x['power_ok_all_horizon'])
 if __name__=='__main__': unittest.main()
 
