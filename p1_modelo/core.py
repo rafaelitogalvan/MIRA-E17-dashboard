@@ -9,7 +9,7 @@ class Params:
     frequency_hz: float = 300e9
     speed_m_s: float = 3.0
     offset_m: float = 100.0
-    gain_rad_s: float = 12000.0
+    gain_rad_s: float = 100.0
     residual_fraction: float = 1.0
     tx_dbm: float = 20.0
     gains_db: float = 60.0
@@ -18,7 +18,7 @@ class Params:
     rain_db_km: float = 0.0
     obstacle_db: float = 0.0
     duration_s: float = 10.0
-    step_s: float = 0.005
+    step_s: float = 0.001
 
 def validate(p):
     if not (p.frequency_hz > 0 and p.offset_m > 0 and p.speed_m_s >= 0 and p.gain_rad_s >= 0 and 0 <= p.residual_fraction <= 1 and p.duration_s > 0 and p.step_s > 0 and p.gas_db_km >= 0 and p.rain_db_km >= 0 and p.obstacle_db >= 0):
@@ -42,6 +42,8 @@ def adler_equilibrium(delta_f_hz, gain_rad_s):
 
 def simulate(p):
     validate(p)
+    if p.gain_rad_s * p.step_s > 0.2:
+        raise ValueError('Paso demasiado grande para la ganancia K; reduzca step_s')
     count=round(p.duration_s/p.step_s)
     if count>200000: raise ValueError('Demasiados pasos')
     h=p.duration_s/count; phi=0.0; rows=[]
