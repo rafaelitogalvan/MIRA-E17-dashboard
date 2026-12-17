@@ -2,9 +2,9 @@
 
 Pregunta Faro: ¿Cómo podemos modelar y simular un radioenlace móvil de alta frecuencia para identificar en qué condiciones de movimiento, atmósfera y geometría se mantiene la sincronización y llega suficiente potencia al receptor?
 
-Abra `dashboard/index.html` en un navegador. El tablero es un prototipo P3 local, calculado en JavaScript, con versiones v0 y v1 y un contraste analítico de Adler. El caso ilustrativo es 300 GHz. No constituye validación con mediciones de Santa Marta.
+Ejecute `python server.py` desde esta carpeta y abra la URL local que imprime. El tablero consulta el motor Python para calcular trayectorias de fase y potencia; incluye v0 y v1, seis escenarios, animación, exportaciones CSV/JSON y evidencia P3. El caso ilustrativo es 300 GHz. No constituye validación con mediciones de Santa Marta.
 
-Para regenerar métricas y seis escenarios: `python results/generate.py`. Para las pruebas: `python -m unittest discover -s tests -v`. Los CSV y JSON resultantes están en `results/`. El tablero visual aún no lee el motor Python; ambos deben integrarse antes de usarlo como producto final.
+Para regenerar métricas y seis escenarios: `python results/generate.py`. Para las pruebas: `python -m unittest discover -s tests -v`. Los CSV y JSON resultantes están en `results/`.
 
 `legado/` conserva sin modificaciones los archivos del Atlas v0.4. No se ejecutó MATLAB ni Simulink en este equipo.
 
