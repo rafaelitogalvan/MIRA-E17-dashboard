@@ -1,0 +1,8 @@
+MIRA E17 · Entrega P3 v1.0.0 (Modelado e Ingeniería de Radioenlaces Avanzados).
+Autora: Sheyla Castañeda Rubio (E17) · Bina E17+E05 · Tríada T4.
+
+Manos: Reconstruí MIRA Explorador (FastAPI + React/TypeScript/Plotly/Three.js local sin CDN) sobre el núcleo modular Python (v0 fase Adler, v1 enlace integrado con bloqueo geométrico 2D, y lit-Adler1946). Regeneré el Atlas A01–A06, los 6 escenarios diferenciados y ejecuté 24 pruebas Python/API más verificación visual Playwright en 800x600, 1366x768 y 1920x1080.
+
+Cabeza: Verifiqué que el umbral estático de Adler (|2πΔf| <= K) no garantiza enganche dinámico cuando el Doppler varía y que mantener separadas la suficiencia de potencia y la sincronización permite diagnosticar qué parámetro ajustar (K vs presupuesto RF). Audité el CSV legado de 23 puntos a 300 GHz y confirmé que corresponde a respaldo sintético (FSPL − 3,02 dB), manteniendo la validación experimental como pendiente.
+
+Corazón: Sostengo TRL 3 con evidencia trazable en pruebas, métricas y repositorio. Queda pendiente recuperar el archivo mediciones.xlsx original con licencia verificada, ejecutar MATLAB/Simulink en entorno local con licencia y completar el acta de prueba cruzada con E05.

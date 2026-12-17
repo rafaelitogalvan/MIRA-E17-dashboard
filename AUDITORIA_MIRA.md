@@ -12,4 +12,3 @@
 Se localizó una [página de conjuntos de datos del laboratorio de Niigata](https://radio.eng.niigata-u.ac.jp/datasets/sub-thz/) con un archivo anunciado para el escenario de calle urbana a 154/300 GHz. No se pudo descargar el XLSX: la consulta web no abrió el archivo y Python rechazó su certificado TLS. No se desactivó la verificación del certificado. Aún no se ha demostrado que ese XLSX corresponda a los 23 puntos del legado. Además, la página combina una mención a CC BY 4.0 con una restricción escrita para uso comercial; revisar licencia antes de redistribuir datos.
 
 HORIZON se revisó como referencia de organización e interfaz, no como fuente del modelo E17. [Repositorio](https://github.com/rafaelitogalvan/HORIZON-paquete).
-

@@ -15,4 +15,3 @@ Problemas y prioridad: ______
 Firma o constancia de participación: ______
 
 Esta plantilla no registra una prueba realizada.
-
