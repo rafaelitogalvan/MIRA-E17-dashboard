@@ -17,5 +17,11 @@ class CoreTests(unittest.TestCase):
   with self.assertRaises(ValueError): simulate(Params(offset_m=0))
  def test_finite(self):
   self.assertTrue(all(isfinite(x['phase_rad']) for x in simulate(Params(duration_s=0.1))))
+ def test_step_guard(self):
+  with self.assertRaises(ValueError): simulate(Params(gain_rad_s=1000,step_s=.01))
+ def test_trajectory_sign(self):
+  p=Params(speed_m_s=5);self.assertGreater(geometry(-1,p)[1],0);self.assertLess(geometry(1,p)[1],0)
+ def test_doppler_zero_time(self):
+  self.assertEqual(geometry(0,Params())[1],0)
 if __name__=='__main__': unittest.main()
 
