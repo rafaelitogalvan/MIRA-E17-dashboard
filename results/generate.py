@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from p1_modelo.core import Params, simulate  # noqa: E402
+from p1_modelo.core import Params, simulate, adler_equilibrium  # noqa: E402
 
 SCENARIOS = {
     "nominal": {},
@@ -40,7 +40,12 @@ def run():
             "min_margin_db": min(row["margin_db"] for row in rows),
         }
     timings = []
+    v0_timings = []
     for _ in range(20):
+        start = time.perf_counter()
+        for offset_hz in range(-10, 11):
+            adler_equilibrium(offset_hz, base.gain_rad_s)
+        v0_timings.append(1000 * (time.perf_counter() - start))
         start = time.perf_counter()
         simulate(base)
         timings.append(1000 * (time.perf_counter() - start))
@@ -52,7 +57,8 @@ def run():
         "python": platform.python_version(),
         "script": "results/generate.py",
         "error": {"reference": "A=A", "max_abs_rad": max(abs(x["phase_rad"]-y["phase_rad"]) for x,y in zip(a,simulate(base))), "experimental": "pendiente"},
-        "compute_time_v1": {"median_ms": statistics.median(timings), "p95_ms": sorted(timings)[18], "runs": 20},
+        "compute_time_v0": {"median_ms": statistics.median(v0_timings), "p95_ms": sorted(v0_timings)[18], "runs": 20, "task": "21 soluciones analíticas para Doppler constante"},
+        "compute_time_v1": {"median_ms": statistics.median(timings), "p95_ms": sorted(timings)[18], "runs": 20, "task": "1001 muestras temporales con RK4; tareas distintas a v0"},
         "robustness": {"step_comparison_s": [0.001, 0.0005], "max_abs_phase_rad": max(abs(x["phase_rad"]-y["phase_rad"]) for x,y in zip(a,b))},
         "utility": {"status": "pendiente de prueba real con usuario"},
     }
