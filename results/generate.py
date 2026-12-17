@@ -19,7 +19,7 @@ SCENARIOS = {
     "potencia_insuficiente": {"tx_dbm": -30},
     "bloqueo": {"obstacle_db": 30},
     "lluvia_intensa_supuesta": {"rain_db_km": 25},
-    "perdida_umbral_estatico": {"gain_rad_s": 100},
+    "perdida_umbral_estatico": {"gain_rad_s": 1},
 }
 
 
