@@ -6,6 +6,7 @@ import {
   BookOpen,
   CloudRain,
   Compass,
+  Database,
   FlaskConical,
   Gauge,
   GitCompare,
@@ -22,6 +23,7 @@ export const NAV_ITEMS = [
   { path: '/atmosfera', label: 'Atmósfera y potencia', short: 'Atmósfera', group: 'Modelado Físico', icon: CloudRain },
   { path: '/sincronizacion', label: 'Sincronización', short: 'Adler', group: 'Modelado Físico', icon: Activity },
   { path: '/versiones', label: 'Comparación', short: 'A/B', group: 'Verificación P2/P3', icon: GitCompare },
+  { path: '/literatura', label: 'Niigata 300 GHz y Adler', short: 'Niigata', group: 'Verificación P2/P3', icon: Database },
   { path: '/atlas', label: 'Atlas', short: 'Atlas', group: 'Verificación P2/P3', icon: Layers },
   { path: '/metricas', label: 'Métricas', short: 'Métricas', group: 'Verificación P2/P3', icon: Gauge },
   { path: '/trl', label: 'Roadmap TRL', short: 'TRL', group: 'Verificación P2/P3', icon: Award },
@@ -40,7 +42,7 @@ export const NavRail: React.FC = () => {
       {navExpanded && (
         <div className="mira-rail-head">
           <span>MIRA Explorador</span>
-          <span className="tabular" style={{ color: '#EA8F63' }}>11 vistas</span>
+          <span className="tabular" style={{ color: '#B95736' }}>12 vistas</span>
         </div>
       )}
       {groups.map((grp) => (

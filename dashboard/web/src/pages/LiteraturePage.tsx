@@ -1,5 +1,5 @@
-import React from 'react';
-import { CheckCircle2, ExternalLink, FileWarning } from 'lucide-react';
+import React, { useState } from 'react';
+import { CheckCircle2, Database, ExternalLink } from 'lucide-react';
 import { ScientificPlot } from '../components/ScientificPlot';
 import { MIRA_PLOT_COLORS, miraPlotLayout } from '../lib/plotTheme';
 import { useMiraStore } from '../store/useMiraStore';
@@ -7,11 +7,12 @@ import { useMiraStore } from '../store/useMiraStore';
 export const LiteraturePage: React.FC = () => {
   const { literatureData } = useMiraStore();
   const lit = literatureData as Record<string, any> | null;
+  const [bandKey, setBandKey] = useState<'los_300' | 'nlos_300' | 'los_154' | 'nlos_154'>('los_300');
 
   if (!lit) {
     return (
       <div className="mira-page-scroll">
-        <div className="mira-card" style={{ padding: 20 }}>Cargando módulo de contraste bibliográfico…</div>
+        <div className="mira-card" style={{ padding: 20 }}>Cargando módulo de contraste bibliográfico y experimental…</div>
       </div>
     );
   }
@@ -21,10 +22,124 @@ export const LiteraturePage: React.FC = () => {
   const eqRows = primary.equivalence_table as any[];
   const secondary = lit.secondary_references as any[];
   const audit = lit.experimental_audit;
+  const niigata = lit.niigata_validation as Record<string, any> | undefined;
+  const activeBand = niigata?.bands?.[bandKey];
+  const validRows = (activeBand?.rows ?? []).filter((r: any) => r.pl_meas_db !== null && r.pl_meas_db !== undefined);
 
   return (
     <div className="mira-page-scroll">
-      {/* Cita verificada y prueba de reproducción */}
+      {/* BLOQUE 1: Contraste Experimental Real Niigata 154 / 300 GHz */}
+      {niigata && activeBand && (
+        <div className="mira-card" style={{ padding: 14 }}>
+          <div className="mira-plot-header" style={{ margin: '-14px -14px 12px', flexWrap: 'wrap', gap: 8 }}>
+            <div>
+              <div className="mira-plot-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <Database size={14} /> Validación Experimental Real · Niigata University (154 / 300 GHz · arXiv:2509.10752)
+              </div>
+              <div className="mira-plot-sub">
+                30 posiciones medidas en cañón urbano (23 LoS + 7 NLoS) frente a FSPL, MIRA (FSPL + gases), modelo CI/FI e ITU-R P.1411-13 ABG
+              </div>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+              {([
+                ['los_300', '300 GHz LoS (23 pts)'],
+                ['nlos_300', '300 GHz NLoS (6 pts)'],
+                ['los_154', '154 GHz LoS (23 pts)'],
+                ['nlos_154', '154 GHz NLoS (7 pts)'],
+              ] as const).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  className={`mira-btn ${bandKey === key ? 'mira-btn-primary' : ''}`}
+                  onClick={() => setBandKey(key)}
+                >
+                  {label}
+                </button>
+              ))}
+              <span className="mira-pill ok">
+                <CheckCircle2 size={12} /> Datos reales integrados
+              </span>
+            </div>
+          </div>
+
+          <div className="mira-grid-3" style={{ marginBottom: 12 }}>
+            <div className="mira-metric-hero-card" style={{ padding: 10 }}>
+              <div className="mira-small">RMSE vs FSPL / MIRA (FSPL + gases)</div>
+              <div className="mira-metric-hero-val tabular" style={{ fontSize: 18 }}>
+                {activeBand.metrics.fspl.rmse_db.toFixed(2)} dB / {activeBand.metrics.mira_fspl_gas.rmse_db.toFixed(2)} dB
+              </div>
+              <div className="mira-small tabular">Sesgo medio medido − FSPL: {activeBand.metrics.fspl.bias_db >= 0 ? '+' : ''}{activeBand.metrics.fspl.bias_db.toFixed(2)} dB</div>
+            </div>
+            <div className="mira-metric-hero-card" style={{ padding: 10 }}>
+              <div className="mira-small">RMSE Modelo CI / FI (Tabla II Niigata)</div>
+              <div className="mira-metric-hero-val tabular" style={{ fontSize: 18 }}>
+                {activeBand.metrics.ci_model.rmse_db.toFixed(2)} dB / {activeBand.metrics.fi_model.rmse_db.toFixed(2)} dB
+              </div>
+              <div className="mira-small tabular">ITU-R P.1411-13 ABG RMSE: {activeBand.metrics.itur_p1411_abg.rmse_db.toFixed(2)} dB</div>
+            </div>
+            <div className="mira-metric-hero-card" style={{ padding: 10 }}>
+              <div className="mira-small">Escenario físico medido</div>
+              <div className="mira-metric-hero-val" style={{ fontSize: 15 }}>
+                {activeBand.freq_ghz} GHz · {activeBand.scenario} ({activeBand.valid_points}/{activeBand.total_points} válidos)
+              </div>
+              <div className="mira-small">Tx h = 3,0 m · Rx h = 1,2 m · Bocinas 25,8–26,4 dBi</div>
+            </div>
+          </div>
+
+          <ScientificPlot
+            title={`Pérdida omnidireccional medida vs modelos · ${activeBand.freq_ghz} GHz ${activeBand.scenario} (Niigata)`}
+            subtitle="Mediciones reales PerPoint_PL (arXiv:2509.10752) comparadas con MIRA (FSPL + gases), FSPL, ajuste FI y referencia ITU-R P.1411-13 ABG"
+            height={330}
+            data={[
+              {
+                x: validRows.map((r: any) => r.distance_m),
+                y: validRows.map((r: any) => r.pl_meas_db),
+                text: validRows.map((r: any) => r.rx_id),
+                type: 'scatter',
+                mode: 'markers',
+                name: 'Medido Niigata (PL_omni)',
+                marker: { color: MIRA_PLOT_COLORS.orange, size: 8.5, line: { width: 1, color: '#FFFFFF' } },
+              },
+              {
+                x: validRows.map((r: any) => r.distance_m),
+                y: validRows.map((r: any) => r.mira_pl_db),
+                type: 'scatter',
+                mode: 'lines',
+                name: 'MIRA (FSPL + gases)',
+                line: { color: MIRA_PLOT_COLORS.teal, width: 2.3 },
+              },
+              {
+                x: validRows.map((r: any) => r.distance_m),
+                y: validRows.map((r: any) => r.fspl_db),
+                type: 'scatter',
+                mode: 'lines',
+                name: 'FSPL teórico',
+                line: { color: MIRA_PLOT_COLORS.slate, width: 1.6, dash: 'dash' },
+              },
+              {
+                x: validRows.map((r: any) => r.distance_m),
+                y: validRows.map((r: any) => r.fi_pl_db),
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Ajuste FI (Tabla II)',
+                line: { color: MIRA_PLOT_COLORS.emerald, width: 2 },
+              },
+              {
+                x: validRows.map((r: any) => r.distance_m),
+                y: validRows.map((r: any) => r.abg_pl_db),
+                type: 'scatter',
+                mode: 'lines',
+                name: 'ITU-R P.1411-13 ABG',
+                line: { color: MIRA_PLOT_COLORS.purple, width: 1.8, dash: 'dot' },
+              },
+            ]}
+            layout={miraPlotLayout('Distancia Tx–Rx d [m]', 'Pérdida de trayectoria PL_omni [dB]')}
+            exportName={`MIRA_Niigata_${bandKey}`}
+          />
+        </div>
+      )}
+
+      {/* BLOQUE 2: Cita verificada y prueba de reproducción Adler (1946) */}
       <div className="mira-card" style={{ padding: 14 }}>
         <div className="mira-plot-header" style={{ margin: '-14px -14px 12px' }}>
           <div>
@@ -60,7 +175,7 @@ export const LiteraturePage: React.FC = () => {
               type: 'scatter',
               mode: 'lines',
               name: 'Exacta arcsin(r)',
-              line: { color: MIRA_PLOT_COLORS.navy, width: 2.2 },
+              line: { color: MIRA_PLOT_COLORS.orange, width: 2.3 },
             },
             {
               x: repro.rows.map((r: any) => r.r),
@@ -110,7 +225,7 @@ export const LiteraturePage: React.FC = () => {
       <div className="mira-grid-2">
         <div className="mira-card" style={{ padding: 14 }}>
           <div className="mira-plot-header" style={{ margin: '-14px -14px 10px' }}>
-            <div className="mira-plot-title">Referencias Atmosféricas (Estado de Implementación)</div>
+            <div className="mira-plot-title">Referencias Atmosféricas y Canal Sub-THz</div>
           </div>
           {secondary.map((ref) => (
             <div key={ref.id} className="mira-audit-item">
@@ -122,13 +237,13 @@ export const LiteraturePage: React.FC = () => {
 
         <div className="mira-card" style={{ padding: 14 }}>
           <div className="mira-plot-header" style={{ margin: '-14px -14px 10px' }}>
-            <div className="mira-plot-title">Auditoría Experimental · Niigata 300 GHz</div>
-            <span className="mira-pill warn"><FileWarning size={12} /> Pendiente</span>
+            <div className="mira-plot-title">Auditoría Experimental · Niigata 154 / 300 GHz</div>
+            <span className="mira-pill ok"><CheckCircle2 size={12} /> Validado</span>
           </div>
           <p className="mira-small" style={{ marginTop: 0 }}>
-            <strong>Fuente localizada:</strong> {audit.source_name} (
+            <strong>Fuente oficial:</strong> {audit.source_name} (
             <a href={audit.url} target="_blank" rel="noreferrer" className="mira-link">
-              sitio oficial
+              arXiv:2509.10752 <ExternalLink size={11} />
             </a>
             )
           </p>

@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import 'katex/dist/katex.min.css';
 import './styles/mira.css';
+import './styles/theme.css';
 import App from './App';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

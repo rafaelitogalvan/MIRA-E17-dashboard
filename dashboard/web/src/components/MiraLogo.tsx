@@ -1,37 +1,54 @@
 import React from 'react';
 
-/** Logotipo exclusivo de MIRA: onda RF cálida convergiendo en retícula de puntería sobre borgoña y cobre. */
+/**
+ * Emblema geométrico MIRA E17 (Sub-THz 300 GHz · Sincronización Adler).
+ * Paleta oficial: Berenjena profundo (#491E34), Terracota (#BF4C24), Malva (#A66B83), Marfil (#F8F1E7).
+ */
 export const MiraLogo: React.FC<{ size?: number }> = ({ size = 28 }) => (
   <svg viewBox="0 0 64 64" width={size} height={size} fill="none" aria-hidden="true">
     <defs>
-      <linearGradient id="miraCrestBg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#5D1E35" />
-        <stop offset="100%" stopColor="#2E0C19" />
+      <linearGradient id="miraHexBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#5D2441" />
+        <stop offset="55%" stopColor="#491E34" />
+        <stop offset="100%" stopColor="#26101B" />
       </linearGradient>
-      <linearGradient id="miraCopperArc" x1="8" y1="40" x2="56" y2="20" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stopColor="#F2A673" />
-        <stop offset="55%" stopColor="#D66B3B" />
-        <stop offset="100%" stopColor="#C44D28" />
+      <linearGradient id="miraTerracottaBeam" x1="12" y1="42" x2="54" y2="20" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stopColor="#F5B286" />
+        <stop offset="50%" stopColor="#E06D43" />
+        <stop offset="100%" stopColor="#BF4C24" />
       </linearGradient>
     </defs>
-    <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#miraCrestBg)" stroke="#D98A63" strokeWidth="2.2" />
-    {/* Anillo exterior de retícula */}
-    <circle cx="32" cy="32" r="20" stroke="#85455C" strokeWidth="1.6" strokeDasharray="4 3" />
-    {/* Ejes cardinales de la "mira" */}
-    <line x1="32" y1="8" x2="32" y2="16" stroke="#E9B896" strokeWidth="2" strokeLinecap="round" />
-    <line x1="32" y1="48" x2="32" y2="56" stroke="#E9B896" strokeWidth="2" strokeLinecap="round" />
-    <line x1="8" y1="32" x2="16" y2="32" stroke="#E9B896" strokeWidth="2" strokeLinecap="round" />
-    <line x1="48" y1="32" x2="56" y2="32" stroke="#E9B896" strokeWidth="2" strokeLinecap="round" />
-    {/* Onda portadora estilizada M de MIRA en enlace Tx -> Rx */}
+
+    {/* Escudo hexagonal técnico */}
     <path
-      d="M12 37 C17 20, 23 20, 27 32 C31 44, 37 44, 41 29 C44 19, 49 21, 52 28"
-      stroke="url(#miraCopperArc)"
-      strokeWidth="3.4"
+      d="M32 3 L56.5 17.2 V46.8 L32 61 L7.5 46.8 V17.2 Z"
+      fill="url(#miraHexBg)"
+      stroke="#A66B83"
+      strokeWidth="2.1"
+      strokeLinejoin="round"
+    />
+
+    {/* Anillo de retícula y arcos de frente de onda sub-THz */}
+    <circle cx="32" cy="32" r="18.5" stroke="#A66B83" strokeOpacity="0.55" strokeWidth="1.35" strokeDasharray="3.5 3" />
+    <path d="M40 20.5 A14 14 0 0 1 40 43.5" stroke="#F8F1E7" strokeOpacity="0.45" strokeWidth="1.5" strokeLinecap="round" />
+    <path d="M44.5 16.8 A19 19 0 0 1 44.5 47.2" stroke="#E06D43" strokeOpacity="0.65" strokeWidth="1.4" strokeLinecap="round" />
+
+    {/* Ejes cardinales de puntería */}
+    <line x1="32" y1="8.5" x2="32" y2="14.5" stroke="#F8F1E7" strokeWidth="1.8" strokeLinecap="round" />
+    <line x1="32" y1="49.5" x2="32" y2="55.5" stroke="#F8F1E7" strokeWidth="1.8" strokeLinecap="round" />
+    <line x1="10" y1="32" x2="15.5" y2="32" stroke="#F8F1E7" strokeWidth="1.8" strokeLinecap="round" />
+
+    {/* Onda portadora estilizada M de MIRA convergiendo al foco */}
+    <path
+      d="M15 39 L21.5 22.5 L28 36.5 L34.5 22.5 L40.5 32 H50.5"
+      stroke="url(#miraTerracottaBeam)"
+      strokeWidth="3.2"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
-    {/* Nodo transmisor y haz al punto de mira */}
-    <circle cx="32" cy="32" r="4.4" fill="#F4A26E" stroke="#3A1121" strokeWidth="1.4" />
-    <circle cx="52" cy="28" r="2.6" fill="#FCE7D6" />
+
+    {/* Foco de enganche de fase */}
+    <circle cx="50.5" cy="32" r="3.4" fill="#F8F1E7" stroke="#BF4C24" strokeWidth="1.8" />
+    <circle cx="21.5" cy="22.5" r="2.1" fill="#F5B286" />
   </svg>
 );

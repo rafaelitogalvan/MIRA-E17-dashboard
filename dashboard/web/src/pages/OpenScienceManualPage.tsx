@@ -28,6 +28,18 @@ export const OpenScienceManualPage: React.FC = () => {
             <div><strong>Autoría:</strong> {ca?.credits?.author ?? 'Sheyla Castañeda Rubio (E17)'}</div>
             <div><strong>Organización académica:</strong> {ca?.credits?.group ?? 'Bina E17 + E05 · Tríada T4 · M&S 2026-II'}</div>
             <div><strong>Institución:</strong> {ca?.credits?.institution ?? 'Universidad del Magdalena'}</div>
+            <div>
+              <strong>Repositorio abierto:</strong>{' '}
+              <a className="mira-link" href="https://github.com/rafaelitogalvan/MIRA-E17-dashboard" target="_blank" rel="noreferrer">
+                github.com/rafaelitogalvan/MIRA-E17-dashboard <ExternalLink size={11} />
+              </a>
+            </div>
+            <div>
+              <strong>Archivo Zenodo y citación:</strong> Metadatos <code>.zenodo.json</code> y <code>CITATION.cff</code> (v2.0.0 · Licencia MIT) listos para publicación de Release en{' '}
+              <a className="mira-link" href="https://zenodo.org/" target="_blank" rel="noreferrer">
+                Zenodo <ExternalLink size={11} />
+              </a>
+            </div>
           </div>
           <ul style={{ margin: 0, paddingLeft: 18 }} className="mira-small">
             {(ca?.licenses ?? []).map((l: any, idx: number) => (

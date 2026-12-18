@@ -1,0 +1,63 @@
+{
+  "dataset_name": "Niigata University Sub-THz Channel Dataset — Street Canyon (154 / 300 GHz)",
+  "paper": "M. Kim, M. Yomoda, M. Mao, N. Kuno, K. Kitao, and S. Suyama, \"Quasi-Deterministic Modeling of Sub-THz Band Access Channels in Street Canyon Environments,\" arXiv:2509.10752.",
+  "arxiv_id": "2509.10752",
+  "url": "https://arxiv.org/abs/2509.10752",
+  "contact": "Minseok Kim, Niigata University (mskim@eng.niigata-u.ac.jp)",
+  "scenario": {
+    "environment": "Cañón urbano exterior (ancho 20–25 m, campus Universidad de Niigata; edificios > 40 m)",
+    "tx_height_m": 3.0,
+    "rx_height_m": 1.2,
+    "frequencies_ghz": [154, 300],
+    "bandwidth_ghz": [4, 8],
+    "antennas": "Antenas de bocina Tx/Rx (26,4 dBi a 154 GHz / 25,8 dBi a 300 GHz; HPBW 9° Az, 8° El; polarización vertical; ganancias removidas en PL_omni)"
+  },
+  "per_point_pl": [
+    {"rx_id": "Rx01", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 11.33, "d_300_m": 11.29, "pl_154_db": 93.96, "pl_300_db": 99.67},
+    {"rx_id": "Rx02", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 14.33, "d_300_m": 14.33, "pl_154_db": 96.40, "pl_300_db": 102.58},
+    {"rx_id": "Rx03", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 17.25, "d_300_m": 17.21, "pl_154_db": 98.83, "pl_300_db": 104.10},
+    {"rx_id": "Rx04", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 20.18, "d_300_m": 20.14, "pl_154_db": 100.29, "pl_300_db": 105.37},
+    {"rx_id": "Rx05", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 23.25, "d_300_m": 23.21, "pl_154_db": 101.74, "pl_300_db": 107.33},
+    {"rx_id": "Rx06", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 26.25, "d_300_m": 26.21, "pl_154_db": 102.33, "pl_300_db": 107.41},
+    {"rx_id": "Rx07", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 29.18, "d_300_m": 29.18, "pl_154_db": 102.95, "pl_300_db": 107.92},
+    {"rx_id": "Rx08", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 32.10, "d_300_m": 32.10, "pl_154_db": 103.50, "pl_300_db": 108.96},
+    {"rx_id": "Rx09", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 35.18, "d_300_m": 35.18, "pl_154_db": 104.90, "pl_300_db": 110.76},
+    {"rx_id": "Rx10", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 38.25, "d_300_m": 38.25, "pl_154_db": 105.72, "pl_300_db": 110.36},
+    {"rx_id": "Rx11", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 41.25, "d_300_m": 41.21, "pl_154_db": 106.24, "pl_300_db": 111.63},
+    {"rx_id": "Rx12", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 42.75, "d_300_m": 42.71, "pl_154_db": 105.95, "pl_300_db": 111.61},
+    {"rx_id": "Rx13", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 45.83, "d_300_m": 45.79, "pl_154_db": 105.19, "pl_300_db": 109.83},
+    {"rx_id": "Rx14", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 49.95, "d_300_m": 49.95, "pl_154_db": 107.79, "pl_300_db": 112.43},
+    {"rx_id": "Rx15", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 53.18, "d_300_m": 53.10, "pl_154_db": 107.85, "pl_300_db": 114.63},
+    {"rx_id": "Rx16", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 56.03, "d_300_m": 55.95, "pl_154_db": 109.27, "pl_300_db": 113.87},
+    {"rx_id": "Rx17", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 58.88, "d_300_m": 58.84, "pl_154_db": 109.60, "pl_300_db": 115.06},
+    {"rx_id": "Rx18", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 62.40, "d_300_m": 62.36, "pl_154_db": 108.02, "pl_300_db": 113.67},
+    {"rx_id": "Rx19", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 64.95, "d_300_m": 64.91, "pl_154_db": 109.47, "pl_300_db": 115.10},
+    {"rx_id": "Rx20", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 68.10, "d_300_m": 69.86, "pl_154_db": 108.44, "pl_300_db": 114.57},
+    {"rx_id": "Rx21", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 71.03, "d_300_m": 71.03, "pl_154_db": 109.83, "pl_300_db": 117.12},
+    {"rx_id": "Rx22", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 74.10, "d_300_m": 74.10, "pl_154_db": 111.52, "pl_300_db": 116.37},
+    {"rx_id": "Rx23", "tx_id": "Tx1", "scenario": "LoS", "d_154_m": 77.18, "d_300_m": 77.14, "pl_154_db": 113.13, "pl_300_db": 116.87},
+    {"rx_id": "Rx24", "tx_id": "Tx2", "scenario": "NLoS", "d_154_m": 11.00, "d_300_m": 11.00, "pl_154_db": 107.50, "pl_300_db": 109.90},
+    {"rx_id": "Rx25", "tx_id": "Tx2", "scenario": "NLoS", "d_154_m": 16.00, "d_300_m": 16.00, "pl_154_db": 112.67, "pl_300_db": 119.92},
+    {"rx_id": "Rx26", "tx_id": "Tx2", "scenario": "NLoS", "d_154_m": 21.00, "d_300_m": 21.00, "pl_154_db": 118.87, "pl_300_db": null, "remark": "300 GHz: PL = Inf (sin potencia sobre umbral de ruido); excluido del ajuste."},
+    {"rx_id": "Rx27", "tx_id": "Tx2", "scenario": "NLoS", "d_154_m": 26.00, "d_300_m": 26.00, "pl_154_db": 118.54, "pl_300_db": 125.91},
+    {"rx_id": "Rx28", "tx_id": "Tx2", "scenario": "NLoS", "d_154_m": 31.00, "d_300_m": 31.00, "pl_154_db": 121.78, "pl_300_db": 125.33},
+    {"rx_id": "Rx29", "tx_id": "Tx2", "scenario": "NLoS", "d_154_m": 36.00, "d_300_m": 36.00, "pl_154_db": 112.57, "pl_300_db": 123.93},
+    {"rx_id": "Rx30", "tx_id": "Tx2", "scenario": "NLoS", "d_154_m": 41.00, "d_300_m": 41.00, "pl_154_db": 121.03, "pl_300_db": 126.61}
+  ],
+  "pl_model_table_ii": [
+    {"scenario": "LoS", "freq_ghz": 154, "ci_n": 1.94, "ci_sigma_db": 0.85, "fi_alpha": 1.97, "fi_beta_db": 75.67, "fi_sigma_db": 0.85, "note": ""},
+    {"scenario": "LoS", "freq_ghz": 300, "ci_n": 1.92, "ci_sigma_db": 0.82, "fi_alpha": 1.95, "fi_beta_db": 81.50, "fi_sigma_db": 0.81, "note": ""},
+    {"scenario": "NLoS", "freq_ghz": 154, "ci_n": 2.88, "ci_sigma_db": 4.26, "fi_alpha": 1.86, "fi_beta_db": 90.57, "fi_sigma_db": 3.72, "note": "Preliminar (muestras limitadas)"},
+    {"scenario": "NLoS", "freq_ghz": 300, "ci_n": 2.88, "ci_sigma_db": 2.71, "fi_alpha": 2.62, "fi_beta_db": 85.65, "fi_sigma_db": 2.65, "note": "Preliminar (muestras limitadas)"}
+  ],
+  "itur_p1411_abg": {
+    "LoS": {"alpha": 2.07, "beta_db": 31.23, "gamma": 2.06},
+    "NLoS": {"alpha": 3.73, "beta_db": 16.02, "gamma": 2.26}
+  },
+  "lsp_summary_table_iii": {
+    "ds_ns_mean": {"los_154": 6.5, "los_300": 4.7, "nlos_154": 7.8, "nlos_300": 5.5},
+    "asd_deg_mean": {"los_154": 15.5, "los_300": 12.6, "nlos_154": 29.5, "nlos_300": 37.2},
+    "asa_deg_mean": {"los_154": 10.2, "los_300": 9.5, "nlos_154": 10.0, "nlos_300": 13.2},
+    "k_factor_db_mean": {"los_154": 7.01, "los_300": 7.23}
+  }
+}

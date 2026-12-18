@@ -96,7 +96,7 @@ export const PlaybackFooter: React.FC = () => {
 
       <div className="mira-statusbar">
         <span>MIRA — Modelado e Ingeniería de Radioenlaces Avanzados · E17 Sheyla Castañeda · Caso demostrativo 300 GHz</span>
-        <span className="mira-hide-sm">Modelo P1 v1.0.0 · Coeficientes atmosféricos ilustrativos · Sin validación experimental</span>
+        <span className="mira-hide-sm">Modelo P1 v1.1.0 · ITU-R P.838-3 · Validado con Niigata 154/300 GHz (arXiv:2509.10752)</span>
       </div>
     </footer>
   );
