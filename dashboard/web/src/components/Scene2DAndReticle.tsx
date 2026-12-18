@@ -21,7 +21,7 @@ export const Scene2DAndReticle: React.FC<Scene2DProps> = ({ params, rows, curren
   const minY = -maxY * 0.15;
 
   const w = 660;
-  const h = 320;
+  const h = 300;
   const ml = 54;
   const mr = 24;
   const mt = 28;
@@ -49,23 +49,20 @@ export const Scene2DAndReticle: React.FC<Scene2DProps> = ({ params, rows, curren
 
   const rayColor =
     versionId === 'v0'
-      ? staticOk ? '#2ee6d6' : '#ff5e6c'
-      : isBlocked ? '#ff5e6c' : marginOk ? '#22d39a' : '#f5b841';
+      ? staticOk ? '#C45B2C' : '#A82436'
+      : isBlocked ? '#A82436' : marginOk ? '#C45B2C' : '#C97A16';
 
-  // Posición de obstáculo geométrico si está activo
   const hasGeomObs = params.obstacle_mode === 'geometric_segment';
   const obsX1 = sx(params.obstacle_x_m - params.obstacle_half_width_m);
   const obsX2 = sx(params.obstacle_x_m + params.obstacle_half_width_m);
   const obsY1 = sy(params.obstacle_y_m + params.obstacle_half_depth_m);
   const obsY2 = sy(params.obstacle_y_m - params.obstacle_half_depth_m);
 
-  // Barra de escala en metros
   const scaleMeters = spanX > 80 ? 20 : 10;
   const scalePx = (scaleMeters / (maxX - minX)) * pw;
 
-  // Retícula de fase Adler ("Cocuyo"): φ_ref = 0 (arriba) vs φ_wrapped(t)
   const phiWrap = currentRow.phase_wrapped_rad;
-  const rC = 74;
+  const rC = 72;
   const cxR = 115;
   const cyR = 115;
   const rxAngle = -Math.PI / 2 + phiWrap;
@@ -77,27 +74,25 @@ export const Scene2DAndReticle: React.FC<Scene2DProps> = ({ params, rows, curren
 
   return (
     <div className="mira-scene-grid">
-      {/* Panel izquierdo: Geometría 2D Tx-Rx con escala en metros */}
       <div className="mira-card">
         <div className="mira-plot-header">
           <div>
-            <div className="mira-plot-title">Escena Geométrica 2D · Tx fijo (0, 0) → Rx móvil r(t) = [vt, b]</div>
+            <div className="mira-plot-title">Plano Geométrico 2D · Tx fijo (0, 0) → Rx móvil r(t) = [vt, b]</div>
             <div className="mira-plot-sub">
-              Representación geométrica espacial (m) · No dibuja campos electromagnéticos no calculados
+              Escala exacta en metros · Sin trazado de campos EM no calculados
             </div>
           </div>
           <span className="mira-badge tabular">
             d = {(currentRow.distance_m ?? params.offset_m).toFixed(2)} m
           </span>
         </div>
-        <div style={{ background: '#071521', padding: 8 }}>
-          <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 330 }}>
+        <div style={{ background: '#FFFCF8', padding: 8 }}>
+          <svg viewBox={`0 0 ${w} ${h}`} style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 320 }}>
             <defs>
               <marker id="miraArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-                <path d="M 0 1 L 9 5 L 0 9 z" fill="#38bdf8" />
+                <path d="M 0 1 L 9 5 L 0 9 z" fill="#6D3B82" />
               </marker>
             </defs>
-            {/* Cuadrícula de coordenadas */}
             {[0, 0.25, 0.5, 0.75, 1].map((f) => {
               const gx = ml + f * pw;
               const gy = mt + f * ph;
@@ -105,111 +100,89 @@ export const Scene2DAndReticle: React.FC<Scene2DProps> = ({ params, rows, curren
               const wy = maxY - f * (maxY - minY);
               return (
                 <g key={f}>
-                  <line x1={gx} y1={mt} x2={gx} y2={mt + ph} stroke="#132d42" strokeWidth="1" />
-                  <line x1={ml} y1={gy} x2={ml + pw} y2={gy} stroke="#132d42" strokeWidth="1" />
-                  <text x={gx} y={mt + ph + 16} textAnchor="middle" fill="#8bb0c9" fontSize="10" fontFamily="monospace">
+                  <line x1={gx} y1={mt} x2={gx} y2={mt + ph} stroke="#EADFD4" strokeWidth="1" />
+                  <line x1={ml} y1={gy} x2={ml + pw} y2={gy} stroke="#EADFD4" strokeWidth="1" />
+                  <text x={gx} y={mt + ph + 16} textAnchor="middle" fill="#6E565E" fontSize="10" fontFamily="monospace">
                     {wx.toFixed(0)} m
                   </text>
-                  <text x={ml - 6} y={gy + 3} textAnchor="end" fill="#8bb0c9" fontSize="10" fontFamily="monospace">
+                  <text x={ml - 6} y={gy + 3} textAnchor="end" fill="#6E565E" fontSize="10" fontFamily="monospace">
                     {wy.toFixed(0)}
                   </text>
                 </g>
               );
             })}
-            <rect x={ml} y={mt} width={pw} height={ph} fill="none" stroke="#28506e" strokeWidth="1.2" />
+            <rect x={ml} y={mt} width={pw} height={ph} fill="none" stroke="#B79E90" strokeWidth="1.2" />
 
-            {/* Despeje lateral b */}
-            <line x1={txX} y1={txY} x2={txX} y2={pathY} stroke="#416b8a" strokeDasharray="4 4" strokeWidth="1.2" />
-            <text x={txX + 6} y={(txY + pathY) / 2} fill="#9ebbd0" fontSize="10.5" fontFamily="monospace">
+            <line x1={ml + pw - 20 - scalePx} y1={mt + 14} x2={ml + pw - 20} y2={mt + 14} stroke="#4A182B" strokeWidth="2.5" />
+            <line x1={ml + pw - 20 - scalePx} y1={mt + 10} x2={ml + pw - 20 - scalePx} y2={mt + 18} stroke="#4A182B" strokeWidth="1.8" />
+            <line x1={ml + pw - 20} y1={mt + 10} x2={ml + pw - 20} y2={mt + 18} stroke="#4A182B" strokeWidth="1.8" />
+            <text x={ml + pw - 20 - scalePx / 2} y={mt + 10} textAnchor="middle" fill="#4A182B" fontSize="10" fontFamily="monospace">
+              {scaleMeters} m
+            </text>
+
+            <line x1={pathX1} y1={pathY} x2={pathX2} y2={pathY} stroke="#6D3B82" strokeWidth="2" strokeDasharray="5 4" />
+            <line x1={txX} y1={txY} x2={txX} y2={pathY} stroke="#B89F92" strokeWidth="1.2" strokeDasharray="3 3" />
+            <text x={txX + 6} y={(txY + pathY) / 2} fill="#6E565E" fontSize="10" fontFamily="monospace">
               b = {params.offset_m.toFixed(1)} m
             </text>
 
-            {/* Trayectoria rectilínea Rx */}
-            <line x1={pathX1} y1={pathY} x2={pathX2} y2={pathY} stroke="#2c5878" strokeWidth="3" strokeLinecap="round" />
-            <line x1={pathX1} y1={pathY} x2={pathX2} y2={pathY} stroke="#38bdf8" strokeWidth="1.2" strokeDasharray="6 5" />
-
-            {/* Obstáculo geométrico 2D (cuando está activo) */}
             {hasGeomObs && (
               <g>
                 <rect
                   x={Math.min(obsX1, obsX2)}
                   y={Math.min(obsY1, obsY2)}
-                  width={Math.max(4, Math.abs(obsX2 - obsX1))}
-                  height={Math.max(4, Math.abs(obsY2 - obsY1))}
-                  rx="2"
-                  fill={isBlocked ? 'rgba(255, 94, 108, 0.35)' : 'rgba(245, 184, 65, 0.25)'}
-                  stroke={isBlocked ? '#ff5e6c' : '#f5b841'}
+                  width={Math.max(8, Math.abs(obsX2 - obsX1))}
+                  height={Math.max(8, Math.abs(obsY2 - obsY1))}
+                  fill={isBlocked ? 'rgba(168, 36, 54, 0.25)' : 'rgba(196, 91, 44, 0.16)'}
+                  stroke={isBlocked ? '#A82436' : '#C45B2C'}
                   strokeWidth="1.8"
                 />
                 <text
                   x={(obsX1 + obsX2) / 2}
                   y={Math.min(obsY1, obsY2) - 5}
                   textAnchor="middle"
-                  fill={isBlocked ? '#ff8e98' : '#f5b841'}
+                  fill={isBlocked ? '#A82436' : '#8D3D1E'}
                   fontSize="10"
+                  fontFamily="monospace"
                 >
-                  Obstáculo ({params.obstacle_db.toFixed(0)} dB)
+                  Obstáculo ({params.obstacle_db} dB)
                 </text>
               </g>
             )}
 
-            {/* Rayo geométrico LoS Tx -> Rx */}
             <line
               x1={txX}
               y1={txY}
               x2={rxX}
               y2={rxY}
               stroke={rayColor}
-              strokeWidth="2.4"
+              strokeWidth="2.8"
               strokeDasharray={isBlocked ? '6 4' : undefined}
             />
 
-            {/* Vector velocidad v */}
-            {params.speed_m_s > 0 && (
-              <line
-                x1={rxX}
-                y1={rxY - 14}
-                x2={rxX + 34}
-                y2={rxY - 14}
-                stroke="#38bdf8"
-                strokeWidth="2"
-                markerEnd="url(#miraArrow)"
-              />
-            )}
-
-            {/* Tx fijo */}
-            <circle cx={txX} cy={txY} r="10" fill="rgba(46, 230, 214, 0.18)" stroke="#2ee6d6" strokeWidth="1.5" />
-            <circle cx={txX} cy={txY} r="4.5" fill="#2ee6d6" />
-            <text x={txX + 12} y={txY + 4} fill="#e6f3f7" fontSize="11.5" fontWeight="700">
+            <circle cx={txX} cy={txY} r="10" fill="rgba(74, 24, 43, 0.14)" stroke="#4A182B" strokeWidth="1.6" />
+            <circle cx={txX} cy={txY} r="4.5" fill="#C45B2C" />
+            <text x={txX + 12} y={txY + 4} fill="#23151B" fontSize="11" fontWeight="700">
               Tx (0, 0)
             </text>
 
-            {/* Rx móvil animado */}
-            <circle cx={rxX} cy={rxY} r="12" fill="rgba(245, 184, 65, 0.22)" />
-            <circle cx={rxX} cy={rxY} r="6" fill="#f5b841" stroke="#07131d" strokeWidth="1.5" />
-            <text x={rxX} y={rxY - 22} textAnchor="middle" fill="#fef3c7" fontSize="11" fontWeight="700" fontFamily="monospace">
-              Rx ({rxWorldX.toFixed(1)}, {rxWorldY.toFixed(0)}) m · v={params.speed_m_s} m/s
+            {params.speed_m_s > 0 && (
+              <line x1={rxX} y1={rxY} x2={rxX + 26} y2={rxY} stroke="#6D3B82" strokeWidth="1.8" markerEnd="url(#miraArrow)" />
+            )}
+            <circle cx={rxX} cy={rxY} r="9" fill="rgba(109, 59, 130, 0.16)" stroke="#6D3B82" strokeWidth="1.6" />
+            <circle cx={rxX} cy={rxY} r="4.2" fill="#6D3B82" />
+            <text x={rxX} y={rxY - 13} textAnchor="middle" fill="#23151B" fontSize="10.5" fontWeight="700">
+              Rx ({rxWorldX.toFixed(1)}, {rxWorldY.toFixed(0)}) m · v={params.speed_m_s.toFixed(1)} m/s
             </text>
 
-            {/* Barra de escala */}
-            <g transform={`translate(${ml + pw - scalePx - 14}, ${mt + 14})`}>
-              <line x1={0} y1={8} x2={scalePx} y2={8} stroke="#e6f3f7" strokeWidth="2" />
-              <line x1={0} y1={4} x2={0} y2={12} stroke="#e6f3f7" strokeWidth="2" />
-              <line x1={scalePx} y1={4} x2={scalePx} y2={12} stroke="#e6f3f7" strokeWidth="2" />
-              <text x={scalePx / 2} y={4} textAnchor="middle" fill="#e6f3f7" fontSize="9.5" fontFamily="monospace">
-                {scaleMeters} m
-              </text>
-            </g>
-
-            {/* Leyenda explícita */}
-            <text x={ml} y={h - 8} fill="#9ebbd0" fontSize="10">
-              Línea recta = trayecto geométrico Tx–Rx ({isBlocked ? 'NLoS obstruido' : 'LoS libre'}) · Eje Y [m]
+            <text x={ml + pw / 2} y={h - 6} textAnchor="middle" fill="#5E464F" fontSize="10.5">
+              Posición longitudinal x(t) = v·t [m] · Estado: {isBlocked ? 'BLOQUEO NLoS' : 'Línea de vista LoS'}
             </text>
           </svg>
         </div>
       </div>
 
-      {/* Panel derecho: Retícula de fase Adler ("Cocuyo") */}
+      {/* Panel derecho: Retícula polar de fase Adler */}
       <div className="mira-card">
         <div className="mira-plot-header">
           <div>
@@ -221,56 +194,48 @@ export const Scene2DAndReticle: React.FC<Scene2DProps> = ({ params, rows, curren
           </span>
         </div>
         <div className="mira-reticle-body">
-          <svg viewBox="0 0 230 230" style={{ width: 205, height: 205, display: 'block', margin: '0 auto' }}>
-            {/* Círculo de fase [-π, π] */}
-            <circle cx={cxR} cy={cyR} r={rC} fill="#081a28" stroke="#24455e" strokeWidth="2" />
-            <circle cx={cxR} cy={cyR} r={rC - 16} fill="none" stroke="#143248" strokeDasharray="3 4" />
-            {/* Arco de equilibrio estático [-π/2, +π/2] */}
-            <path
-              d={`M ${cxR - rC} ${cyR} A ${rC} ${rC} 0 0 1 ${cxR + rC} ${cyR}`}
-              fill="none"
-              stroke="rgba(46, 230, 214, 0.35)"
-              strokeWidth="4"
-            />
-            {/* Referencia 0 rad (arriba) */}
-            <line x1={cxR} y1={cyR - rC - 8} x2={cxR} y2={cyR - rC + 8} stroke="#2ee6d6" strokeWidth="2.5" />
-            <text x={cxR} y={cyR - rC - 12} textAnchor="middle" fill="#2ee6d6" fontSize="10" fontFamily="monospace">
+          <svg viewBox="0 0 230 230" style={{ width: '100%', maxWidth: 230, margin: '0 auto', display: 'block' }}>
+            <circle cx={cxR} cy={cyR} r={rC} fill="#250A15" stroke="#783A52" strokeWidth="2" />
+            <circle cx={cxR} cy={cyR} r={rC * 0.62} fill="none" stroke="#542236" strokeWidth="1" strokeDasharray="3 3" />
+            <line x1={cxR - rC - 10} y1={cyR} x2={cxR + rC + 10} y2={cyR} stroke="#632940" strokeWidth="1" />
+            <line x1={cxR} y1={cyR - rC - 10} x2={cxR} y2={cyR + rC + 10} stroke="#632940" strokeWidth="1" />
+
+            <circle cx={cxR} cy={cyR - rC} r="5" fill="#F2A673" />
+            <text x={cxR} y={cyR - rC - 11} textAnchor="middle" fill="#FFE0C9" fontSize="10" fontWeight="700">
               Ref 0 rad
             </text>
-            <text x={cxR + rC + 10} y={cyR + 4} fill="#8bb0c9" fontSize="9.5" fontFamily="monospace">+π/2</text>
-            <text x={cxR - rC - 26} y={cyR + 4} fill="#8bb0c9" fontSize="9.5" fontFamily="monospace">-π/2</text>
+            <text x={cxR + rC + 10} y={cyR + 4} fill="#DFC0B4" fontSize="9.5">+π/2</text>
+            <text x={cxR - rC - 28} y={cyR + 4} fill="#DFC0B4" fontSize="9.5">-π/2</text>
 
-            {/* Vector de fase instantánea */}
-            <line
-              x1={cxR}
-              y1={cyR}
-              x2={dotX}
-              y2={dotY}
-              stroke={lockedStatic ? '#f5b841' : '#ff5e6c'}
-              strokeWidth="2.5"
-            />
-            <circle
-              cx={dotX}
-              cy={dotY}
-              r={lowSlope && lockedStatic ? 9 : 7}
-              fill={lockedStatic ? '#f5b841' : '#ff5e6c'}
-              fillOpacity="0.28"
-            />
-            <circle cx={dotX} cy={dotY} r="5.5" fill={lockedStatic ? '#f5b841' : '#ff5e6c'} stroke="#07131d" strokeWidth="1.5" />
-            <circle cx={cxR} cy={cyR} r="4" fill="#9ebbd0" />
+            <line x1={cxR} y1={cyR} x2={dotX} y2={dotY} stroke="#E28858" strokeWidth="2.8" strokeLinecap="round" />
+            <circle cx={dotX} cy={dotY} r="7" fill={lockedStatic ? '#F2A673' : '#DF5366'} stroke="#250A15" strokeWidth="2" />
+            <circle cx={cxR} cy={cyR} r="3.5" fill="#FFF7F0" />
 
-            {/* Lectura central */}
-            <text x={cxR} y={cyR + 28} textAnchor="middle" fill="#e6f3f7" fontSize="12" fontWeight="700" fontFamily="monospace">
+            <text x={cxR} y={cyR + 28} textAnchor="middle" fill="#FFF7F0" fontSize="12" fontFamily="monospace" fontWeight="700">
               {phiWrap.toFixed(3)} rad
             </text>
-            <text x={cxR} y={cyR + 44} textAnchor="middle" fill="#9ebbd0" fontSize="10" fontFamily="monospace">
+            <text x={cxR} y={cyR + 43} textAnchor="middle" fill="#E9C6B7" fontSize="9.5" fontFamily="monospace">
               dφ/dt = {currentRow.phase_slope_rad_s.toFixed(2)} rad/s
             </text>
           </svg>
+
           <div className="mira-reticle-stats tabular">
-            <div><span>φ continua</span><strong>{currentRow.phase_rad.toFixed(3)} rad</strong></div>
-            <div><span>Δf residual</span><strong>{currentRow.residual_doppler_hz.toFixed(2)} Hz</strong></div>
-            <div><span>Umbral K</span><strong>{params.gain_rad_s.toFixed(1)} rad/s</strong></div>
+            <div>
+              <span>φ continua</span>
+              <strong>{currentRow.phase_rad.toFixed(2)} rad</strong>
+            </div>
+            <div>
+              <span>2πΔf / K</span>
+              <strong>
+                {params.gain_rad_s > 0
+                  ? ((2 * Math.PI * currentRow.residual_doppler_hz) / params.gain_rad_s).toFixed(3)
+                  : '∞'}
+              </strong>
+            </div>
+            <div>
+              <span>Equilibrio φ_s</span>
+              <strong>{currentRow.equilibrium_rad != null ? `${currentRow.equilibrium_rad.toFixed(3)}` : 'No existe'}</strong>
+            </div>
           </div>
         </div>
       </div>

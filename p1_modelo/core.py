@@ -5,7 +5,7 @@ Mantiene separadas la física de propagación (potencia/margen) y la dinámica a
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from math import asin, cos, isfinite, log10, pi, sin, sqrt
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -377,3 +377,60 @@ def summarize_service(
 
 def params_to_dict(p: Params) -> Dict[str, Any]:
     return asdict(p)
+
+
+def sweep_atmosphere_and_geometry(p: Params) -> Dict[str, Any]:
+    """Barridos paramétricos reales de lluvia supuesta γ_R y despeje lateral b (fuente única Core)."""
+    validate(p)
+    t_eval = p.start_time_s + p.duration_s
+    t_ref = 0.0 if p.start_time_s <= 0.0 <= t_eval else p.start_time_s
+
+    rain_rates = [float(i * 5) for i in range(17)]  # 0..80 dB/km
+    rain_sweep = []
+    for gr in rain_rates:
+        pr = replace(p, rain_db_km=gr)
+        lk0 = link(t_ref, pr)
+        lke = link(t_eval, pr)
+        rain_sweep.append(
+            {
+                "rain_db_km": gr,
+                "margin_closest_db": lk0["margin_db"],
+                "margin_end_db": lke["margin_db"],
+                "rain_loss_closest_db": lk0["rain_loss_db"],
+                "total_loss_closest_db": lk0["total_loss_db"],
+            }
+        )
+
+    b_min = max(10.0, p.offset_m * 0.2)
+    b_max = max(600.0, p.offset_m * 2.0)
+    n_b = 25
+    b_sweep = []
+    for idx in range(n_b):
+        b_val = b_min + (b_max - b_min) * (idx / (n_b - 1))
+        pb = replace(p, offset_m=b_val)
+        lk = link(t_ref, pb)
+        # Máximo Doppler residual en los extremos o horizonte muestreado
+        max_abs_res_fd = 0.0
+        for s_idx in range(41):
+            ts = pb.start_time_s + pb.duration_s * (s_idx / 40.0)
+            _, fd = geometry(ts, pb)
+            max_abs_res_fd = max(max_abs_res_fd, abs(pb.residual_fraction * fd))
+        k_crit = 2.0 * pi * max_abs_res_fd
+        b_sweep.append(
+            {
+                "offset_m": b_val,
+                "fspl_db": lk["fspl_db"],
+                "gas_loss_db": lk["gas_loss_db"],
+                "rain_loss_db": lk["rain_loss_db"],
+                "margin_closest_db": lk["margin_db"],
+                "critical_gain_rad_s": k_crit,
+                "max_residual_doppler_hz": max_abs_res_fd,
+            }
+        )
+
+    return {
+        "t_ref_s": t_ref,
+        "t_end_s": t_eval,
+        "rain_sweep": rain_sweep,
+        "offset_sweep": b_sweep,
+    }

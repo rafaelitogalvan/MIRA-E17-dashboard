@@ -20,7 +20,7 @@ const GROUPS: { title: string; badge: string; fields: FieldSpec[] }[] = [
     badge: 'Física',
     fields: [
       { key: 'frequency_hz', label: 'Frecuencia f_c', unit: 'GHz', min: 1, max: 1000, step: 1, scale: 1e9, assumption: 'Caso demostrativo: 300 GHz; alcance conceptual mmWave/sub-THz/THz.' },
-      { key: 'speed_m_s', label: 'Velocidad v', unit: 'm/s', min: 0, max: 60, step: 0.5, assumption: 'Trayectoria rectilínea uniforme r(t) = [vt, b].' },
+      { key: 'speed_m_s', label: 'Velocidad v (Avión / Tren)', unit: 'm/s', min: 0, max: 250, step: 1, assumption: 'Trayectoria rectilínea uniforme r(t) = [vt, b] (25 m/s = 90 km/h; hasta 250 m/s = 900 km/h).' },
       { key: 'offset_m', label: 'Distancia lateral b', unit: 'm', min: 1, max: 1000, step: 1, assumption: 'Mínima aproximación al transmisor fijo en (0, 0); b > 0.' },
     ],
   },

@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from p1_modelo.core import Params, params_to_dict, simulate, summarize_service  # noqa: E402
+from p1_modelo.core import Params, params_to_dict, simulate, summarize_service, sweep_atmosphere_and_geometry  # noqa: E402
 from p1_modelo.versions import (  # noqa: E402
     REGISTRY,
     comparable_outputs,
@@ -150,6 +150,16 @@ def api_compare(body: CompareBody):
     try:
         p = _build_params(body.parameters)
         return compare_versions(body.left_id, body.right_id, p)
+    except (ValueError, TypeError, OverflowError, KeyError) as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+
+
+@app.post("/api/sweep")
+def api_sweep(body: Dict[str, Any]):
+    try:
+        raw_params = {k: v for k, v in body.items() if k != "version_id"}
+        p = _build_params(raw_params)
+        return sweep_atmosphere_and_geometry(p)
     except (ValueError, TypeError, OverflowError, KeyError) as exc:
         return JSONResponse(status_code=400, content={"error": str(exc)})
 

@@ -1,14 +1,15 @@
 import type { Config, Layout } from 'plotly.js-dist-min';
 
+/** Paleta científica cálida Borgoña · Terracota · Ciruela · Ámbar sobre lienzo marfil. */
 export const MIRA_PLOT_COLORS = {
-  cobalt: '#0b5ed7',
-  teal: '#00897b',
-  orange: '#d95319',
-  amber: '#b45309',
-  purple: '#7e2f8e',
-  crimson: '#c0264b',
-  navy: '#0b1c2a',
-  slate: '#64748b',
+  cobalt: '#B84A27',   // Terracota quemado principal (trayectoria / Doppler / primario)
+  teal: '#7B2D43',     // Borgoña vino intenso (margen / potencia / secundario)
+  orange: '#D97724',   // Ocre cobre cálido (distancia / envolvente)
+  amber: '#9A6312',    // Bronce dorado (umbral / advertencia)
+  purple: '#6D3B82',   // Ciruela imperial (fase / sincronizador)
+  crimson: '#A82436',  // Carmín vino (falla / pérdida / umbral crítico)
+  navy: '#3F1425',     // Expreso borgoña (ejes / referencia analítica)
+  slate: '#78626A',    // Topo cálido (grilla / auxiliares)
 };
 
 export function miraPlotLayout(
@@ -17,71 +18,71 @@ export function miraPlotLayout(
   extra?: Partial<Layout>,
 ): Partial<Layout> {
   const baseX = {
-    title: { text: xTitle, standoff: 7, font: { size: 12, color: '#0f172a' } },
+    title: { text: xTitle, standoff: 7, font: { size: 11.5, color: '#2E1A22' } },
     automargin: true,
     showgrid: true,
-    gridcolor: '#dfe7ef',
+    gridcolor: '#E9DDD1',
     gridwidth: 1,
     zeroline: true,
-    zerolinecolor: '#94a3b8',
+    zerolinecolor: '#B59E94',
     zerolinewidth: 1,
     showline: true,
-    linecolor: '#334155',
+    linecolor: '#4F353F',
     linewidth: 1.2,
     mirror: 'ticks' as const,
     ticks: 'outside' as const,
     ticklen: 5,
-    tickcolor: '#334155',
-    tickfont: { size: 11, color: '#1e293b' },
+    tickcolor: '#4F353F',
+    tickfont: { size: 10.5, color: '#3B252E' },
     minor: {
       ticks: 'outside' as const,
       ticklen: 2.5,
       showgrid: true,
-      gridcolor: '#f1f5f9',
+      gridcolor: '#F6EFE8',
     },
     showspikes: true,
     spikemode: 'across',
-    spikecolor: '#00897b',
+    spikecolor: '#B84A27',
     spikethickness: 1,
     spikedash: 'dot',
   };
 
   const baseY = {
-    title: { text: yTitle, standoff: 7, font: { size: 12, color: '#0f172a' } },
+    title: { text: yTitle, standoff: 7, font: { size: 11.5, color: '#2E1A22' } },
     automargin: true,
     showgrid: true,
-    gridcolor: '#dfe7ef',
+    gridcolor: '#E9DDD1',
     gridwidth: 1,
     zeroline: true,
-    zerolinecolor: '#94a3b8',
+    zerolinecolor: '#B59E94',
     zerolinewidth: 1,
     showline: true,
-    linecolor: '#334155',
+    linecolor: '#4F353F',
     linewidth: 1.2,
     mirror: 'ticks' as const,
     ticks: 'outside' as const,
     ticklen: 5,
-    tickcolor: '#334155',
-    tickfont: { size: 11, color: '#1e293b' },
+    tickcolor: '#4F353F',
+    tickfont: { size: 10.5, color: '#3B252E' },
     minor: {
       ticks: 'outside' as const,
       ticklen: 2.5,
       showgrid: true,
-      gridcolor: '#f1f5f9',
+      gridcolor: '#F6EFE8',
     },
   };
 
   const ex = (extra ?? {}) as Record<string, unknown>;
   return {
     autosize: true,
-    paper_bgcolor: '#ffffff',
-    plot_bgcolor: '#ffffff',
-    margin: { l: 58, r: 18, t: 52, b: 46 },
+    paper_bgcolor: '#FFFCF8',
+    plot_bgcolor: '#FFFCF8',
+    margin: { l: 58, r: 22, t: 52, b: 46 },
     separators: ',.',
     font: {
       family: 'Inter, "Segoe UI", system-ui, sans-serif',
       size: 11,
-      color: '#0f172a',
+      color: '#23151B',
     },
     legend: {
       orientation: 'h',
@@ -89,10 +90,10 @@ export function miraPlotLayout(
       xanchor: 'left',
       y: 1.02,
       yanchor: 'bottom',
-      bgcolor: 'rgba(255,255,255,0.95)',
-      bordercolor: '#cbd5e1',
+      bgcolor: 'rgba(255,252,248,0.95)',
+      bordercolor: '#D8C7B8',
       borderwidth: 1,
-      font: { size: 10, color: '#0f172a' },
+      font: { size: 10, color: '#2E1A22' },
     },
     hovermode: 'x unified',
     ...extra,

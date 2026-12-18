@@ -4,6 +4,8 @@ import type {
   IdentityData,
   MiraParams,
   SimulateResponse,
+  SweepData,
+  VehicleType,
   VersionEntry,
 } from '../types/mira';
 
@@ -60,6 +62,8 @@ interface MiraStore {
   versionsList: VersionEntry[];
   atlasData: Record<string, unknown> | null;
   literatureData: Record<string, unknown> | null;
+  sweepData: SweepData | null;
+  vehicleType: VehicleType;
   simLoading: boolean;
   simError: string | null;
   timeIndex: number;
@@ -86,6 +90,8 @@ interface MiraStore {
   setPlaybackSpeed: (s: number) => void;
   setNavExpanded: (v: boolean) => void;
   setDrawerOpen: (v: boolean) => void;
+  setVehicleType: (vt: VehicleType) => void;
+  fetchSweep: (overrideParams?: MiraParams) => Promise<void>;
   saveCurrentScenario: (name: string) => void;
   loadSavedScenario: (item: SavedScenarioItem) => Promise<void>;
   deleteSavedScenario: (id: string) => void;
@@ -115,6 +121,8 @@ export const useMiraStore = create<MiraStore>((set, get) => ({
   versionsList: [],
   atlasData: null,
   literatureData: null,
+  sweepData: null,
+  vehicleType: 'aircraft',
   simLoading: false,
   simError: null,
   timeIndex: 0,
@@ -199,6 +207,7 @@ export const useMiraStore = create<MiraStore>((set, get) => ({
         simError: null,
         timeIndex: Math.min(prevIdx, maxIdx),
       });
+      void get().fetchSweep(nextParams);
     } catch (err) {
       if (get().runSeq !== seq) return;
       set({
@@ -262,6 +271,23 @@ export const useMiraStore = create<MiraStore>((set, get) => ({
   setPlaybackSpeed: (s) => set({ playbackSpeed: s }),
   setNavExpanded: (v) => set({ navExpanded: v }),
   setDrawerOpen: (v) => set({ drawerOpen: v }),
+  setVehicleType: (vt) => set({ vehicleType: vt }),
+
+  fetchSweep: async (overrideParams) => {
+    try {
+      const p = overrideParams ?? get().params;
+      const res = await fetch('/api/sweep', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(p),
+      });
+      if (!res.ok) return;
+      const sweepData = (await res.json()) as SweepData;
+      set({ sweepData });
+    } catch {
+      // ignore optional sweep preload failure
+    }
+  },
 
   saveCurrentScenario: (name) => {
     const item: SavedScenarioItem = {

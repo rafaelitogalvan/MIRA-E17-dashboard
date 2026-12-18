@@ -1,4 +1,26 @@
 export type ObstacleMode = 'constant' | 'geometric_segment';
+export type VehicleType = 'aircraft' | 'train';
+
+export interface SweepData {
+  t_ref_s: number;
+  t_end_s: number;
+  rain_sweep: {
+    rain_db_km: number;
+    margin_closest_db: number;
+    margin_end_db: number;
+    rain_loss_closest_db: number;
+    total_loss_closest_db: number;
+  }[];
+  offset_sweep: {
+    offset_m: number;
+    fspl_db: number;
+    gas_loss_db: number;
+    rain_loss_db: number;
+    margin_closest_db: number;
+    critical_gain_rad_s: number;
+    max_residual_doppler_hz: number;
+  }[];
+}
 
 export interface MiraParams {
   frequency_hz: number;

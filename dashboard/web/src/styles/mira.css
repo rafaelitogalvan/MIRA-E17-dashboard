@@ -1,29 +1,31 @@
-/* MIRA Explorador · Design System Abyssal Cyan / Bioluminescent Teal */
+/* MIRA Explorador · Design System Burgundy Wine, Warm Parchment & Burnt Terracotta */
 :root {
-  --mira-deep: #07131d;
-  --mira-base: #0b1c2a;
-  --mira-elev: #102638;
-  --mira-hover: #163248;
-  --mira-input: #071521;
-  --mira-border: #24455e;
-  --mira-border-hi: #315b7a;
-  --mira-text-chr: #e6f3f7;
-  --mira-muted-chr: #9ebbd0;
+  --mira-deep: #2E0C19;
+  --mira-base: #421527;
+  --mira-elev: #541D33;
+  --mira-hover: #67263F;
+  --mira-input: #36101F;
+  --mira-border: #6D344A;
+  --mira-border-hi: #8E4A63;
+  --mira-text-chr: #FBF4EE;
+  --mira-muted-chr: #DFC7CF;
 
-  --mira-canvas: #dce6ef;
-  --mira-surface: #ffffff;
-  --mira-subtle: #f4f8fb;
-  --mira-text: #0f172a;
-  --mira-text-sec: #334155;
-  --mira-line: #cbd5e1;
+  --mira-canvas: #F3EAE1;
+  --mira-surface: #FFFCF8;
+  --mira-subtle: #F7EFE6;
+  --mira-text: #23151B;
+  --mira-text-sec: #5E464F;
+  --mira-line: #D8C7B8;
 
-  --mira-teal: #2ee6d6;
-  --mira-sky: #38bdf8;
-  --mira-amber: #f5b841;
-  --mira-ok: #22d39a;
-  --mira-bad: #ff5e6c;
+  --mira-teal: #E28858;     /* Cobre cálido luminoso sobre borgoña */
+  --mira-copper: #C45B2C;   /* Terracota quemado primario */
+  --mira-plum: #6D3B82;     /* Ciruela imperial secundario */
+  --mira-amber: #C97A16;    /* Ámbar bronce */
+  --mira-ok: #8D3D1E;       /* Robusto sobre crema cálida */
+  --mira-bad: #9F1D32;      /* Carmín vino */
 
   --mira-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mira-serif: "Georgia", "Cambria", "Times New Roman", serif;
   --mira-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 }
 
@@ -52,8 +54,8 @@ body,
   font-variant-numeric: tabular-nums;
 }
 
-.txt-ok { color: #047857 !important; }
-.txt-bad { color: #be123c !important; }
+.txt-ok { color: #8D3D1E !important; }
+.txt-bad { color: #9F1D32 !important; }
 
 .mira-shell {
   display: flex;
@@ -65,9 +67,9 @@ body,
 
 /* Topbar */
 .mira-topbar {
-  height: 40px;
-  padding: 0 10px;
-  background: linear-gradient(180deg, #10273a 0%, #091825 100%);
+  height: 44px;
+  padding: 0 12px;
+  background: linear-gradient(90deg, #3A1121 0%, #521A30 60%, #441527 100%);
   border-bottom: 1px solid var(--mira-border);
   display: flex;
   align-items: center;
@@ -82,30 +84,36 @@ body,
 .mira-topbar-right {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   min-width: 0;
 }
 
 .mira-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   text-decoration: none;
-  color: #f0fdfa;
+  color: #FFF7F0;
   font-weight: 700;
-  letter-spacing: 0.6px;
-  padding-right: 10px;
+  letter-spacing: 0.4px;
+  padding-right: 12px;
   border-right: 1px solid var(--mira-border);
   flex-shrink: 0;
+}
+
+.mira-brand-name {
+  font-family: var(--mira-serif);
+  font-size: 16px;
+  letter-spacing: 0.8px;
 }
 
 .mira-brand-sub {
   font-family: var(--mira-mono);
   font-size: 9.5px;
-  color: var(--mira-teal);
-  background: rgba(46, 230, 214, 0.12);
-  border: 1px solid rgba(46, 230, 214, 0.35);
-  border-radius: 3px;
+  color: #F8C9AC;
+  background: rgba(212, 114, 68, 0.22);
+  border: 1px solid rgba(226, 136, 88, 0.45);
+  border-radius: 4px;
   padding: 1px 6px;
 }
 
@@ -117,7 +125,7 @@ body,
   text-overflow: ellipsis;
 }
 .mira-breadcrumb strong {
-  color: #ffffff;
+  color: #FFF9F4;
   margin-left: 4px;
 }
 
@@ -125,13 +133,13 @@ body,
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 25px;
-  padding: 0 9px;
-  background: var(--mira-input);
+  height: 26px;
+  padding: 0 10px;
+  background: rgba(38, 10, 21, 0.72);
   border: 1px solid var(--mira-border);
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 11px;
-  color: #bae6fd;
+  color: #F7DFD0;
   white-space: nowrap;
 }
 
@@ -139,8 +147,8 @@ body,
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--mira-teal);
-  box-shadow: 0 0 6px rgba(46, 230, 214, 0.75);
+  background: #F2A673;
+  box-shadow: 0 0 6px rgba(242, 166, 115, 0.75);
 }
 
 /* Botones e inputs */
@@ -148,59 +156,60 @@ body,
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 27px;
-  padding: 0 9px;
-  border: 1px solid #94a3b8;
-  border-radius: 3px;
-  background: #ffffff;
-  color: #0f172a;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #CDB8A6;
+  border-radius: 5px;
+  background: #FFFCF8;
+  color: #2B1820;
   font-family: var(--mira-font);
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
 }
-.mira-btn:hover:not(:disabled) { background: #e2ecf5; }
+.mira-btn:hover:not(:disabled) { background: #F5EAE0; border-color: #B4967E; }
 .mira-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.mira-btn-icon { width: 27px; padding: 0; justify-content: center; }
+.mira-btn-icon { width: 28px; padding: 0; justify-content: center; }
 .mira-btn-primary {
-  background: #0b5ed7;
-  border-color: #0b5ed7;
-  color: #ffffff;
+  background: linear-gradient(180deg, #CC6334 0%, #AD4920 100%);
+  border-color: #963B16;
+  color: #FFFDFB;
 }
-.mira-btn-primary:hover:not(:disabled) { background: #094db1; }
+.mira-btn-primary:hover:not(:disabled) { background: linear-gradient(180deg, #D96D3C 0%, #B85126 100%); }
 
 .mira-topbar .mira-btn,
 .mira-drawer .mira-btn,
 .mira-footer .mira-btn {
-  background: #142c40;
+  background: #551E34;
   border-color: var(--mira-border-hi);
   color: var(--mira-text-chr);
 }
 .mira-topbar .mira-btn:hover:not(:disabled),
 .mira-drawer .mira-btn:hover:not(:disabled),
 .mira-footer .mira-btn:hover:not(:disabled) {
-  background: #1d3c56;
-  color: #ffffff;
+  background: #6B2842;
+  color: #FFFFFF;
 }
 .mira-topbar .mira-btn-accent,
 .mira-drawer .mira-btn-primary,
 .mira-footer .mira-btn-primary {
-  background: linear-gradient(180deg, #2ee6d6 0%, #16b8aa 100%);
-  border-color: #6df2e6;
-  color: #041d24;
+  background: linear-gradient(180deg, #D86C3D 0%, #B34B22 100%);
+  border-color: #F2A673;
+  color: #FFF9F4;
   font-weight: 700;
 }
 
 .mira-select,
 .mira-num-input,
 .mira-text-input {
-  height: 26px;
+  height: 27px;
   padding: 0 7px;
-  border-radius: 3px;
-  border: 1px solid #94a3b8;
-  background: #ffffff;
-  color: #0f172a;
+  border-radius: 4px;
+  border: 1px solid #CBB6A5;
+  background: #FFFFFF;
+  color: #23151B;
   font-size: 11.5px;
   font-family: var(--mira-font);
 }
@@ -211,7 +220,7 @@ body,
 .mira-footer .mira-select {
   background: var(--mira-input);
   border-color: var(--mira-border-hi);
-  color: #e6f3f7;
+  color: #FBF4EE;
 }
 .mira-num-input {
   width: 68px;
@@ -233,71 +242,75 @@ body,
   overflow: hidden;
 }
 
-/* NavRail izquierdo */
+/* NavRail izquierdo Borgoña */
 .mira-rail {
-  width: 208px;
+  width: 214px;
   flex-shrink: 0;
-  background: linear-gradient(180deg, #0d2030 0%, #07131d 100%);
+  background: linear-gradient(180deg, #431426 0%, #310D1C 72%, #240914 100%);
   border-right: 1px solid var(--mira-border);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
   overflow-x: hidden;
   transition: width 0.14s ease;
+  position: relative;
   z-index: 35;
 }
 .mira-rail.collapsed { width: 48px; }
+.mira-rail-wave {
+  margin-top: auto;
+  pointer-events: none;
+  opacity: 0.75;
+}
 
 .mira-rail-head {
+  padding: 9px 12px 7px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  padding: 8px 10px;
-  border-bottom: 1px solid var(--mira-border);
-  font-size: 10px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--mira-muted-chr);
+  letter-spacing: 0.06em;
+  color: #EBC3B0;
 }
-.mira-rail-sec {
-  padding: 6px 6px 4px;
-  border-bottom: 1px solid rgba(36, 69, 94, 0.55);
-}
+.mira-rail-sec { padding: 6px 7px 2px; }
 .mira-rail-cat {
   font-size: 9.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: #6b91ac;
-  padding: 3px 6px;
+  letter-spacing: 0.06em;
+  color: #C79DAD;
+  padding: 4px 6px;
 }
 .mira-rail-link {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px;
-  border-radius: 3px;
-  border: 1px solid transparent;
-  color: var(--mira-muted-chr);
+  padding: 7px 9px;
+  margin-bottom: 3px;
+  border-radius: 6px;
   text-decoration: none;
+  color: #F4E6EC;
   font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+.mira-rail-link:hover {
+  background: rgba(255, 240, 232, 0.08);
+  color: #FFFFFF;
+}
+.mira-rail-link.active {
+  background: linear-gradient(90deg, #C45B2C 0%, #A6451E 100%);
+  border-color: rgba(247, 191, 152, 0.55);
+  color: #FFFDF9;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(24, 5, 12, 0.35);
 }
 .mira-rail.collapsed .mira-rail-link {
   justify-content: center;
-  padding: 8px 0;
-}
-.mira-rail-link:hover {
-  background: var(--mira-hover);
-  color: #ffffff;
-}
-.mira-rail-link.active {
-  background: rgba(46, 230, 214, 0.14);
-  border-color: rgba(46, 230, 214, 0.42);
-  color: var(--mira-teal);
-  font-weight: 700;
+  padding: 8px;
 }
 
 /* Contenido principal */
@@ -318,7 +331,7 @@ body,
   min-width: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding: 12px;
+  padding: 13px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -330,9 +343,9 @@ body,
 
 .mira-card {
   background: var(--mira-surface);
-  border: 1px solid #96adc2;
-  border-radius: 4px;
-  box-shadow: 0 1px 3px rgba(7, 19, 29, 0.1);
+  border: 1px solid var(--mira-line);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(46, 12, 25, 0.06);
   overflow: hidden;
   min-width: 0;
 }
@@ -343,44 +356,44 @@ body,
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 6px 10px;
-  background: linear-gradient(180deg, #132c40 0%, #0d2030 100%);
-  border-bottom: 1px solid #07131d;
-  color: #e6f3f7;
+  padding: 8px 12px;
+  background: linear-gradient(90deg, #4A182B 0%, #61223A 100%);
+  border-bottom: 1px solid #3A1121;
+  color: #FFF7F2;
 }
 .mira-plot-title {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: #f8fafc;
+  color: #FFFDFB;
 }
 .mira-plot-sub {
   font-size: 10.5px;
-  color: #a5c3d8;
+  color: #EBD2C7;
 }
 .mira-plot-actions {
   display: inline-flex;
-  gap: 4px;
+  gap: 5px;
 }
 .mira-icon-btn {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  height: 22px;
-  padding: 0 7px;
-  border: 1px solid #355d7a;
-  border-radius: 3px;
-  background: #17354d;
-  color: #e6f3f7;
+  height: 23px;
+  padding: 0 8px;
+  border: 1px solid #8E4A63;
+  border-radius: 4px;
+  background: #5C2238;
+  color: #FFF7F2;
   font-size: 10.5px;
   font-weight: 600;
   cursor: pointer;
 }
-.mira-icon-btn:hover { background: #1f4868; }
+.mira-icon-btn:hover { background: #732C47; }
 
 .mira-plot-host {
   position: relative;
   width: 100%;
-  background: #ffffff;
+  background: #FFFCF8;
 }
 .mira-plot-inner {
   position: absolute;
@@ -390,19 +403,19 @@ body,
   position: absolute;
   inset: 0;
   z-index: 10;
-  background: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 252, 248, 0.9);
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  color: #0b1c2a;
+  color: #421527;
   font-weight: 600;
 }
 .mira-spinner {
   width: 14px;
   height: 14px;
-  border: 2px solid #cbd5e1;
-  border-top-color: #00897b;
+  border: 2px solid #E2CFC0;
+  border-top-color: #C45B2C;
   border-radius: 50%;
   animation: miraSpin 0.8s linear infinite;
 }
@@ -414,10 +427,20 @@ body,
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
+.mira-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
 .mira-scene-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr);
   gap: 12px;
+}
+@container (max-width: 680px) {
+  .mira-grid-3 {
+    grid-template-columns: 1fr;
+  }
 }
 @container (max-width: 740px) {
   .mira-grid-2,
@@ -426,13 +449,35 @@ body,
   }
 }
 
-/* Cabecera de Identidad M1 */
+/* Cabecera editorial científica */
+.mira-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 2px;
+}
+.mira-hero-title {
+  margin: 0;
+  font-family: var(--mira-serif);
+  font-size: 24px;
+  line-height: 1.15;
+  color: #2A121C;
+  letter-spacing: -0.2px;
+}
+.mira-hero-sub {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #5E464F;
+}
+
 .mira-identity-banner {
-  background: linear-gradient(135deg, #0b1e2e 0%, #112d42 100%);
-  color: #e6f3f7;
-  border: 1px solid var(--mira-border);
-  border-left: 4px solid var(--mira-teal);
-  border-radius: 4px;
+  background: linear-gradient(135deg, #FFFCF8 0%, #F8EFE6 100%);
+  color: #23151B;
+  border: 1px solid #D8C7B8;
+  border-left: 4px solid #C45B2C;
+  border-radius: 8px;
   padding: 10px 14px;
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(220px, 0.9fr);
@@ -450,20 +495,20 @@ body,
   gap: 6px;
   font-size: 11px;
   font-weight: 700;
-  color: var(--mira-teal);
+  color: #8D3D1E;
 }
 .mira-purpose {
   margin: 5px 0 6px;
-  font-size: 12.5px;
-  color: #f8fafc;
+  font-size: 12px;
+  color: #3B252E;
 }
 .mira-faro-box {
-  background: rgba(7, 19, 29, 0.6);
-  border: 1px solid #24455e;
-  border-radius: 3px;
-  padding: 6px 9px;
+  background: #F4EAE0;
+  border: 1px solid #DCCAC0;
+  border-radius: 5px;
+  padding: 6px 10px;
   font-size: 11.5px;
-  color: #cbd5e1;
+  color: #2D1820;
 }
 .mira-identity-meta {
   display: flex;
@@ -471,49 +516,92 @@ body,
   justify-content: center;
   gap: 5px;
   font-size: 11px;
-  border-left: 1px solid #24455e;
+  border-left: 1px solid #DECFC2;
   padding-left: 12px;
 }
 .mira-identity-meta div {
   display: flex;
   flex-direction: column;
 }
-.mira-identity-meta span { color: #8cb2cb; font-size: 10px; text-transform: uppercase; }
-.mira-identity-meta strong { color: #ffffff; font-weight: 600; }
+.mira-identity-meta span { color: #7C5C66; font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.mira-identity-meta strong { color: #2D141E; font-weight: 600; }
 
 .mira-badge {
   display: inline-flex;
   align-items: center;
-  padding: 1px 7px;
-  border-radius: 3px;
-  background: rgba(46, 230, 214, 0.16);
-  border: 1px solid rgba(46, 230, 214, 0.45);
-  color: #7ef7ec;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #FBE9DE;
+  border: 1px solid #DF9D7A;
+  color: #8D3D1E;
   font-size: 10.5px;
   font-weight: 700;
 }
+.mira-plot-header .mira-badge {
+  background: rgba(242, 166, 115, 0.2);
+  border-color: rgba(242, 166, 115, 0.55);
+  color: #FFE4D1;
+}
 .mira-badge-soft {
-  padding: 1px 6px;
-  border-radius: 3px;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.35);
-  color: #bae6fd;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: #F2E8F5;
+  border: 1px solid #CEB2DA;
+  color: #5E2E73;
   font-size: 10px;
+  font-weight: 600;
 }
 
 .mira-pill {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   white-space: nowrap;
 }
-.mira-pill.ok { background: #d1fae5; color: #065f46; border: 1px solid #34d399; }
-.mira-pill.warn { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; }
-.mira-pill.bad { background: #ffe4e6; color: #9f1239; border: 1px solid #fb7185; }
+.mira-pill.ok { background: #FAF0E6; color: #8A391B; border: 1px solid #D98E68; }
+.mira-pill.warn { background: #FEF4E2; color: #87500A; border: 1px solid #DF9F3A; }
+.mira-pill.bad { background: #FDECEF; color: #8B1B2E; border: 1px solid #D15C6E; }
+
+/* Tarjetas inferiores con sparkline estilo estación científica */
+.mira-metric-hero-card {
+  background: #FFFCF8;
+  border: 1px solid #D8C7B8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 2px 6px rgba(46, 12, 25, 0.05);
+}
+.mira-metric-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #4F353F;
+}
+.mira-metric-hero-val-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mira-metric-hero-val {
+  font-family: var(--mira-mono);
+  font-size: 21px;
+  font-weight: 800;
+  color: #A84420;
+  line-height: 1.1;
+}
+.mira-metric-hero-val.plum { color: #5E2E73; }
+.mira-metric-hero-val.wine { color: #7A243C; }
 
 /* KPI Strip */
 .mira-kpi-strip {
@@ -522,20 +610,20 @@ body,
   gap: 8px;
 }
 .mira-kpi {
-  background: #ffffff;
-  border: 1px solid #96adc2;
-  border-radius: 4px;
+  background: #FFFCF8;
+  border: 1px solid #D8C7B8;
+  border-radius: 6px;
   padding: 7px 10px;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.mira-kpi span { font-size: 10.5px; color: #475569; }
-.mira-kpi strong { font-size: 13px; color: #0f172a; }
+.mira-kpi span { font-size: 10.5px; color: #6E565E; }
+.mira-kpi strong { font-size: 13px; color: #23151B; }
 
 /* Retícula lateral */
 .mira-reticle-body {
-  background: #071521;
+  background: #35101F;
   padding: 10px;
   display: flex;
   flex-direction: column;
@@ -545,14 +633,14 @@ body,
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 6px;
-  background: #0b1c2a;
-  border: 1px solid #24455e;
-  border-radius: 3px;
+  background: #280B16;
+  border: 1px solid #6D344A;
+  border-radius: 4px;
   padding: 6px 8px;
-  color: #e6f3f7;
+  color: #FFF6EF;
   font-size: 10.5px;
 }
-.mira-reticle-stats span { display: block; color: #8cb2cb; font-size: 9.5px; }
+.mira-reticle-stats span { display: block; color: #DFC0B4; font-size: 9.5px; }
 
 /* Panel de decisión */
 .mira-decision-grid {
@@ -565,48 +653,49 @@ body,
   .mira-decision-grid { grid-template-columns: 1fr; }
 }
 .mira-state-card {
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 10px 12px;
-  border: 1px solid #cbd5e1;
-  background: #f8fafc;
+  border: 1px solid #D8C7B8;
+  background: #FBF6F0;
 }
-.mira-state-card.ok { background: #ecfdf5; border-color: #6ee7b7; }
-.mira-state-card.warn { background: #fffbeb; border-color: #fcd34d; }
-.mira-state-card.bad { background: #fff1f2; border-color: #fda4af; }
+.mira-state-card.ok { background: #FAF0E6; border-color: #D9926E; }
+.mira-state-card.warn { background: #FEF6E4; border-color: #E0A844; }
+.mira-state-card.bad { background: #FDEEEF; border-color: #D46A7A; }
 .mira-state-head {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 12.5px;
   margin-bottom: 5px;
+  color: #2B141D;
 }
-.mira-state-kpi { font-size: 12px; margin-bottom: 6px; }
+.mira-state-kpi { font-size: 12px; margin-bottom: 6px; color: #23151B; }
 .mira-state-meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
   font-size: 11px;
-  color: #334155;
+  color: #5E464F;
 }
-.mira-state-note { margin: 0; font-size: 11.5px; color: #334155; }
+.mira-state-note { margin: 0; font-size: 11.5px; color: #5E464F; }
 
 .mira-rec-box {
   margin: 0 12px 12px;
   padding: 9px 12px;
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  border-left: 3px solid #0b5ed7;
-  border-radius: 3px;
+  background: #F6EDE4;
+  border: 1px solid #D8C7B8;
+  border-left: 3px solid #C45B2C;
+  border-radius: 4px;
   font-size: 11.5px;
 }
-.mira-rec-title { font-weight: 700; margin-bottom: 4px; color: #0f172a; }
+.mira-rec-title { font-weight: 700; margin-bottom: 4px; color: #2B141D; }
 .mira-rec-item { margin-top: 4px; }
-.mira-rec-limit { color: #475569; font-size: 11px; margin-top: 2px; }
+.mira-rec-limit { color: #5E464F; font-size: 11px; margin-top: 2px; }
 
 .mira-subtoolbar {
-  background: #ffffff;
-  border: 1px solid #96adc2;
-  border-radius: 4px;
+  background: #FFFCF8;
+  border: 1px solid #D8C7B8;
+  border-radius: 6px;
   padding: 8px 12px;
   display: flex;
   flex-wrap: wrap;
@@ -623,20 +712,20 @@ body,
 .mira-subtoolbar-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
 .mira-info-strip {
-  background: #e0f2fe;
-  border: 1px solid #7dd3fc;
-  border-radius: 4px;
+  background: #FAF0E6;
+  border: 1px solid #DFB094;
+  border-radius: 6px;
   padding: 8px 12px;
   font-size: 12px;
-  color: #0c4a6e;
+  color: #5E2813;
 }
 
 .mira-alert-error {
-  background: #ffe4e6;
-  border: 1px solid #fb7185;
-  color: #881337;
+  background: #FDECEF;
+  border: 1px solid #D15C6E;
+  color: #7D1727;
   padding: 8px 12px;
-  border-radius: 4px;
+  border-radius: 6px;
   font-size: 12px;
 }
 
@@ -645,7 +734,7 @@ body,
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #334155;
+  color: #5E464F;
   margin-bottom: 6px;
 }
 .mira-formula-grid {
@@ -656,9 +745,9 @@ body,
 .mira-math-block {
   display: block;
   padding: 8px 10px;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 3px;
+  background: #F9F3EC;
+  border: 1px solid #DFCFC1;
+  border-radius: 4px;
   overflow-x: auto;
 }
 
@@ -672,13 +761,13 @@ body,
 .mira-table th,
 .mira-table td {
   padding: 6px 8px;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #E9DDD1;
   text-align: left;
   vertical-align: top;
 }
 .mira-table th {
-  background: #eef4f8;
-  color: #0b1c2a;
+  background: #F3E9DF;
+  color: #3A1121;
   font-weight: 700;
   font-size: 11px;
 }
@@ -694,21 +783,21 @@ body,
   display: flex;
   gap: 14px;
   font-size: 12px;
-  background: #f1f5f9;
+  background: #F7EFE6;
   padding: 5px 10px;
-  border-radius: 3px;
-  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  border: 1px solid #D8C7B8;
 }
 
 .mira-subbox {
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
-  border-radius: 4px;
+  background: #FBF6F0;
+  border: 1px solid #DFCFC1;
+  border-radius: 6px;
   padding: 10px;
   font-size: 12px;
 }
-.mira-small { font-size: 11.5px; color: #334155; line-height: 1.45; }
-.mira-link { color: #0b5ed7; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
+.mira-small { font-size: 11.5px; color: #5E464F; line-height: 1.45; }
+.mira-link { color: #A6471E; font-weight: 600; display: inline-flex; align-items: center; gap: 3px; }
 .mira-audit-item { margin-bottom: 8px; }
 
 /* TRL Ladder */
@@ -718,17 +807,17 @@ body,
   gap: 10px;
 }
 .mira-trl-step {
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 10px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #D8C7B8;
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-.mira-trl-step.done { background: #ecfdf5; border-color: #6ee7b7; }
-.mira-trl-step.next { background: #fffbeb; border-color: #fcd34d; }
+.mira-trl-step.done { background: #FAF0E6; border-color: #D9926E; }
+.mira-trl-step.next { background: #FEF6E4; border-color: #E0A844; }
 .mira-trl-head { display: flex; align-items: center; gap: 6px; font-size: 12px; }
-.mira-trl-ev { font-size: 10.5px; color: #065f46; word-break: break-word; }
+.mira-trl-ev { font-size: 10.5px; color: #8A391B; word-break: break-word; }
 
 /* Modo guiado */
 .mira-guided-steps {
@@ -738,22 +827,22 @@ body,
 }
 .mira-guided-pill {
   padding: 5px 10px;
-  border-radius: 4px;
-  border: 1px solid #94a3b8;
-  background: #f8fafc;
-  color: #0f172a;
+  border-radius: 5px;
+  border: 1px solid #CBB6A5;
+  background: #FBF6F0;
+  color: #2B1820;
   font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
 }
 .mira-guided-pill.active {
-  background: #0b1c2a;
-  border-color: #2ee6d6;
-  color: #2ee6d6;
+  background: #4A182B;
+  border-color: #E28858;
+  color: #FFE4D1;
 }
 .mira-guided-card {
   margin-top: 12px;
-  border-top: 1px solid #e2e8f0;
+  border-top: 1px solid #E5D7C9;
   padding-top: 10px;
 }
 .mira-guided-head {
@@ -768,9 +857,9 @@ body,
 /* Parameter Drawer derecho */
 .mira-drawer-backdrop { display: none; }
 .mira-drawer {
-  width: 296px;
+  width: 300px;
   flex-shrink: 0;
-  background: var(--mira-base);
+  background: linear-gradient(180deg, #421527 0%, #330E1D 100%);
   border-left: 1px solid var(--mira-border);
   color: var(--mira-text-chr);
   display: flex;
@@ -779,28 +868,28 @@ body,
   z-index: 45;
 }
 .mira-drawer-head {
-  height: 36px;
-  padding: 0 10px;
+  height: 38px;
+  padding: 0 11px;
   background: var(--mira-deep);
   border-bottom: 1px solid var(--mira-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 700;
 }
 .mira-drawer-scroll {
   flex: 1;
   overflow-y: auto;
-  padding: 8px 10px;
+  padding: 9px 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 .mira-param-box {
-  background: #081724;
+  background: rgba(34, 8, 18, 0.72);
   border: 1px solid var(--mira-border);
-  border-radius: 4px;
+  border-radius: 6px;
   padding: 8px;
 }
 .mira-param-box-head,
@@ -812,17 +901,17 @@ body,
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--mira-teal);
+  color: #F2B58F;
   cursor: pointer;
   margin-bottom: 6px;
   list-style: none;
 }
 .mira-tag-soft {
   font-size: 9.5px;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 3px;
-  background: rgba(56, 189, 248, 0.14);
-  color: #7dd3fc;
+  background: rgba(212, 114, 68, 0.24);
+  color: #FCE0CD;
 }
 .mira-field-row {
   display: flex;
@@ -856,17 +945,17 @@ body,
   gap: 6px;
   margin-bottom: 3px;
 }
-.mira-param-label { font-size: 11px; color: #e6f3f7; }
+.mira-param-label { font-size: 11px; color: #FBF4EE; }
 .mira-param-input-wrap { display: inline-flex; align-items: center; gap: 4px; }
-.mira-unit { font-family: var(--mira-mono); font-size: 10px; color: #8cb2cb; min-width: 28px; }
+.mira-unit { font-family: var(--mira-mono); font-size: 10px; color: #DFC0B4; min-width: 28px; }
 .mira-range {
   width: 100%;
-  accent-color: var(--mira-teal);
+  accent-color: #E28858;
   cursor: pointer;
 }
 .mira-param-hint {
   font-size: 9.5px;
-  color: #7ca2bd;
+  color: #D2B2BE;
   line-height: 1.25;
 }
 .mira-saved-list { display: flex; flex-direction: column; gap: 4px; }
@@ -877,19 +966,19 @@ body,
   align-items: center;
   gap: 5px;
   text-align: left;
-  background: #102638;
-  border: 1px solid #24455e;
-  color: #e6f3f7;
+  background: #541D33;
+  border: 1px solid #7C3D55;
+  color: #FBF4EE;
   padding: 4px 6px;
-  border-radius: 3px;
+  border-radius: 4px;
   font-size: 11px;
   cursor: pointer;
 }
 .mira-saved-del {
-  background: #2b141a;
-  border: 1px solid #6b2532;
-  color: #fda4af;
-  border-radius: 3px;
+  background: #611926;
+  border: 1px solid #963748;
+  color: #FAD2D8;
+  border-radius: 4px;
   padding: 0 6px;
   cursor: pointer;
 }
@@ -897,7 +986,7 @@ body,
 /* Footer y Playback */
 .mira-footer { flex-shrink: 0; }
 .mira-timeline-bar {
-  height: 34px;
+  height: 36px;
   padding: 0 10px;
   background: var(--mira-base);
   border-top: 1px solid var(--mira-border);
@@ -907,24 +996,24 @@ body,
   color: var(--mira-text-chr);
 }
 .mira-timeline-controls { display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; }
-.mira-timeline-slider { flex: 1; min-width: 60px; accent-color: var(--mira-teal); cursor: pointer; }
+.mira-timeline-slider { flex: 1; min-width: 60px; accent-color: #E28858; cursor: pointer; }
 .mira-timeline-readout {
   display: inline-flex;
   gap: 10px;
   font-size: 11px;
-  color: #bae6fd;
+  color: #F7DFD0;
   white-space: nowrap;
 }
 .mira-statusbar {
   height: 20px;
   padding: 0 10px;
-  background: #050d15;
-  border-top: 1px solid #172e42;
+  background: #230913;
+  border-top: 1px solid #4A1A2D;
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 10px;
-  color: #7ca2bd;
+  color: #D2B2BE;
   font-family: var(--mira-mono);
 }
 
@@ -933,14 +1022,14 @@ body,
   .mira-drawer-backdrop {
     display: block;
     position: fixed;
-    inset: 40px 0 54px 0;
-    background: rgba(5, 13, 21, 0.55);
+    inset: 44px 0 56px 0;
+    background: rgba(30, 8, 16, 0.55);
     z-index: 42;
   }
   .mira-drawer {
     position: fixed;
-    top: 40px;
-    bottom: 54px;
+    top: 44px;
+    bottom: 56px;
     right: 0;
     width: min(310px, 90vw);
     box-shadow: -8px 0 24px rgba(0, 0, 0, 0.45);
@@ -950,8 +1039,8 @@ body,
 @media (max-width: 1100px) {
   .mira-rail:not(.collapsed) {
     position: fixed;
-    top: 40px;
-    bottom: 54px;
+    top: 44px;
+    bottom: 56px;
     left: 0;
     width: 220px;
     box-shadow: 8px 0 24px rgba(0, 0, 0, 0.45);

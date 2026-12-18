@@ -3,9 +3,10 @@ import { DEFAULT_PARAMS, useMiraStore } from '../store/useMiraStore';
 import { NAV_ITEMS } from '../components/NavRail';
 
 describe('MIRA Explorador store y rutas', () => {
-  it('mantiene caso demostrativo a 300 GHz y 8 vistas independientes', () => {
+  it('mantiene caso demostrativo a 300 GHz y 9 vistas independientes', () => {
     expect(DEFAULT_PARAMS.frequency_hz).toBe(300e9);
-    expect(NAV_ITEMS.length).toBe(8);
+    expect(NAV_ITEMS.length).toBe(9);
+    expect(NAV_ITEMS.some((n) => n.path === '/atmosfera')).toBe(true);
   });
 
   it('actualiza parámetros locales marcando escenario como personalizado', () => {

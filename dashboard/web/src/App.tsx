@@ -5,6 +5,7 @@ import { ParameterDrawer } from './components/ParameterDrawer';
 import { PlaybackFooter } from './components/PlaybackFooter';
 import { TopHeader } from './components/TopHeader';
 import { AtlasPage } from './pages/AtlasPage';
+import { AtmosphereGeometryPage } from './pages/AtmosphereGeometryPage';
 import { GuidedDemoPage } from './pages/GuidedDemoPage';
 import { LiteraturePage } from './pages/LiteraturePage';
 import { MetricsPage } from './pages/MetricsPage';
@@ -38,6 +39,7 @@ const Shell: React.FC = () => {
             <Route path="/" element={<Navigate to="/escena" replace />} />
             <Route path="/escena" element={<ScenePage />} />
             <Route path="/temporal" element={<TemporalPage />} />
+            <Route path="/atmosfera" element={<AtmosphereGeometryPage />} />
             <Route path="/atlas" element={<AtlasPage />} />
             <Route path="/versiones" element={<VersionsPage />} />
             <Route path="/literatura" element={<LiteraturePage />} />

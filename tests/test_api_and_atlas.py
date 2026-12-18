@@ -184,6 +184,16 @@ class ServerApiTests(unittest.TestCase):
         finally:
             unregister("v-fantasma")
 
+    def test_sweep_endpoint_monotonicity(self):
+        code, sw = self._post("/api/sweep", {"offset_m": 100.0, "duration_s": 4.0, "start_time_s": -2.0})
+        self.assertEqual(code, 200)
+        rain_rows = sw["rain_sweep"]
+        self.assertEqual(len(rain_rows), 17)
+        self.assertGreater(rain_rows[0]["margin_closest_db"], rain_rows[-1]["margin_closest_db"])
+        offset_rows = sw["offset_sweep"]
+        self.assertEqual(len(offset_rows), 25)
+        self.assertGreater(offset_rows[0]["margin_closest_db"], offset_rows[-1]["margin_closest_db"])
+
 
 if __name__ == "__main__":
     unittest.main()

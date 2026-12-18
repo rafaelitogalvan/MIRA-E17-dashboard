@@ -1,5 +1,10 @@
 # Registro de Cambios · MIRA E17
 
+## 1.1.0 · 2026-12-17
+- **Rediseño visual integral Borgoña · Pergamino · Terracota:** Nuevo logotipo exclusivo `MiraLogo`, paleta cálida sin cian/azul marino/verde, tarjetas inferiores sincronizadas con minigráficas y 9 rutas independientes (incluyendo `/atmosfera` respaldada por `POST /api/sweep`).
+- **Escena 3D avanzada (`Scene3D.tsx`):** Torre reticular fija con plato parabólico orientado dinámicamente, vehículo móvil **Avión 3D** con turbinas y domo receptor (plus opción **Tren 3D**), terreno serrano visual, escalado automático para cualquier distancia y partículas animadas de lluvia proporcionales a `rain_db_km`.
+- **Verificación:** `25/25` pruebas Python/API (`POST /api/sweep` incluido), `2/2` Vitest, `0` errores TypeScript y auditoría Playwright limpia across `800×600`, `1366×768` y `1920×1080`.
+
 ## 1.0.0 · 2026-12-17
 - **Dashboard científico completo (`dashboard/web/` → `dashboard/dist/`):** Interfaz profesional en esquema Deep Ocean Teal (`#07131d` / `#2ee6d6`) con 8 vistas independientes (`/escena`, `/temporal`, `/atlas`, `/versiones`, `/literatura`, `/metricas`, `/trl`, `/sustentacion`), cero CDN, exportación CSV/JSON/PNG/SVG y modo de demostración guiada.
 - **Escena geométrica 2D + 3D (`Scene2DAndReticle.tsx`, `Scene3D.tsx`):** Visualización sincronizada en metros de Tx fijo `(0,0)`, Rx móvil `[vt, b]`, obstáculo físico con bloqueo/recuperación y retícula polar de fase Adler.

@@ -86,7 +86,7 @@ export const PlaybackFooter: React.FC = () => {
             <span className="mira-hide-sm">f_D = {current.doppler_hz.toFixed(0)} Hz</span>
             <span>φ = {current.phase_rad.toFixed(2)} rad</span>
             {versionId === 'v1' && current.margin_db !== undefined && (
-              <span style={{ color: current.margin_db >= 0 ? '#22d39a' : '#ff5e6c' }}>
+              <span style={{ color: current.margin_db >= 0 ? '#F2A673' : '#FF8E9E', fontWeight: 700 }}>
                 M = {current.margin_db.toFixed(2)} dB
               </span>
             )}

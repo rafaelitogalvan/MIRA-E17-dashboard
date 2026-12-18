@@ -9,6 +9,7 @@ fs.mkdirSync(OUT_DIR, { recursive: true });
 const ROUTES = [
   { id: '01-escena', path: '/escena', waitPlot: false },
   { id: '02-temporal', path: '/temporal', waitPlot: true },
+  { id: '02b-atmosfera', path: '/atmosfera', waitPlot: true },
   { id: '03-atlas', path: '/atlas', waitPlot: true },
   { id: '04-versiones', path: '/versiones', waitPlot: true },
   { id: '05-literatura', path: '/literatura', waitPlot: true },
@@ -75,6 +76,10 @@ const viewResults = [];
 for (const r of ROUTES) {
   await page.locator(`a.mira-rail-link[href="${r.path}"]`).click();
   await waitReady(page, r.waitPlot);
+  if (r.path === '/escena') {
+    await page.waitForSelector('#mira-3d-card canvas', { timeout: 15000 });
+    await page.waitForTimeout(900);
+  }
   const metrics = await page.evaluate(() => {
     const scrollX = document.documentElement.scrollWidth - window.innerWidth;
     const plots = Array.from(document.querySelectorAll('.js-plotly-plot')).map((el) => {
@@ -109,24 +114,31 @@ await waitReady(page, false);
 
 // 1) Cambiar escenario a bloqueo y verificar intervalo de pérdida
 await page.selectOption('#mira-scenario-sel', 'bloqueo');
-await page.waitForTimeout(700);
+await page.waitForTimeout(900);
 const bloqueoText = await page.evaluate(() => document.body.innerText);
 const bloqueoOk = /Intervalos M < 0 dB:\s*\[/.test(bloqueoText);
 await page.screenshot({ path: path.join(OUT_DIR, '09-escenario-bloqueo_1366x768.png'), fullPage: false });
 
-// 2) Probar vista 3D interactiva (esperar canvas renderizado)
-await page.getByRole('button', { name: /Vista 3D Geométrica/i }).click();
+// 2) Probar vista 3D con lluvia intensa supuesta (Avión 3D + gotas de lluvia)
+await page.selectOption('#mira-scenario-sel', 'lluvia_intensa_supuesta');
 await page.waitForSelector('#mira-3d-card canvas', { timeout: 15000 });
-await page.evaluate(() => document.getElementById('mira-3d-card')?.scrollIntoView({ block: 'center' }));
-await page.waitForTimeout(1400);
+await page.waitForTimeout(1200);
 const has3dCanvas = await page.evaluate(() => {
   const c = document.querySelector('#mira-3d-card canvas');
   return Boolean(c && c.getBoundingClientRect().width > 200 && c.getBoundingClientRect().height > 200);
 });
 await page.screenshot({ path: path.join(OUT_DIR, '10-escena-3d_1366x768.png'), fullPage: false });
 
-// 3) Probar animación temporal (Play/Pausar)
+// 2b) Cambiar a Tren 3D
+await page.getByRole('button', { name: /Tren 3D/i }).click();
+await page.waitForTimeout(700);
+await page.screenshot({ path: path.join(OUT_DIR, '12-escena-tren3d_1366x768.png'), fullPage: false });
+await page.getByRole('button', { name: /Avión 3D/i }).click();
+
+// 3) Probar vista 2D + animación temporal (Play/Pausar)
 await page.getByRole('button', { name: /Vista 2D/i }).click();
+await page.waitForTimeout(450);
+await page.screenshot({ path: path.join(OUT_DIR, '13-escena-2d_1366x768.png'), fullPage: false });
 const tBefore = await page.locator('.mira-timeline-readout').innerText();
 await page.click('#mira-play-btn');
 await page.waitForTimeout(600);

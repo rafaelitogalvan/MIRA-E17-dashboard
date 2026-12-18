@@ -1,31 +1,31 @@
-# Design System · MIRA Explorador (`v1.0.0`)
+# Design System · MIRA Explorador (`v1.1.0`)
 
 ## Identidad Visual
-- **Marca:** MIRA — Modelado e Ingeniería de Radioenlaces Avanzados (`MIRA Enlace v1.0.0` + `MIRA Explorador v1.0.0`).
-- **Símbolo propio:** Retícula de puntería RF con ejes ortogonales y dos arcos de fase convergiendo en sincronía (inspiración biomimética en la coordinación rítmica de destellos de luciérnagas).
-- **Dirección estética:** Estación científica *Abyssal Cyan & Bioluminescent Teal* con hojas de figuras científicas en blanco puro estilo MATLAB/IEEE.
+- **Marca:** MIRA — Modelado e Ingeniería de Radioenlaces Avanzados (`MIRA Enlace v1.0.0` + `MIRA Explorador v1.1.0`).
+- **Símbolo propio (`MiraLogo.tsx`):** Retícula de puntería RF sobre escudo borgoña `#5D1E35`/`#2E0C19` con borde cobre `#D98A63` y onda portadora cálida `Tx -> Rx` en terracota/cobre convergiendo al punto de mira.
+- **Dirección estética:** *Burgundy Wine, Warm Parchment & Burnt Terracotta* con hojas de figuras científicas en marfil `#FFFCF8`, evitando deliberadamente azules navales, cianes y verdes genéricos.
 
 ## Paleta de Colores (Tokens CSS)
 | Token | Hex | Uso |
 |---|---|---|
-| `--mira-deep` | `#07131d` | Fondo profundo de cabecera del inspector y lienzo 2D/3D |
-| `--mira-base` | `#0b1c2a` | Marco lateral de parámetros y barra temporal |
-| `--mira-elev` | `#102638` | Superficies elevadas del chrome |
-| `--mira-border` | `#24455e` | Bordes estructurales |
-| `--mira-canvas` | `#dce6ef` | Lienzo principal detrás de tarjetas científicas |
-| `--mira-surface` | `#ffffff` | Hojas de gráficas científicas y tablas |
-| `--mira-teal` | `#2ee6d6` | Acento primario de marca y foco activo |
-| `--mira-sky` | `#38bdf8` | Trayectoria móvil y lectura tabular |
-| `--mira-amber` | `#f5b841` | Umbral estático / estado transitorio / pendiente |
-| `--mira-ok` | `#22d39a` | Condición calculada favorable (siempre acompañada de texto) |
-| `--mira-bad` | `#ff5e6c` | Condición calculada desfavorable o bloqueo LoS |
+| `--mira-deep` | `#2E0C19` | Fondo profundo de cabecera del inspector y barra inferior |
+| `--mira-base` | `#421527` | Carril lateral izquierdo, panel derecho y barra de reproducción |
+| `--mira-elev` | `#541D33` | Controles y superficies elevadas sobre borgoña |
+| `--mira-border` | `#6D344A` | Bordes estructurales del marco |
+| `--mira-canvas` | `#F3EAE1` | Lienzo principal crema pergamino |
+| `--mira-surface` | `#FFFCF8` | Tarjetas operativas, tablas y hojas de gráficas científicas |
+| `--mira-teal` | `#E28858` | Acento cobre luminoso sobre fondos borgoña |
+| `--mira-copper` | `#C45B2C` | Acento terracota primario y elemento activo de navegación |
+| `--mira-plum` | `#6D3B82` | Serie secundaria de sincronización/fase y trayectoria |
+| `--mira-amber` | `#C97A16` | Estado transitorio o advertencia |
+| `--mira-ok` | `#8D3D1E` | Condición calculada favorable sobre etiqueta crema `#FAF0E6` |
+| `--mira-bad` | `#9F1D32` | Margen negativo, pérdida de enganche o bloqueo NLoS |
 
 ## Paleta de Trazas Científicas (`plotTheme.ts`)
-- Azul cobalto `#0b5ed7`, Teal `#00897b`, Naranja `#d95319`, Ámbar `#b45309`, Púrpura `#7e2f8e`, Carmesí `#c0264b`.
-- Fondo blanco `#ffffff`, ejes con marcas externas y espejo (`mirror: 'ticks'`), separador decimal colombiano (`separators: ',.'`) y tipografía tabular monoespaciada.
+- Terracota `#B84A27`, Borgoña `#7B2D43`, Ocre `#D97724`, Ciruela `#6D3B82`, Carmín `#A82436`, Expreso `#3F1425`.
+- Fondo `#FFFCF8`, ejes con marcas externas y espejo (`mirror: 'ticks'`), separador decimal colombiano (`separators: ',.'`) y tipografía tabular monoespaciada.
 
-## Reglas de Composición y Accesibilidad
-1. Todo color operativo se acompaña de texto explícito (`Enganchado`, `Fuera umbral`, `M >= 0 dB`, `Pendiente`).
+## Escena 3D y Reglas de Composición
+1. Torre reticular 3D con plato parabólico orientado en tiempo real al móvil + baliza aeronáutica + vehículo móvil **Avión 3D** o **Tren 3D** con lluvia animada proporcional a `rain_db_km` y terreno serrano visual declarado.
 2. Cero dependencias de CDN: `katex`, `plotly.js-dist-min`, `three` y fuentes se empaquetan en `dashboard/dist/`.
 3. Cero desbordamiento horizontal (`scrollX === 0`) probado en `800×600`, `1366×768` y `1920×1080`.
-4. En pantallas menores a `1280 px`, el inspector derecho pasa a cajón superpuesto para no aplastar las gráficas.

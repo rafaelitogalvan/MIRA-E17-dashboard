@@ -1,26 +1,207 @@
 import React, { Suspense, lazy, useState } from 'react';
-import { Box, Eye, Info } from 'lucide-react';
+import { Activity, BarChart3, Box, Compass, Eye, Radio } from 'lucide-react';
 import { DecisionPanel } from '../components/DecisionPanel';
 import { MathFormula } from '../components/MathFormula';
 import { Scene2DAndReticle } from '../components/Scene2DAndReticle';
 import { useMiraStore } from '../store/useMiraStore';
+import type { SimRow } from '../types/mira';
 
 const Scene3DLazy = lazy(() => import('../components/Scene3D').then((m) => ({ default: m.Scene3D })));
 
+interface SparkProps {
+  values: number[];
+  color: string;
+  fill: string;
+  cursorFrac: number;
+  refZero?: boolean;
+}
+
+const MiniSparkline: React.FC<SparkProps> = ({ values, color, fill, cursorFrac, refZero }) => {
+  if (values.length < 2) return null;
+  const w = 240;
+  const h = 64;
+  const minV = Math.min(...values, refZero ? 0 : values[0]);
+  const maxV = Math.max(...values, refZero ? 0 : values[0]);
+  const span = Math.max(1e-6, maxV - minV);
+  const pad = span * 0.14;
+  const lo = minV - pad;
+  const hi = maxV + pad;
+  const sx = (i: number) => (i / (values.length - 1)) * w;
+  const sy = (v: number) => h - 6 - ((v - lo) / (hi - lo)) * (h - 12);
+
+  const pts = values.map((v, i) => `${sx(i).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');
+  const area = `0,${h} ${pts} ${w},${h}`;
+  const zeroY = sy(0);
+  const cx = Math.max(0, Math.min(w, cursorFrac * w));
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" style={{ width: '100%', height: 60, display: 'block', background: '#FAF4EE', borderRadius: 4, border: '1px solid #E5D7C9' }}>
+      {refZero && (
+        <line x1={0} y1={zeroY} x2={w} y2={zeroY} stroke="#B89F92" strokeWidth="1" strokeDasharray="4 3" />
+      )}
+      <polygon points={area} fill={fill} />
+      <polyline points={pts} fill="none" stroke={color} strokeWidth="2.1" />
+      <line x1={cx} y1={2} x2={cx} y2={h - 2} stroke="#4A182B" strokeWidth="1.4" strokeDasharray="2 2" />
+    </svg>
+  );
+};
+
 export const ScenePage: React.FC = () => {
   const { identity, params, versionId, simData, timeIndex, simError, selectedScenario, evidence } = useMiraStore();
-  const [view3D, setView3D] = useState(false);
+  const [view3D, setView3D] = useState(true);
 
-  const rows = simData?.rows ?? [];
+  const rows: SimRow[] = simData?.rows ?? [];
   const currentRow = rows[timeIndex] ?? rows[0];
   const scenarioMeta = evidence?.escenarios?.[selectedScenario];
+  const cursorFrac = rows.length > 1 ? timeIndex / (rows.length - 1) : 0;
+
+  const sampleStep = Math.max(1, Math.floor(rows.length / 80));
+  const sampled = rows.filter((_, idx) => idx % sampleStep === 0);
+  const marginSeries = sampled.map((r) => r.margin_db ?? 0);
+  const phaseWrapSeries = sampled.map((r) => r.phase_wrapped_rad);
+  const dopplerSeries = sampled.map((r) => r.doppler_hz);
+
+  const summary = simData?.summary ?? null;
+  const marginNow = currentRow?.margin_db ?? 0;
+  const powerGood = versionId === 'v1' ? Boolean(summary?.power_ok_all_horizon) : false;
+  const syncGood = Boolean(summary?.sync_ok_last_20_percent);
+  const approaching = (currentRow?.doppler_hz ?? 0) >= 0;
 
   return (
     <div className="mira-page-scroll">
-      {/* Cabecera de Identidad M1 + Pregunta Faro */}
+      {/* Encabezado editorial compacto */}
+      <div className="mira-hero-head">
+        <div>
+          <h1 className="mira-hero-title">Radioenlace móvil · {scenarioMeta?.title ?? 'Personalizado'}</h1>
+          <p className="mira-hero-sub">
+            {scenarioMeta ? scenarioMeta.question : `Banda ${identity?.caso_demostrativo ?? '300 GHz'} · Propagación con lluvia supuesta y sincronización Adler`}
+          </p>
+        </div>
+        <div className="mira-subtoolbar-actions" style={{ alignItems: 'center' }}>
+          <span className="mira-badge tabular">
+            t = {(currentRow?.time_s ?? params.start_time_s).toFixed(2)} s · v = {params.speed_m_s.toFixed(1)} m/s ({(params.speed_m_s * 3.6).toFixed(0)} km/h)
+          </span>
+          <button
+            type="button"
+            className={`mira-btn ${view3D ? 'mira-btn-primary' : ''}`}
+            onClick={() => setView3D(true)}
+          >
+            <Box size={13} /> Vista 3D Geométrica
+          </button>
+          <button
+            type="button"
+            className={`mira-btn ${!view3D ? 'mira-btn-primary' : ''}`}
+            onClick={() => setView3D(false)}
+          >
+            <Eye size={13} /> Vista 2D + Retícula
+          </button>
+        </div>
+      </div>
+
+      {simError && (
+        <div className="mira-alert-error" role="alert">
+          <strong>Error de validación o simulación:</strong> {simError}
+        </div>
+      )}
+
+      {/* Escena principal 3D (por defecto) o 2D + Retícula */}
+      {currentRow && (
+        view3D ? (
+          <Suspense fallback={<div className="mira-card" style={{ padding: 24 }}>Inicializando escena 3D…</div>}>
+            <Scene3DLazy params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
+          </Suspense>
+        ) : (
+          <Scene2DAndReticle params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
+        )
+      )}
+
+      {/* 3 Tarjetas inferiores con sparklines sincronizadas estilo estación científica */}
+      {currentRow && (
+        <div className="mira-grid-3">
+          <div className="mira-metric-hero-card">
+            <div className="mira-metric-hero-top">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <BarChart3 size={14} color="#C45B2C" /> Margen de potencia
+              </span>
+              <span className={`mira-pill ${versionId === 'v0' ? 'warn' : powerGood ? 'ok' : 'bad'}`}>
+                {versionId === 'v0' ? 'Solo fase (v0)' : powerGood ? '✓ Enlace robusto' : 'Margen insuficiente'}
+              </span>
+            </div>
+            <div className="mira-metric-hero-val-row">
+              <div className="mira-metric-hero-val tabular">
+                {versionId === 'v1' ? `${marginNow.toFixed(1)} dB` : 'N/A (v0)'}
+              </div>
+              <span className="mira-small tabular">P_rx = {(currentRow.rx_dbm ?? 0).toFixed(1)} dBm</span>
+            </div>
+            {versionId === 'v1' && (
+              <MiniSparkline
+                values={marginSeries}
+                color="#C45B2C"
+                fill="rgba(196, 91, 44, 0.14)"
+                cursorFrac={cursorFrac}
+                refZero
+              />
+            )}
+          </div>
+
+          <div className="mira-metric-hero-card">
+            <div className="mira-metric-hero-top">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Compass size={14} color="#6D3B82" /> Estado de sincronización
+              </span>
+              <span className={`mira-pill ${syncGood ? 'ok' : 'bad'}`}>
+                {syncGood ? '✓ Enganche estable' : `${summary?.phase_slips_total ?? 0} deslizamientos`}
+              </span>
+            </div>
+            <div className="mira-metric-hero-val-row">
+              <div className="mira-metric-hero-val plum">
+                {syncGood ? 'Sincronizado' : 'Pérdida dinámica'}
+              </div>
+              <span className="mira-small tabular">φ = {currentRow.phase_wrapped_rad.toFixed(2)} rad</span>
+            </div>
+            <MiniSparkline
+              values={phaseWrapSeries}
+              color="#6D3B82"
+              fill="rgba(109, 59, 130, 0.14)"
+              cursorFrac={cursorFrac}
+              refZero
+            />
+          </div>
+
+          <div className="mira-metric-hero-card">
+            <div className="mira-metric-hero-top">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <Activity size={14} color="#7A243C" /> Doppler geométrico
+              </span>
+              <span className="mira-pill ok">
+                {Math.abs(currentRow.doppler_hz) < 1e-3 ? 'Punto medio' : approaching ? '↗ Acercamiento' : '↘ Alejamiento'}
+              </span>
+            </div>
+            <div className="mira-metric-hero-val-row">
+              <div className="mira-metric-hero-val wine tabular">
+                {currentRow.doppler_hz >= 0 ? '+' : ''}{currentRow.doppler_hz.toFixed(1)} Hz
+              </div>
+              <span className="mira-small tabular">Δf_res = {currentRow.residual_doppler_hz.toFixed(2)} Hz</span>
+            </div>
+            <MiniSparkline
+              values={dopplerSeries}
+              color="#B84A27"
+              fill="rgba(184, 74, 39, 0.14)"
+              cursorFrac={cursorFrac}
+              refZero
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Diagnóstico operativo separado */}
+      <DecisionPanel versionId={versionId} params={params} summary={summary} currentRow={currentRow ?? null} />
+
+      {/* Identidad científica, Pregunta Faro y ecuaciones del núcleo */}
       <div className="mira-identity-banner">
         <div className="mira-identity-main">
           <div className="mira-identity-kicker">
+            <Radio size={13} />
             <span>{identity?.paquete ?? 'MIRA'} · {identity?.nombre_completo ?? 'Modelado e Ingeniería de Radioenlaces Avanzados'}</span>
             <span className="mira-badge">{identity?.caso_demostrativo ?? '300 GHz'}</span>
             <span className="mira-badge-soft">{identity?.alcance_conceptual ?? 'mmWave · sub-THz · THz'}</span>
@@ -37,100 +218,6 @@ export const ScenePage: React.FC = () => {
         </div>
       </div>
 
-      {simError && (
-        <div className="mira-alert-error" role="alert">
-          <strong>Error de validación o simulación:</strong> {simError}
-        </div>
-      )}
-
-      {/* Barra de escena + selector 2D / 3D */}
-      <div className="mira-subtoolbar">
-        <div className="mira-subtoolbar-left">
-          <Info size={14} style={{ color: '#2ee6d6', flexShrink: 0 }} />
-          <span>
-            Escenario activo: <strong>{scenarioMeta?.title ?? 'Personalizado'}</strong>
-            {scenarioMeta ? ` — ${scenarioMeta.question}` : ''}
-          </span>
-        </div>
-        <div className="mira-subtoolbar-actions">
-          <button
-            type="button"
-            className={`mira-btn ${!view3D ? 'mira-btn-primary' : ''}`}
-            onClick={() => setView3D(false)}
-          >
-            <Eye size={13} /> Vista 2D + Retícula
-          </button>
-          <button
-            type="button"
-            className={`mira-btn ${view3D ? 'mira-btn-primary' : ''}`}
-            onClick={() => setView3D(true)}
-          >
-            <Box size={13} /> Vista 3D Geométrica
-          </button>
-        </div>
-      </div>
-
-      {/* KPIs instantáneos sincronizados con el cursor t */}
-      {currentRow && (
-        <div className="mira-kpi-strip tabular">
-          <div className="mira-kpi">
-            <span>Tiempo t</span>
-            <strong>{currentRow.time_s.toFixed(3)} s</strong>
-          </div>
-          <div className="mira-kpi">
-            <span>Distancia d(t)</span>
-            <strong>{(currentRow.distance_m ?? params.offset_m).toFixed(2)} m</strong>
-          </div>
-          <div className="mira-kpi">
-            <span>Doppler f_D(t)</span>
-            <strong>{currentRow.doppler_hz.toFixed(1)} Hz</strong>
-          </div>
-          <div className="mira-kpi">
-            <span>Doppler residual Δf</span>
-            <strong>{currentRow.residual_doppler_hz.toFixed(2)} Hz</strong>
-          </div>
-          <div className="mira-kpi">
-            <span>Fase continua φ</span>
-            <strong>{currentRow.phase_rad.toFixed(3)} rad</strong>
-          </div>
-          <div className="mira-kpi">
-            <span>Umbral estático</span>
-            <strong className={currentRow.inside_static_threshold ? 'txt-ok' : 'txt-bad'}>
-              {currentRow.inside_static_threshold ? 'Dentro (|2πΔf| ≤ K)' : 'Fuera (|2πΔf| > K)'}
-            </strong>
-          </div>
-          {versionId === 'v1' && (
-            <>
-              <div className="mira-kpi">
-                <span>Potencia Rx</span>
-                <strong>{(currentRow.rx_dbm ?? 0).toFixed(2)} dBm</strong>
-              </div>
-              <div className="mira-kpi">
-                <span>Margen M(t)</span>
-                <strong className={(currentRow.margin_db ?? 0) >= 0 ? 'txt-ok' : 'txt-bad'}>
-                  {(currentRow.margin_db ?? 0).toFixed(2)} dB
-                </strong>
-              </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {/* Escena principal 2D o 3D */}
-      {currentRow && (
-        view3D ? (
-          <Suspense fallback={<div className="mira-card" style={{ padding: 24 }}>Inicializando escena 3D…</div>}>
-            <Scene3DLazy params={params} rows={rows} currentRow={currentRow} />
-          </Suspense>
-        ) : (
-          <Scene2DAndReticle params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
-        )
-      )}
-
-      {/* Diagnóstico operativo separado */}
-      <DecisionPanel versionId={versionId} params={params} summary={simData?.summary ?? null} currentRow={currentRow ?? null} />
-
-      {/* Ecuaciones de referencia rápida */}
       <div className="mira-card" style={{ padding: 12 }}>
         <div className="mira-section-label">Ecuaciones del núcleo Python (fuente única de verdad)</div>
         <div className="mira-formula-grid">
