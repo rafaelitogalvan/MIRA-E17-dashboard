@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import socket
 import sys
@@ -85,9 +86,10 @@ app = FastAPI(title="MIRA E17 Scientific API", version="1.0.0")
 def api_health() -> Dict[str, Any]:
     return {
         "status": "ok",
-        "model": "MIRA Enlace v1.0.0",
-        "dashboard": "MIRA Explorador v1.0.0",
+        "model": "MIRA Enlace v1.1.0",
+        "dashboard": "MIRA Explorador v2.0.0",
         "spa_built": (DIST_DIR / "index.html").exists(),
+        "niigata_dataset": (DATA_DIR / "niigata_300ghz.json").exists(),
     }
 
 
@@ -229,7 +231,7 @@ def api_ciencia_abierta() -> Dict[str, Any]:
         "limitations": [
             "Trayectoria rectilínea uniforme r(t) = [vt, b] sin curvatura de terreno ni multitrayecto.",
             "Lluvia ITU-R P.838-3 verificada en 1–1000 GHz; atenuación por gases P.676-13 usa tasa configurable hasta importar tablas espectroscópicas completas.",
-            "El archivo mediciones.xlsx de Niigata no figura en el legado y no se validó descarga TLS estricta; los 23 puntos heredados son respaldo sintético (FSPL − 3,02 dB).",
+            "Validación experimental de pérdidas de trayectoria realizada con los 30 puntos reales de Niigata University (154 y 300 GHz, arXiv:2509.10752; Rx26 a 300 GHz NLoS excluido por PL = Inf en fuente). El submodelo de fase Adler sigue siendo auxiliar de primer orden.",
             "Modelo de fase auxiliar Adler de primer orden; no equivale directamente a un PLL real de orden superior.",
         ],
     }
@@ -253,10 +255,109 @@ def api_atlas(
     return out
 
 
+C_LIGHT = 299_792_458.0
+
+
+def _build_niigata_validation(gas_db_km: float = 10.5) -> Dict[str, Any]:
+    niigata_path = DATA_DIR / "niigata_300ghz.json"
+    raw = json.loads(niigata_path.read_text(encoding="utf-8"))
+    pts = raw["per_point_pl"]
+    table_ii = {(r["scenario"], int(r["freq_ghz"])): r for r in raw["pl_model_table_ii"]}
+    abg_ref = raw["itur_p1411_abg"]
+
+    def fspl_db(d_m: float, freq_ghz: float) -> float:
+        return 20.0 * math.log10(4.0 * math.pi * d_m * (freq_ghz * 1e9) / C_LIGHT)
+
+    def summarize_band(freq_ghz: int, scenario: str) -> Dict[str, Any]:
+        d_key = "d_300_m" if freq_ghz == 300 else "d_154_m"
+        pl_key = "pl_300_db" if freq_ghz == 300 else "pl_154_db"
+        mod = table_ii[(scenario, freq_ghz)]
+        abg = abg_ref[scenario]
+        rows = []
+        err_fspl, err_mira, err_ci, err_fi, err_abg = [], [], [], [], []
+        for p in pts:
+            if p["scenario"] != scenario:
+                continue
+            d_m = float(p[d_key])
+            pl_meas = p[pl_key]
+            fspl = fspl_db(d_m, freq_ghz)
+            mira_pl = fspl + (gas_db_km if freq_ghz == 300 else 1.8) * (d_m / 1000.0)
+            ci_pl = 10.0 * mod["ci_n"] * math.log10(d_m) + fspl_db(1.0, freq_ghz)
+            fi_pl = 10.0 * mod["fi_alpha"] * math.log10(d_m) + mod["fi_beta_db"]
+            abg_pl = 10.0 * abg["alpha"] * math.log10(d_m) + abg["beta_db"] + 10.0 * abg["gamma"] * math.log10(freq_ghz)
+            row = {
+                "rx_id": p["rx_id"],
+                "tx_id": p["tx_id"],
+                "scenario": scenario,
+                "distance_m": d_m,
+                "pl_meas_db": pl_meas,
+                "fspl_db": round(fspl, 3),
+                "mira_pl_db": round(mira_pl, 3),
+                "ci_pl_db": round(ci_pl, 3),
+                "fi_pl_db": round(fi_pl, 3),
+                "abg_pl_db": round(abg_pl, 3),
+                "excess_vs_fspl_db": round(pl_meas - fspl, 3) if pl_meas is not None else None,
+            }
+            rows.append(row)
+            if pl_meas is not None:
+                err_fspl.append(pl_meas - fspl)
+                err_mira.append(pl_meas - mira_pl)
+                err_ci.append(pl_meas - ci_pl)
+                err_fi.append(pl_meas - fi_pl)
+                err_abg.append(pl_meas - abg_pl)
+
+        def stats(errs: list[float]) -> Dict[str, float]:
+            n = max(1, len(errs))
+            rmse = math.sqrt(sum(e * e for e in errs) / n)
+            mae = sum(abs(e) for e in errs) / n
+            bias = sum(errs) / n
+            return {"rmse_db": round(rmse, 3), "mae_db": round(mae, 3), "bias_db": round(bias, 3)}
+
+        return {
+            "freq_ghz": freq_ghz,
+            "scenario": scenario,
+            "valid_points": len(err_fspl),
+            "total_points": len(rows),
+            "metrics": {
+                "fspl": stats(err_fspl),
+                "mira_fspl_gas": stats(err_mira),
+                "ci_model": stats(err_ci),
+                "fi_model": stats(err_fi),
+                "itur_p1411_abg": stats(err_abg),
+            },
+            "rows": rows,
+        }
+
+    return {
+        "dataset_name": raw["dataset_name"],
+        "paper": raw["paper"],
+        "arxiv_id": raw["arxiv_id"],
+        "url": raw["url"],
+        "scenario": raw["scenario"],
+        "gas_db_km_300": gas_db_km,
+        "bands": {
+            "los_300": summarize_band(300, "LoS"),
+            "nlos_300": summarize_band(300, "NLoS"),
+            "los_154": summarize_band(154, "LoS"),
+            "nlos_154": summarize_band(154, "NLoS"),
+        },
+        "pl_model_table_ii": raw["pl_model_table_ii"],
+        "itur_p1411_abg": abg_ref,
+        "lsp_summary_table_iii": raw["lsp_summary_table_iii"],
+    }
+
+
+@app.get("/api/niigata")
+def api_niigata(gas_db_km: float = Query(10.5)) -> Dict[str, Any]:
+    return _build_niigata_validation(gas_db_km=gas_db_km)
+
+
 @app.get("/api/literature")
 def api_literature() -> Dict[str, Any]:
     adler_pts = adler_curve()
     max_err = max(row["abs_error_rad"] for row in adler_pts)
+    niigata = _build_niigata_validation(gas_db_km=10.5)
+    los300 = niigata["bands"]["los_300"]["metrics"]
     return {
         "primary_model": {
             "id": "lit-Adler1946",
@@ -280,20 +381,26 @@ def api_literature() -> Dict[str, Any]:
             {
                 "id": "ITU-R-P.676-13",
                 "citation": "ITU-R Recommendation P.676-13 (2022). Attenuation by atmospheric gases and related effects.",
-                "status": "Aproximación ilustrativa: MIRA usa γ_g configurable (10,5 dB/km por defecto) marcado como supuesto sin implementar las líneas espectrales completas de P.676.",
+                "status": "Aproximación ilustrativa: MIRA usa γ_g configurable (10,5 dB/km por defecto a 300 GHz) marcado como supuesto sin implementar las líneas espectrales completas de P.676.",
             },
             {
                 "id": "ITU-R-P.838-3",
                 "citation": "ITU-R Recommendation P.838-3 (2005). Specific attenuation model for rain for use in prediction methods.",
                 "status": "Implementado de forma exacta en p1_modelo/itur.py (Tablas 1–4 para k_H, k_V, α_H, α_V, válido de 1 a 1000 GHz) en la vista Atmósfera y potencia.",
             },
+            {
+                "id": "Niigata-SubTHz-2025",
+                "citation": niigata["paper"],
+                "status": f"Validado con 30 posiciones reales medidas (23 LoS + 7 NLoS) a 154 y 300 GHz. En LoS 300 GHz: RMSE FSPL = {los300['fspl']['rmse_db']:.2f} dB (sesgo {los300['fspl']['bias_db']:+.2f} dB por guía de ondas en cañón urbano), RMSE FI = {los300['fi_model']['rmse_db']:.2f} dB.",
+            },
         ],
         "experimental_audit": {
-            "source_name": "Niigata University Sub-THz Channel Sounding Dataset (154 / 300 GHz)",
-            "url": "https://radio.eng.niigata-u.ac.jp/datasets/sub-thz/",
-            "status": "Pendiente de validación experimental",
-            "reason": "El archivo mediciones.xlsx no venía en el paquete legado; el script E17_maestro_300GHz.m generaba 23 puntos de respaldo sintético como FSPL − 3,02 dB (R²=1). La descarga HTTPS estricta desde Niigata falló por verificación de certificado TLS y tiempo de espera; no se desactivó TLS ni se redistribuyeron datos sin licencia confirmada.",
+            "source_name": niigata["dataset_name"],
+            "url": niigata["url"],
+            "status": "Validado con mediciones experimentales reales (Niigata 154 / 300 GHz)",
+            "reason": f"Dataset oficial mediciones.xlsx (arXiv:2509.10752) integrado en p3_dashboard/data/niigata_300ghz.json: 23 puntos LoS (11,3–77,1 m) y 7 NLoS (11–41 m; Rx26 300 GHz excluido por PL = Inf). En LoS 300 GHz, las mediciones reales presentan sesgo de {los300['fspl']['bias_db']:+.2f} dB frente a FSPL (RMSE {los300['fspl']['rmse_db']:.2f} dB) debido a reflexiones constructivas en cañón urbano, y el ajuste FI alcanza RMSE = {los300['fi_model']['rmse_db']:.2f} dB.",
         },
+        "niigata_validation": niigata,
     }
 
 
@@ -336,10 +443,12 @@ def _find_port(preferred: int) -> int:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Servidor científico MIRA E17")
-    parser.add_argument("--host", default=os.environ.get("MIRA_HOST", "127.0.0.1"))
-    parser.add_argument("--port", type=int, default=int(os.environ.get("MIRA_PORT", "8765")))
+    default_host = os.environ.get("MIRA_HOST", "0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+    default_port = int(os.environ.get("PORT", os.environ.get("MIRA_PORT", "8765")))
+    parser.add_argument("--host", default=default_host)
+    parser.add_argument("--port", type=int, default=default_port)
     args = parser.parse_args()
-    chosen_port = _find_port(args.port)
+    chosen_port = args.port if os.environ.get("PORT") else _find_port(args.port)
     if chosen_port == 0:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             s.bind((args.host, 0))

@@ -1,8 +1,10 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { Activity, BarChart3, Box, Compass, Eye, Radio } from 'lucide-react';
 import { DecisionPanel } from '../components/DecisionPanel';
 import { MathFormula } from '../components/MathFormula';
 import { Scene2DAndReticle } from '../components/Scene2DAndReticle';
+import { ScientificPlot } from '../components/ScientificPlot';
+import { MIRA_PLOT_COLORS, miraPlotLayout } from '../lib/plotTheme';
 import { useMiraStore } from '../store/useMiraStore';
 import type { SimRow } from '../types/mira';
 
@@ -47,8 +49,9 @@ const MiniSparkline: React.FC<SparkProps> = ({ values, color, fill, cursorFrac, 
 };
 
 export const ScenePage: React.FC = () => {
-  const { identity, params, versionId, simData, timeIndex, simError, selectedScenario, evidence } = useMiraStore();
+  const { identity, params, versionId, simData, timeIndex, simError, selectedScenario, evidence, setTimeIndex } = useMiraStore();
   const [view3D, setView3D] = useState(true);
+  const [plotMode, setPlotMode] = useState<'margin' | 'phase'>('margin');
 
   const rows: SimRow[] = simData?.rows ?? [];
   const currentRow = rows[timeIndex] ?? rows[0];
@@ -66,6 +69,27 @@ export const ScenePage: React.FC = () => {
   const powerGood = versionId === 'v1' ? Boolean(summary?.power_ok_all_horizon) : false;
   const syncGood = Boolean(summary?.sync_ok_last_20_percent);
   const approaching = (currentRow?.doppler_hz ?? 0) >= 0;
+
+  // Rangos fijos en Y para evitar cualquier vibración del eje durante la reproducción temporal
+  const { tRange, marginYRange, phaseYRange } = useMemo(() => {
+    if (!rows.length) {
+      return { tRange: [-2, 2] as [number, number], marginYRange: [-5, 30] as [number, number], phaseYRange: [-3.5, 3.5] as [number, number] };
+    }
+    const t0 = rows[0].time_s;
+    const t1 = rows[rows.length - 1].time_s;
+    const ms = rows.map((r) => r.margin_db ?? 0);
+    const mMin = Math.min(0, ...ms);
+    const mMax = Math.max(5, ...ms);
+    const mPad = Math.max(2, (mMax - mMin) * 0.14);
+    const ps = rows.map((r) => r.phase_wrapped_rad);
+    const pMin = Math.min(-3.2, ...ps);
+    const pMax = Math.max(3.2, ...ps);
+    return {
+      tRange: [t0, t1] as [number, number],
+      marginYRange: [mMin - mPad, mMax + mPad] as [number, number],
+      phaseYRange: [pMin - 0.3, pMax + 0.3] as [number, number],
+    };
+  }, [rows]);
 
   return (
     <div className="mira-page-scroll">
@@ -104,15 +128,127 @@ export const ScenePage: React.FC = () => {
         </div>
       )}
 
-      {/* Escena principal 3D (por defecto) o 2D + Retícula */}
+      {/* Escena principal 3D + Gráfica temporal acoplada en tiempo real */}
       {currentRow && (
-        view3D ? (
-          <Suspense fallback={<div className="mira-card" style={{ padding: 24 }}>Inicializando escena 3D…</div>}>
-            <Scene3DLazy params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
-          </Suspense>
-        ) : (
-          <Scene2DAndReticle params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
-        )
+        <div className="mira-scene-split">
+          <div>
+            {view3D ? (
+              <Suspense fallback={<div className="mira-card" style={{ padding: 24 }}>Inicializando escena 3D…</div>}>
+                <Scene3DLazy params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
+              </Suspense>
+            ) : (
+              <Scene2DAndReticle params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
+            )}
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+              <button
+                type="button"
+                className={`mira-btn ${plotMode === 'margin' ? 'mira-btn-primary' : ''}`}
+                onClick={() => setPlotMode('margin')}
+              >
+                Margen / Potencia
+              </button>
+              <button
+                type="button"
+                className={`mira-btn ${plotMode === 'phase' ? 'mira-btn-primary' : ''}`}
+                onClick={() => setPlotMode('phase')}
+              >
+                Fase Adler φ(t)
+              </button>
+            </div>
+            <ScientificPlot
+              title={plotMode === 'margin' && versionId === 'v1' ? 'Respuesta temporal acoplada · Margen M(t)' : 'Respuesta temporal acoplada · Fase Adler φ(t)'}
+              subtitle="Haz clic en la curva para mover el instante t del visor 3D"
+              height={422}
+              onPointClick={(tClicked) => {
+                if (!rows.length) return;
+                let bestIdx = 0;
+                let bestDist = Infinity;
+                rows.forEach((r, idx) => {
+                  const d = Math.abs(r.time_s - tClicked);
+                  if (d < bestDist) {
+                    bestDist = d;
+                    bestIdx = idx;
+                  }
+                });
+                setTimeIndex(bestIdx);
+              }}
+              data={
+                plotMode === 'margin' && versionId === 'v1'
+                  ? [
+                      {
+                        x: rows.map((r) => r.time_s),
+                        y: rows.map((r) => r.margin_db ?? 0),
+                        type: 'scatter',
+                        mode: 'lines',
+                        name: 'Margen M(t) [dB]',
+                        line: { color: MIRA_PLOT_COLORS.teal, width: 2.3 },
+                      },
+                      {
+                        x: [rows[0]?.time_s ?? 0, rows[rows.length - 1]?.time_s ?? 1],
+                        y: [0, 0],
+                        type: 'scatter',
+                        mode: 'lines',
+                        name: 'Umbral 0 dB',
+                        line: { color: MIRA_PLOT_COLORS.crimson, width: 1.5, dash: 'dash' },
+                      },
+                      {
+                        x: [currentRow.time_s],
+                        y: [currentRow.margin_db ?? 0],
+                        type: 'scatter',
+                        mode: 'markers',
+                        name: 'Instante actual',
+                        marker: { color: MIRA_PLOT_COLORS.orange, size: 9, line: { width: 1.5, color: '#FFFFFF' } },
+                      },
+                    ]
+                  : [
+                      {
+                        x: rows.map((r) => r.time_s),
+                        y: rows.map((r) => r.phase_wrapped_rad),
+                        type: 'scatter',
+                        mode: 'lines',
+                        name: 'Fase envuelta φ(t) [rad]',
+                        line: { color: MIRA_PLOT_COLORS.orange, width: 2.3 },
+                      },
+                      {
+                        x: [currentRow.time_s],
+                        y: [currentRow.phase_wrapped_rad],
+                        type: 'scatter',
+                        mode: 'markers',
+                        name: 'Instante actual',
+                        marker: { color: MIRA_PLOT_COLORS.teal, size: 9, line: { width: 1.5, color: '#FFFFFF' } },
+                      },
+                    ]
+              }
+              layout={miraPlotLayout(
+                'Tiempo t [s]',
+                plotMode === 'margin' && versionId === 'v1' ? 'Margen M(t) [dB]' : 'Fase φ(t) [rad]',
+                {
+                  xaxis: { range: tRange, autorange: false, fixedrange: true },
+                  yaxis: {
+                    range: plotMode === 'margin' && versionId === 'v1' ? marginYRange : phaseYRange,
+                    autorange: false,
+                    fixedrange: true,
+                  },
+                  shapes: [
+                    {
+                      type: 'line',
+                      x0: currentRow.time_s,
+                      x1: currentRow.time_s,
+                      y0: 0,
+                      y1: 1,
+                      yref: 'paper',
+                      line: { color: '#5A2E45', width: 1.5, dash: 'dot' },
+                    },
+                  ],
+                },
+              )}
+              exportName="MIRA_Escena_Respuesta_Acoplada"
+            />
+          </div>
+        </div>
       )}
 
       {/* 3 Tarjetas inferiores con sparklines sincronizadas estilo estación científica */}

@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import Plotly, { type Config, type Data, type Layout } from 'plotly.js-dist-min';
 import esLocale from 'plotly.js-locales/es';
 import { Download } from 'lucide-react';
-import { MIRA_PLOT_CONFIG } from '../lib/plotTheme';
+import { getThemedPlotLayout, MIRA_PLOT_CONFIG } from '../lib/plotTheme';
+import { useThemeStore } from '../store/useThemeStore';
 
 let localeLoaded = false;
 if (!localeLoaded && typeof Plotly?.register === 'function') {
@@ -36,11 +37,13 @@ export const ScientificPlot: React.FC<ScientificPlotProps> = ({
   const elRef = useRef<HTMLDivElement | null>(null);
   const clickRef = useRef(onPointClick);
   clickRef.current = onPointClick;
+  const theme = useThemeStore((s) => s.theme);
 
   useEffect(() => {
     const el = elRef.current;
     if (!el) return;
-    void Plotly.react(el, data, layout, { ...MIRA_PLOT_CONFIG, ...config });
+    const themedLayout = getThemedPlotLayout(layout, theme);
+    void Plotly.react(el, data, themedLayout, { ...MIRA_PLOT_CONFIG, ...config });
 
     const pEl = el as unknown as {
       on?: (ev: string, cb: (e: unknown) => void) => void;
@@ -53,7 +56,7 @@ export const ScientificPlot: React.FC<ScientificPlotProps> = ({
     };
     pEl.removeAllListeners?.('plotly_click');
     pEl.on?.('plotly_click', handler as (e: unknown) => void);
-  }, [data, layout, config]);
+  }, [data, layout, config, theme]);
 
   useEffect(() => {
     const el = elRef.current;
