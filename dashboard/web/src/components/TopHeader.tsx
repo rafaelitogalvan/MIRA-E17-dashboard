@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Download, FileJson, PanelLeft, Presentation, SlidersHorizontal } from 'lucide-react';
 import { useMiraStore } from '../store/useMiraStore';
 import { MiraLogo } from './MiraLogo';
@@ -7,6 +7,7 @@ import { NAV_ITEMS } from './NavRail';
 
 export const TopHeader: React.FC = () => {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
   const {
     identity,
     params,
@@ -84,7 +85,14 @@ export const TopHeader: React.FC = () => {
         <button
           type="button"
           className={`mira-btn ${guidedActive ? 'mira-btn-accent' : ''}`}
-          onClick={() => void (guidedActive ? exitGuidedMode() : enterGuidedMode())}
+          onClick={async () => {
+            if (guidedActive) {
+              await exitGuidedMode();
+            } else {
+              await enterGuidedMode();
+              navigate('/sustentacion');
+            }
+          }}
           title="Modo de demostración guiada para sustentación"
         >
           <Presentation size={13} />

@@ -2,6 +2,8 @@ import { create } from 'zustand';
 import type {
   EvidenceData,
   IdentityData,
+  IturP838Data,
+  LabScenarioResult,
   MiraParams,
   SimulateResponse,
   SweepData,
@@ -63,6 +65,9 @@ interface MiraStore {
   atlasData: Record<string, unknown> | null;
   literatureData: Record<string, unknown> | null;
   sweepData: SweepData | null;
+  iturP838Data: IturP838Data | null;
+  labScenarios: LabScenarioResult[];
+  openScienceData: Record<string, unknown> | null;
   vehicleType: VehicleType;
   simLoading: boolean;
   simError: string | null;
@@ -92,6 +97,8 @@ interface MiraStore {
   setDrawerOpen: (v: boolean) => void;
   setVehicleType: (vt: VehicleType) => void;
   fetchSweep: (overrideParams?: MiraParams) => Promise<void>;
+  fetchIturP838: (rainRateMmH?: number, tiltDeg?: number) => Promise<void>;
+  fetchLaboratory: () => Promise<void>;
   saveCurrentScenario: (name: string) => void;
   loadSavedScenario: (item: SavedScenarioItem) => Promise<void>;
   deleteSavedScenario: (id: string) => void;
@@ -122,6 +129,9 @@ export const useMiraStore = create<MiraStore>((set, get) => ({
   atlasData: null,
   literatureData: null,
   sweepData: null,
+  iturP838Data: null,
+  labScenarios: [],
+  openScienceData: null,
   vehicleType: 'aircraft',
   simLoading: false,
   simError: null,
@@ -158,15 +168,28 @@ export const useMiraStore = create<MiraStore>((set, get) => ({
     }
     await get().runSimulation();
     try {
-      const [atlRes, litRes] = await Promise.all([
+      const [atlRes, litRes, labRes, caRes] = await Promise.all([
         fetch('/api/atlas'),
         fetch('/api/literature'),
+        fetch('/api/laboratory'),
+        fetch('/api/ciencia-abierta'),
       ]);
-      const [atlasData, literatureData] = await Promise.all([atlRes.json(), litRes.json()]);
-      set({ atlasData, literatureData });
+      const [atlasData, literatureData, labJson, openScienceData] = await Promise.all([
+        atlRes.json(),
+        litRes.json(),
+        labRes.json(),
+        caRes.json(),
+      ]);
+      set({
+        atlasData,
+        literatureData,
+        labScenarios: labJson.scenarios ?? [],
+        openScienceData,
+      });
     } catch {
       // ignore secondary preload errors
     }
+    void get().fetchIturP838(25, 0);
   },
 
   runSimulation: async (overrideParams, overrideVersion) => {
@@ -286,6 +309,38 @@ export const useMiraStore = create<MiraStore>((set, get) => ({
       set({ sweepData });
     } catch {
       // ignore optional sweep preload failure
+    }
+  },
+
+  fetchIturP838: async (rainRateMmH = 25, tiltDeg = 0) => {
+    try {
+      const p = get().params;
+      const res = await fetch('/api/itur/p838', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          frequency_ghz: p.frequency_hz / 1e9,
+          rain_rate_mm_h: rainRateMmH,
+          tilt_deg: tiltDeg,
+          elevation_deg: 0,
+        }),
+      });
+      if (!res.ok) return;
+      const iturP838Data = (await res.json()) as IturP838Data;
+      set({ iturP838Data });
+    } catch {
+      // ignore
+    }
+  },
+
+  fetchLaboratory: async () => {
+    try {
+      const res = await fetch('/api/laboratory');
+      if (!res.ok) return;
+      const json = await res.json();
+      set({ labScenarios: json.scenarios ?? [] });
+    } catch {
+      // ignore
     }
   },
 

@@ -25,6 +25,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from p1_modelo.core import Params, params_to_dict, simulate, summarize_service, sweep_atmosphere_and_geometry  # noqa: E402
+from p1_modelo.itur import p838_3_analysis  # noqa: E402
 from p1_modelo.versions import (  # noqa: E402
     REGISTRY,
     comparable_outputs,
@@ -164,6 +165,76 @@ def api_sweep(body: Dict[str, Any]):
         return JSONResponse(status_code=400, content={"error": str(exc)})
 
 
+@app.post("/api/itur/p838")
+def api_itur_p838(body: Dict[str, Any]):
+    try:
+        freq_ghz = float(body.get("frequency_ghz", 300.0))
+        rain_mm_h = float(body.get("rain_rate_mm_h", 25.0))
+        tilt_deg = float(body.get("tilt_deg", 0.0))
+        elevation_deg = float(body.get("elevation_deg", 0.0))
+        return p838_3_analysis(freq_ghz, rain_mm_h, tilt_deg=tilt_deg, elevation_deg=elevation_deg)
+    except (ValueError, TypeError, OverflowError) as exc:
+        return JSONResponse(status_code=400, content={"error": str(exc)})
+
+
+@app.get("/api/laboratory")
+def api_laboratory() -> Dict[str, Any]:
+    results = []
+    for key, spec in SCENARIOS.items():
+        p = _build_params(spec["overrides"])
+        rows = simulate(p)
+        summary = summarize_service(rows, params=p)
+        sampled = _downsample(rows, 160)
+        results.append(
+            {
+                "id": key,
+                "title": spec["title"],
+                "question": spec["question"],
+                "expected": spec["expected"],
+                "limit": spec["limit"],
+                "parameters": params_to_dict(p),
+                "summary": summary,
+                "rows": sampled,
+            }
+        )
+    return {"scenarios": results}
+
+
+@app.get("/api/ciencia-abierta")
+def api_ciencia_abierta() -> Dict[str, Any]:
+    return {
+        "credits": {
+            "author": "Sheyla Castañeda Rubio (E17)",
+            "group": "Bina E17 + E05 · Tríada T4 · Maestría en Ingeniería (M&S 2026-II)",
+            "institution": "Universidad del Magdalena",
+            "case": "MIRA — Modelado e Ingeniería de Radioenlaces Avanzados (300 GHz)",
+        },
+        "licenses": [
+            {"component": "Código fuente propio MIRA", "license": "MIT (ver archivo LICENSE)"},
+            {"component": "Metadatos académicos y documentación", "license": "CC BY 4.0"},
+            {"component": "Material histórico preservado (legado/)", "license": "Archivo docente E17 v0.4 preservado sin modificación"},
+        ],
+        "ai_disclosure": (
+            "Se empleó asistencia de modelos de lenguaje para refactorización arquitectónica, pruebas automatizadas "
+            "y diseño de interfaz científica; todas las ecuaciones, dominios SI, auditoría de datos y pruebas unitarias "
+            "fueron verificados localmente."
+        ),
+        "commands": {
+            "run_server": "python server.py",
+            "run_tests": "python -m unittest discover -s tests -v",
+            "regen_atlas": "python p2_atlas/atlas.py",
+            "regen_metrics": "python results/generate.py",
+            "build_pdf": "python docs/build_report.py",
+        },
+        "limitations": [
+            "Trayectoria rectilínea uniforme r(t) = [vt, b] sin curvatura de terreno ni multitrayecto.",
+            "Lluvia ITU-R P.838-3 verificada en 1–1000 GHz; atenuación por gases P.676-13 usa tasa configurable hasta importar tablas espectroscópicas completas.",
+            "El archivo mediciones.xlsx de Niigata no figura en el legado y no se validó descarga TLS estricta; los 23 puntos heredados son respaldo sintético (FSPL − 3,02 dB).",
+            "Modelo de fase auxiliar Adler de primer orden; no equivale directamente a un PLL real de orden superior.",
+        ],
+    }
+
+
 _ATLAS_CACHE: Optional[Dict[str, Any]] = None
 
 
@@ -214,7 +285,7 @@ def api_literature() -> Dict[str, Any]:
             {
                 "id": "ITU-R-P.838-3",
                 "citation": "ITU-R Recommendation P.838-3 (2005). Specific attenuation model for rain for use in prediction methods.",
-                "status": "Aproximación ilustrativa: MIRA usa γ_R directo (dB/km) marcado como supuesto sin tablas completas de polarización.",
+                "status": "Implementado de forma exacta en p1_modelo/itur.py (Tablas 1–4 para k_H, k_V, α_H, α_V, válido de 1 a 1000 GHz) en la vista Atmósfera y potencia.",
             },
         ],
         "experimental_audit": {

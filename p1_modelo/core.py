@@ -210,17 +210,30 @@ def simulate(p: Params) -> List[Dict[str, Any]]:
         power = link(t, p, los_blocked=blocked)
         slope = rhs(t, phi)
         threshold = abs(2.0 * pi * res_fd) <= p.gain_rad_s
+        radial_speed = (p.speed_m_s ** 2) * t / d if d > 0 else 0.0
+        direction = (
+            "Estacionario"
+            if p.speed_m_s == 0.0
+            else "Mínima aproximación"
+            if abs(radial_speed) < 1e-9
+            else "Acercamiento"
+            if radial_speed < 0.0
+            else "Alejamiento"
+        )
         rows.append(
             {
                 "time_s": t,
                 "rx_x_m": p.speed_m_s * t,
                 "rx_y_m": p.offset_m,
+                "radial_speed_m_s": radial_speed,
+                "direction_label": direction,
                 "doppler_hz": fd,
                 "residual_doppler_hz": res_fd,
                 "phase_rad": phi,
                 "phase_wrapped_rad": wrap_phase(phi),
                 "phase_slope_rad_s": slope,
                 "inside_static_threshold": threshold,
+                "equilibrium_rad": adler_equilibrium(res_fd, p.gain_rad_s),
                 "los_blocked": blocked,
                 "clearance_m": clearance,
                 **power,

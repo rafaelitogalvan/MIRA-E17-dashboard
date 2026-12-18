@@ -20,6 +20,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from p1_modelo.core import Params, adler_equilibrium, geometry, link, simulate, summarize_service  # noqa: E402
+from p1_modelo.itur import p838_3_specific_attenuation  # noqa: E402
 from p1_modelo.versions import compare_versions, register, unregister  # noqa: E402
 from p2_atlas.atlas import build_all_atlas  # noqa: E402
 from server import _find_port, app  # noqa: E402
@@ -193,6 +194,35 @@ class ServerApiTests(unittest.TestCase):
         offset_rows = sw["offset_sweep"]
         self.assertEqual(len(offset_rows), 25)
         self.assertGreater(offset_rows[0]["margin_closest_db"], offset_rows[-1]["margin_closest_db"])
+
+    def test_itur_p838_and_laboratory_endpoints(self):
+        zero_rain = p838_3_specific_attenuation(300.0, 0.0)
+        self.assertEqual(zero_rain["gamma_R_db_km"], 0.0)
+        mod_rain = p838_3_specific_attenuation(300.0, 25.0, tilt_deg=0.0)
+        heavy_rain = p838_3_specific_attenuation(300.0, 50.0, tilt_deg=0.0)
+        self.assertGreater(heavy_rain["gamma_R_db_km"], mod_rain["gamma_R_db_km"])
+
+        code_p, p_res = self._post("/api/itur/p838", {"frequency_ghz": 300.0, "rain_rate_mm_h": 25.0})
+        self.assertEqual(code_p, 200)
+        self.assertGreater(p_res["point"]["gamma_R_db_km"], 5.0)
+        self.assertGreater(len(p_res["by_rain"]), 10)
+
+        code_l, lab_res = self._get("/api/laboratory")
+        self.assertEqual(code_l, 200)
+        self.assertEqual(len(lab_res["scenarios"]), 6)
+
+        code_c, ca_res = self._get("/api/ciencia-abierta")
+        self.assertEqual(code_c, 200)
+        self.assertIn("commands", ca_res)
+
+    def test_radial_speed_kinematics(self):
+        rows = simulate(Params(speed_m_s=20.0, offset_m=100.0, start_time_s=-1.0, duration_s=2.0, step_s=0.01, gain_rad_s=10.0))
+        self.assertLess(rows[0]["radial_speed_m_s"], 0.0)
+        self.assertEqual(rows[0]["direction_label"], "Acercamiento")
+        mid = rows[len(rows) // 2]
+        self.assertAlmostEqual(mid["radial_speed_m_s"], 0.0, places=9)
+        self.assertGreater(rows[-1]["radial_speed_m_s"], 0.0)
+        self.assertEqual(rows[-1]["direction_label"], "Alejamiento")
 
 
 if __name__ == "__main__":

@@ -6,23 +6,27 @@ import {
   BookOpen,
   CloudRain,
   Compass,
+  FlaskConical,
   Gauge,
   GitCompare,
+  Home,
   Layers,
-  Presentation,
+  Route as RouteIcon,
 } from 'lucide-react';
 import { useMiraStore } from '../store/useMiraStore';
 
 export const NAV_ITEMS = [
-  { path: '/escena', label: 'Escena 3D / 2D', short: 'Escena', group: 'Modelo y Operación', icon: Compass },
-  { path: '/temporal', label: 'Sincronización y Tiempo', short: 'Temporal', group: 'Modelo y Operación', icon: Activity },
-  { path: '/atmosfera', label: 'Atmósfera y Geometría', short: 'Atmósfera', group: 'Modelo y Operación', icon: CloudRain },
-  { path: '/atlas', label: 'Atlas Dinámico', short: 'Atlas', group: 'Verificación P2', icon: Layers },
-  { path: '/versiones', label: 'Comparación A/B (M0)', short: 'Versiones', group: 'Módulos P3', icon: GitCompare },
-  { path: '/literatura', label: 'Literatura y Datos', short: 'Literatura', group: 'Módulos P3', icon: BookOpen },
-  { path: '/metricas', label: 'Métricas y Robustez', short: 'Métricas', group: 'Módulos P3', icon: Gauge },
-  { path: '/trl', label: 'Roadmap TRL', short: 'TRL · P4', group: 'Módulos P3', icon: Award },
-  { path: '/sustentacion', label: 'Modo Demostración', short: 'Demo guiada', group: 'Presentación', icon: Presentation },
+  { path: '/inicio', label: 'Inicio', short: 'Inicio', group: 'Estación MIRA', icon: Home },
+  { path: '/escena', label: 'Radioenlace móvil', short: '3D / 2D', group: 'Modelado Físico', icon: Compass },
+  { path: '/geometria', label: 'Geometría y movilidad', short: 'Geometría', group: 'Modelado Físico', icon: RouteIcon },
+  { path: '/atmosfera', label: 'Atmósfera y potencia', short: 'Atmósfera', group: 'Modelado Físico', icon: CloudRain },
+  { path: '/sincronizacion', label: 'Sincronización', short: 'Adler', group: 'Modelado Físico', icon: Activity },
+  { path: '/versiones', label: 'Comparación', short: 'A/B', group: 'Verificación P2/P3', icon: GitCompare },
+  { path: '/atlas', label: 'Atlas', short: 'Atlas', group: 'Verificación P2/P3', icon: Layers },
+  { path: '/metricas', label: 'Métricas', short: 'Métricas', group: 'Verificación P2/P3', icon: Gauge },
+  { path: '/trl', label: 'Roadmap TRL', short: 'TRL', group: 'Verificación P2/P3', icon: Award },
+  { path: '/laboratorio', label: 'Laboratorio', short: 'Lab', group: 'Experimentación', icon: FlaskConical },
+  { path: '/ciencia-abierta', label: 'Ciencia abierta y manual', short: 'Manual', group: 'Documentación', icon: BookOpen },
 ];
 
 export const NavRail: React.FC = () => {
@@ -36,7 +40,7 @@ export const NavRail: React.FC = () => {
       {navExpanded && (
         <div className="mira-rail-head">
           <span>MIRA Explorador</span>
-          <span className="tabular" style={{ color: '#F2A673' }}>9 vistas</span>
+          <span className="tabular" style={{ color: '#EA8F63' }}>11 vistas</span>
         </div>
       )}
       {groups.map((grp) => (
@@ -64,8 +68,8 @@ export const NavRail: React.FC = () => {
 
       {navExpanded && (
         <svg viewBox="0 0 214 68" width="214" height="68" className="mira-rail-wave" aria-hidden="true">
-          <path d="M0 44 C52 14, 128 60, 214 26 L214 68 L0 68 Z" fill="rgba(196, 91, 44, 0.28)" />
-          <path d="M0 54 C68 28, 146 66, 214 40 L214 68 L0 68 Z" fill="rgba(226, 136, 88, 0.18)" />
+          <path d="M0 44 C52 14, 128 60, 214 26 L214 68 L0 68 Z" fill="rgba(191, 76, 36, 0.28)" />
+          <path d="M0 54 C68 28, 146 66, 214 40 L214 68 L0 68 Z" fill="rgba(166, 107, 131, 0.22)" />
         </svg>
       )}
     </aside>

@@ -1,28 +1,28 @@
-/* MIRA Explorador · Design System Burgundy Wine, Warm Parchment & Burnt Terracotta */
+/* MIRA Explorador · Design System Berenjena (#491E34), Terracota (#BF4C24), Marfil (#F8F1E7), Malva (#A66B83), Carbón (#292229) */
 :root {
-  --mira-deep: #2E0C19;
-  --mira-base: #421527;
-  --mira-elev: #541D33;
-  --mira-hover: #67263F;
-  --mira-input: #36101F;
-  --mira-border: #6D344A;
-  --mira-border-hi: #8E4A63;
-  --mira-text-chr: #FBF4EE;
-  --mira-muted-chr: #DFC7CF;
+  --mira-deep: #321323;
+  --mira-base: #491E34;     /* Berenjena profundo */
+  --mira-elev: #5D2843;
+  --mira-hover: #703252;
+  --mira-input: #3B1629;
+  --mira-border: #763E5B;
+  --mira-border-hi: #A66B83; /* Malva */
+  --mira-text-chr: #F8F1E7;  /* Marfil */
+  --mira-muted-chr: #DEC5D0;
 
-  --mira-canvas: #F3EAE1;
-  --mira-surface: #FFFCF8;
-  --mira-subtle: #F7EFE6;
-  --mira-text: #23151B;
-  --mira-text-sec: #5E464F;
-  --mira-line: #D8C7B8;
+  --mira-canvas: #F8F1E7;   /* Marfil */
+  --mira-surface: #FFFDF9;
+  --mira-subtle: #F3E9DC;
+  --mira-text: #292229;     /* Carbón */
+  --mira-text-sec: #61505D;
+  --mira-line: #DECFC2;
 
-  --mira-teal: #E28858;     /* Cobre cálido luminoso sobre borgoña */
-  --mira-copper: #C45B2C;   /* Terracota quemado primario */
-  --mira-plum: #6D3B82;     /* Ciruela imperial secundario */
-  --mira-amber: #C97A16;    /* Ámbar bronce */
-  --mira-ok: #8D3D1E;       /* Robusto sobre crema cálida */
-  --mira-bad: #9F1D32;      /* Carmín vino */
+  --mira-teal: #EA8F63;
+  --mira-copper: #BF4C24;   /* Terracota */
+  --mira-plum: #A66B83;     /* Malva */
+  --mira-amber: #C97A16;
+  --mira-ok: #8D3518;
+  --mira-bad: #9F1D32;
 
   --mira-font: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --mira-serif: "Georgia", "Cambria", "Times New Roman", serif;

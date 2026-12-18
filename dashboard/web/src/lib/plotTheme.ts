@@ -1,15 +1,15 @@
 import type { Config, Layout } from 'plotly.js-dist-min';
 
-/** Paleta científica cálida Borgoña · Terracota · Ciruela · Ámbar sobre lienzo marfil. */
+/** Paleta científica cálida Berenjena (#491E34) · Terracota (#BF4C24) · Malva (#A66B83) · Carbón (#292229) sobre Marfil. */
 export const MIRA_PLOT_COLORS = {
-  cobalt: '#B84A27',   // Terracota quemado principal (trayectoria / Doppler / primario)
-  teal: '#7B2D43',     // Borgoña vino intenso (margen / potencia / secundario)
-  orange: '#D97724',   // Ocre cobre cálido (distancia / envolvente)
-  amber: '#9A6312',    // Bronce dorado (umbral / advertencia)
-  purple: '#6D3B82',   // Ciruela imperial (fase / sincronizador)
-  crimson: '#A82436',  // Carmín vino (falla / pérdida / umbral crítico)
-  navy: '#3F1425',     // Expreso borgoña (ejes / referencia analítica)
-  slate: '#78626A',    // Topo cálido (grilla / auxiliares)
+  cobalt: '#BF4C24',   // Terracota primario
+  teal: '#491E34',     // Berenjena profundo
+  orange: '#D97724',   // Ocre cobre cálido
+  amber: '#9A6312',    // Bronce dorado
+  purple: '#A66B83',   // Malva
+  crimson: '#A82436',  // Carmín falla/umbral
+  navy: '#292229',     // Carbón
+  slate: '#786670',    // Topo cálido
 };
 
 export function miraPlotLayout(

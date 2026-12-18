@@ -1,10 +1,64 @@
-import React, { useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import React, { Component, useEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Line, OrbitControls } from '@react-three/drei';
 import * as THREE from 'three';
-import { CloudRain, Plane, RadioTower, TrainFront } from 'lucide-react';
+import { Camera, CloudRain, Plane, RadioTower, TrainFront } from 'lucide-react';
 import { useMiraStore } from '../store/useMiraStore';
+import { Scene2DAndReticle } from './Scene2DAndReticle';
 import type { MiraParams, SimRow, VehicleType } from '../types/mira';
+
+type CameraPreset = 'persp' | 'top' | 'side';
+
+function detectWebGLSupport(): boolean {
+  try {
+    const c = document.createElement('canvas');
+    return Boolean(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl') || c.getContext('experimental-webgl')));
+  } catch {
+    return false;
+  }
+}
+
+class WebGLErrorBoundary extends Component<{ fallback: React.ReactNode; children: React.ReactNode }, { hasError: boolean }> {
+  constructor(props: { fallback: React.ReactNode; children: React.ReactNode }) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError(): { hasError: boolean } {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) return this.props.fallback;
+    return this.props.children;
+  }
+}
+
+const CameraRig: React.FC<{
+  preset: CameraPreset;
+  rxX: number;
+  rxAltY: number;
+  rxZ: number;
+  controlsRef: React.MutableRefObject<any>;
+}> = ({ preset, rxX, rxAltY, rxZ, controlsRef }) => {
+  const { camera } = useThree();
+  useEffect(() => {
+    const midX = rxX * 0.45;
+    const midZ = rxZ * 0.48;
+    if (preset === 'top') {
+      camera.position.set(midX, 24, midZ + 0.01);
+    } else if (preset === 'side') {
+      camera.position.set(-16.5, 4.2, midZ);
+    } else {
+      camera.position.set(midX - 10.5, 7.6, rxZ * 0.52 + 13.2);
+    }
+    if (controlsRef.current) {
+      controlsRef.current.target.set(midX, preset === 'top' ? 0 : rxAltY * 0.55, midZ);
+      controlsRef.current.update();
+    } else {
+      camera.lookAt(midX, preset === 'top' ? 0 : rxAltY * 0.55, midZ);
+    }
+  }, [preset, camera, controlsRef, rxX, rxAltY, rxZ]);
+  return null;
+};
 
 interface Scene3DProps {
   params: MiraParams;
@@ -341,6 +395,9 @@ const Train3DModel: React.FC<{ yawRad: number }> = ({ yawRad }) => (
 export const Scene3D: React.FC<Scene3DProps> = ({ params, rows, currentRow, versionId }) => {
   const vehicleType = useMiraStore((s) => s.vehicleType);
   const setVehicleType = useMiraStore((s) => s.setVehicleType);
+  const [camPreset, setCamPreset] = useState<CameraPreset>('persp');
+  const [webglReady] = useState<boolean>(() => detectWebGLSupport());
+  const controlsRef = useRef<any>(null);
 
   const scale = 13.5 / Math.max(80, params.offset_m);
   const rxX = (currentRow.rx_x_m ?? params.speed_m_s * currentRow.time_s) * scale;
@@ -369,6 +426,17 @@ export const Scene3D: React.FC<Scene3DProps> = ({ params, rows, currentRow, vers
   const skyBg = hasRain ? '#78828E' : '#C9D2DC';
   const speedKmh = params.speed_m_s * 3.6;
 
+  if (!webglReady) {
+    return (
+      <div id="mira-3d-card" className="mira-card" style={{ padding: 10 }}>
+        <div className="mira-info-strip" style={{ marginBottom: 10 }}>
+          <strong>Respaldo 2D activo:</strong> WebGL no está disponible en este entorno; se presenta la geometría 2D calculada como respaldo automático.
+        </div>
+        <Scene2DAndReticle params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
+      </div>
+    );
+  }
+
   return (
     <div id="mira-3d-card" className="mira-card">
       <div className="mira-plot-header">
@@ -380,11 +448,31 @@ export const Scene3D: React.FC<Scene3DProps> = ({ params, rows, currentRow, vers
             Torre reticular y rayo LoS calculados sobre r(t) = [vt, b] · Terreno serrano visual (sin campos EM 3D)
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3, fontSize: 10.5, color: '#DEC5D0', marginRight: 2 }}>
+            <Camera size={12} /> Cámara:
+          </span>
+          {(
+            [
+              ['persp', 'Perspectiva'],
+              ['top', 'Superior'],
+              ['side', 'Lateral'],
+            ] as [CameraPreset, string][]
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              className="mira-icon-btn"
+              style={camPreset === id ? { background: '#BF4C24', borderColor: '#EA8F63' } : undefined}
+              onClick={() => setCamPreset(id)}
+            >
+              {label}
+            </button>
+          ))}
           <button
             type="button"
             className={`mira-icon-btn ${vehicleType === 'aircraft' ? 'mira-btn-accent' : ''}`}
-            style={vehicleType === 'aircraft' ? { background: '#C45B2C', borderColor: '#F2A673' } : undefined}
+            style={vehicleType === 'aircraft' ? { background: '#BF4C24', borderColor: '#EA8F63' } : undefined}
             onClick={() => setVehicleType('aircraft' as VehicleType)}
           >
             <Plane size={12} /> Avión 3D
@@ -392,7 +480,7 @@ export const Scene3D: React.FC<Scene3DProps> = ({ params, rows, currentRow, vers
           <button
             type="button"
             className={`mira-icon-btn ${vehicleType === 'train' ? 'mira-btn-accent' : ''}`}
-            style={vehicleType === 'train' ? { background: '#C45B2C', borderColor: '#F2A673' } : undefined}
+            style={vehicleType === 'train' ? { background: '#BF4C24', borderColor: '#EA8F63' } : undefined}
             onClick={() => setVehicleType('train' as VehicleType)}
           >
             <TrainFront size={12} /> Tren 3D
@@ -403,11 +491,22 @@ export const Scene3D: React.FC<Scene3DProps> = ({ params, rows, currentRow, vers
         </div>
       </div>
 
-      <div style={{ width: '100%', height: 332, background: skyBg, position: 'relative' }}>
-        <Canvas
-          gl={{ preserveDrawingBuffer: true, antialias: true }}
-          camera={{ position: [rxX * 0.45 - 10.5, 7.6, rxZ * 0.52 + 13.2], fov: 44 }}
-        >
+      <WebGLErrorBoundary
+        fallback={(
+          <div style={{ padding: 10 }}>
+            <div className="mira-info-strip" style={{ marginBottom: 10 }}>
+              <strong>Respaldo 2D automático:</strong> no fue posible inicializar WebGL; vista geométrica 2D activa.
+            </div>
+            <Scene2DAndReticle params={params} rows={rows} currentRow={currentRow} versionId={versionId} />
+          </div>
+        )}
+      >
+        <div style={{ width: '100%', height: 332, background: skyBg, position: 'relative' }}>
+          <Canvas
+            gl={{ preserveDrawingBuffer: true, antialias: true }}
+            camera={{ position: [rxX * 0.45 - 10.5, 7.6, rxZ * 0.52 + 13.2], fov: 44 }}
+          >
+            <CameraRig preset={camPreset} rxX={rxX} rxAltY={rxAltY} rxZ={rxZ} controlsRef={controlsRef} />
           <color attach="background" args={[skyBg]} />
           <fog attach="fog" args={[skyBg, 26, 68]} />
           <ambientLight intensity={hasRain ? 0.72 : 0.92} color="#FFF3E6" />
@@ -462,7 +561,7 @@ export const Scene3D: React.FC<Scene3DProps> = ({ params, rows, currentRow, vers
             {vehicleType === 'aircraft' ? <Aircraft3DModel yawRad={0} /> : <Train3DModel yawRad={0} />}
           </group>
 
-          <OrbitControls target={[rxX * 0.45, 2.2, rxZ * 0.48]} enableDamping dampingFactor={0.08} />
+          <OrbitControls ref={controlsRef} target={[rxX * 0.45, 2.2, rxZ * 0.48]} enableDamping dampingFactor={0.08} />
         </Canvas>
 
         {/* Tarjetas flotantes de telemetría inspiradas en estación profesional */}
@@ -554,7 +653,8 @@ export const Scene3D: React.FC<Scene3DProps> = ({ params, rows, currentRow, vers
           <span><strong style={{ color: '#D3A6E8' }}>--- Trayectoria r(t)</strong></span>
           <span>Escala 1:{Math.round(1 / scale)} m · Rotar / Zoom</span>
         </div>
-      </div>
+        </div>
+      </WebGLErrorBoundary>
     </div>
   );
 };

@@ -22,6 +22,41 @@ export interface SweepData {
   }[];
 }
 
+export interface IturP838Data {
+  standard: string;
+  method: string;
+  units: { frequency: string; rain_rate: string; gamma_R: string };
+  point: {
+    frequency_ghz: number;
+    tilt_deg: number;
+    elevation_deg: number;
+    k_H: number;
+    k_V: number;
+    alpha_H: number;
+    alpha_V: number;
+    k: number;
+    alpha: number;
+    rain_rate_mm_h: number;
+    gamma_R_db_km: number;
+    gamma_H_db_km: number;
+    gamma_V_db_km: number;
+  };
+  by_rain: { rain_rate_mm_h: number; gamma_R_db_km: number; gamma_H_db_km: number; gamma_V_db_km: number }[];
+  by_freq: { frequency_ghz: number; gamma_R_db_km: number; gamma_H_db_km: number; gamma_V_db_km: number }[];
+  p676_note: { standard: string; implemented: boolean; reason: string };
+}
+
+export interface LabScenarioResult {
+  id: string;
+  title: string;
+  question: string;
+  expected: string;
+  limit: string;
+  parameters: MiraParams;
+  summary: SimSummary;
+  rows: SimRow[];
+}
+
 export interface MiraParams {
   frequency_hz: number;
   speed_m_s: number;
@@ -50,6 +85,8 @@ export interface SimRow {
   time_s: number;
   rx_x_m?: number;
   rx_y_m?: number;
+  radial_speed_m_s?: number;
+  direction_label?: string;
   distance_m?: number;
   doppler_hz: number;
   residual_doppler_hz: number;

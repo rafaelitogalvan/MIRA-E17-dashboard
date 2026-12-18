@@ -254,13 +254,61 @@ def compute_a06_atmosphere_and_simulink() -> Dict[str, Any]:
 
 
 def build_all_atlas(current_df_hz: float = 9.0, current_k: float = 100.0) -> Dict[str, Any]:
+    a01 = {
+        **compute_a01_drift_and_sweeps(),
+        "equation_tex": r"\langle \dot{\phi} \rangle / K = \text{sgn}(r)\sqrt{r^2 - 1} \;\;(|r|>1),\quad 0 \;\;(|r|\le 1)",
+        "parameters_summary": "r = 2πΔf/K ∈ [-1,4; 1,4], barrido ida/vuelta y comparación RK4",
+        "interpretation": "Transición exacta entre enganche y deriva en |r|=1; coincidencia ida/vuelta descarta biestabilidad.",
+        "version_ref": "v0 · v1 · lit-Adler1946",
+        "test_ref": "tests/test_core.py · test_atlas_sweeps_and_archived_simulink",
+    }
+    a02 = {
+        **compute_a02_relaxation_and_ci(),
+        "equation_tex": r"\frac{d\phi}{d(Kt)} = r - \sin(\phi),\quad \lambda = -\cos(\phi_s) < 0",
+        "parameters_summary": "r = 0,5; φ0 ∈ {-1,5; 0; +1,5} rad; relajación hacia arcsin(0,5)",
+        "interpretation": "Las tres condiciones iniciales convergen al mismo equilibrio estable φ_s ≈ 0,5236 rad dentro de la región enganchada.",
+        "version_ref": "v0 · v1",
+        "test_ref": "tests/test_api_and_atlas.py · test_three_initial_conditions_converge_when_locked",
+    }
+    a03 = {
+        **compute_a03_parametric_map(current_df_hz, current_k),
+        "equation_tex": r"K = 2\pi |\Delta f| \quad (\text{frontera estática codim-1})",
+        "parameters_summary": "Δf ∈ [0; 120] Hz, K ∈ [0; 300] rad/s y punto operativo activo",
+        "interpretation": "Separa regiones de existencia de equilibrio para Δf constante; con Doppler variable requiere integración temporal.",
+        "version_ref": "v0 · v1",
+        "test_ref": "tests/test_api_and_atlas.py · test_adler_stability_and_eigenvalue",
+    }
+    a04 = {
+        **compute_a04_geometric_blockage(),
+        "equation_tex": r"r(t) = [vt,\; b],\quad \text{NLoS si } \overline{Tx\,Rx} \cap [x_1, x_2]\times[y_1, y_2] \neq \emptyset",
+        "parameters_summary": "Obstáculo (0, 50) m, semiancho 2 m, L_obs = 30 dB, barrido b ∈ [55; 150] m",
+        "interpretation": "Un menor despeje b aumenta el porcentaje del horizonte en sombra geométrica cuando el móvil pasa detrás del obstáculo.",
+        "version_ref": "v1 (Bloqueo 2D)",
+        "test_ref": "tests/test_api_and_atlas.py · test_geometric_blockage_has_loss_and_recovery",
+    }
+    a05 = {
+        **compute_a05_regimes_and_convergence(),
+        "equation_tex": r"\max_t |\phi_h(t) - \phi_{h/2}(t)| \to 0 \quad \text{al refinar } h",
+        "parameters_summary": "Regímenes r = {0,50; 0,98; 1,20}; pasos h ∈ {0,002; 0,001; 0,0005} s",
+        "interpretation": "Al acercarse a |r|→1− la relajación se desacelera (cuello de botella); la diferencia RK4 decrece monótonamente con h.",
+        "version_ref": "v0 · v1",
+        "test_ref": "tests/test_api_and_atlas.py · test_step_convergence_monotone",
+    }
+    a06 = {
+        **compute_a06_atmosphere_and_simulink(),
+        "equation_tex": r"M(d) = P_{\text{tx}} + G_{\text{tx+rx}} - L_{\text{FS}}(d) - (\gamma_g + \gamma_R)\frac{d}{1000} - S_{\text{rx}}",
+        "parameters_summary": "300 GHz, γ_g = 10,5 dB/km, lluvia γ_R ∈ {0, 10, 25, 50} dB/km + CSV legado Simulink/ode45",
+        "interpretation": "Cuantifica la caída de margen con distancia y lluvia; preserva el contraste histórico Simulink R2026b frente a ode45.",
+        "version_ref": "v1 + legado MATLAB",
+        "test_ref": "tests/test_core.py · test_distance_loss · test_rain",
+    }
     return {
-        "A01": compute_a01_drift_and_sweeps(),
-        "A02": compute_a02_relaxation_and_ci(),
-        "A03": compute_a03_parametric_map(current_df_hz, current_k),
-        "A04": compute_a04_geometric_blockage(),
-        "A05": compute_a05_regimes_and_convergence(),
-        "A06": compute_a06_atmosphere_and_simulink(),
+        "A01": a01,
+        "A02": a02,
+        "A03": a03,
+        "A04": a04,
+        "A05": a05,
+        "A06": a06,
     }
 
 

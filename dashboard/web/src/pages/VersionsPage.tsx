@@ -6,7 +6,8 @@ import { useMiraStore } from '../store/useMiraStore';
 import type { CompareResponse } from '../types/mira';
 
 export const VersionsPage: React.FC = () => {
-  const { versionsList, params } = useMiraStore();
+  const { versionsList, params, literatureData } = useMiraStore();
+  const lit = literatureData as Record<string, any> | null;
   const [leftId, setLeftId] = useState('v0');
   const [rightId, setRightId] = useState('v1');
   const [cmp, setCmp] = useState<CompareResponse | null>(null);
@@ -180,6 +181,20 @@ export const VersionsPage: React.FC = () => {
           />
         </div>
       )}
+
+      {/* Referencia bibliográfica reproducible */}
+      <div className="mira-card" style={{ padding: 12 }}>
+        <div className="mira-section-label">Referencia Bibliográfica Reproducible (lit-Adler1946)</div>
+        <div className="mira-small">
+          <strong>Cita APA:</strong> {lit?.primary_model?.citation_apa ?? 'Adler, R. (1946). A study of locking phenomena in oscillators. Proceedings of the IRE, 34(6), 351–357.'}
+        </div>
+        {lit?.primary_model?.reproduction_test && (
+          <div className="mira-subbox tabular" style={{ marginTop: 8, fontSize: 11.5 }}>
+            <strong>Verificación analítica vs RK4 ({lit.primary_model.reproduction_test.points_count} puntos en r ∈ [-0,9; 0,9]):</strong>{' '}
+            error máx = {Number(lit.primary_model.reproduction_test.max_abs_error_rad).toExponential(3)} rad · tolerancia &lt; 1e-8 rad · Script: <code>p2_atlas/adler_reference.py</code>
+          </div>
+        )}
+      </div>
     </div>
   );
 };

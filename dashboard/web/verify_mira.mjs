@@ -7,22 +7,24 @@ const OUT_DIR = process.env.MIRA_SHOTS_DIR || path.resolve('../../results/screen
 fs.mkdirSync(OUT_DIR, { recursive: true });
 
 const ROUTES = [
+  { id: '00-inicio', path: '/inicio', waitPlot: false },
   { id: '01-escena', path: '/escena', waitPlot: false },
-  { id: '02-temporal', path: '/temporal', waitPlot: true },
-  { id: '02b-atmosfera', path: '/atmosfera', waitPlot: true },
-  { id: '03-atlas', path: '/atlas', waitPlot: true },
-  { id: '04-versiones', path: '/versiones', waitPlot: true },
-  { id: '05-literatura', path: '/literatura', waitPlot: true },
-  { id: '06-metricas', path: '/metricas', waitPlot: true },
-  { id: '07-trl', path: '/trl', waitPlot: false },
-  { id: '08-sustentacion', path: '/sustentacion', waitPlot: false },
+  { id: '02-geometria', path: '/geometria', waitPlot: true },
+  { id: '03-atmosfera', path: '/atmosfera', waitPlot: true },
+  { id: '04-sincronizacion', path: '/sincronizacion', waitPlot: true },
+  { id: '05-versiones', path: '/versiones', waitPlot: true },
+  { id: '06-atlas', path: '/atlas', waitPlot: true },
+  { id: '07-metricas', path: '/metricas', waitPlot: true },
+  { id: '08-trl', path: '/trl', waitPlot: false },
+  { id: '09-laboratorio', path: '/laboratorio', waitPlot: true },
+  { id: '10-ciencia-abierta', path: '/ciencia-abierta', waitPlot: false },
 ];
 
 async function waitBootstrapped(page) {
   await page.waitForFunction(() => {
     const readout = document.querySelector('.mira-timeline-readout');
-    const faro = document.querySelector('.mira-faro-box');
-    return Boolean(readout && readout.textContent?.includes('t =') && faro && faro.textContent && faro.textContent.length > 30);
+    const title = document.querySelector('.mira-hero-title');
+    return Boolean(readout && readout.textContent?.includes('t =') && title && title.textContent && title.textContent.length > 5);
   }, { timeout: 15000 });
 }
 
@@ -97,7 +99,7 @@ for (const [w, h] of [[800, 600], [1920, 1080]]) {
   await page.setViewportSize({ width: w, height: h });
   await page.goto(`${BASE_URL}/escena`, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await waitBootstrapped(page);
-  for (const r of [ROUTES[0], ROUTES[1]]) {
+  for (const r of [ROUTES[1], ROUTES[3]]) {
     await page.locator(`a.mira-rail-link[href="${r.path}"]`).click();
     await waitReady(page, r.waitPlot);
     const scrollX = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -129,9 +131,15 @@ const has3dCanvas = await page.evaluate(() => {
 });
 await page.screenshot({ path: path.join(OUT_DIR, '10-escena-3d_1366x768.png'), fullPage: false });
 
-// 2b) Cambiar a Tren 3D
+// 2b) Cambiar cámara Superior / Lateral y Tren 3D
+await page.getByRole('button', { name: 'Superior', exact: true }).click();
+await page.waitForTimeout(500);
+await page.screenshot({ path: path.join(OUT_DIR, '11-escena-superior_1366x768.png'), fullPage: false });
+await page.getByRole('button', { name: 'Lateral', exact: true }).click();
+await page.waitForTimeout(500);
+await page.getByRole('button', { name: 'Perspectiva', exact: true }).click();
 await page.getByRole('button', { name: /Tren 3D/i }).click();
-await page.waitForTimeout(700);
+await page.waitForTimeout(600);
 await page.screenshot({ path: path.join(OUT_DIR, '12-escena-tren3d_1366x768.png'), fullPage: false });
 await page.getByRole('button', { name: /Avión 3D/i }).click();
 
@@ -165,13 +173,14 @@ await selects.nth(1).selectOption('v1');
 await page.waitForTimeout(500);
 const compareZeroOk = await page.evaluate(() => /0\.000e\+0/.test(document.body.innerText));
 
-// 6) Probar Modo Sustentación guiado
-await page.locator('a.mira-rail-link[href="/sustentacion"]').click();
+// 6) Probar Modo Sustentación guiado desde botón Demo Guiada
+await page.getByRole('button', { name: /Demo Guiada/i }).click();
+await page.waitForSelector('button:has-text("Siguiente")', { timeout: 10000 });
 await waitReady(page, false);
 await page.getByRole('button', { name: /Siguiente/i }).click();
 await page.waitForTimeout(500);
 const guidedAdvanced = await page.evaluate(() => /Escenario 2\/6/.test(document.body.innerText));
-await page.screenshot({ path: path.join(OUT_DIR, '11-sustentacion-paso2_1366x768.png'), fullPage: false });
+await page.screenshot({ path: path.join(OUT_DIR, '14-sustentacion-paso2_1366x768.png'), fullPage: false });
 
 await browser.close();
 
