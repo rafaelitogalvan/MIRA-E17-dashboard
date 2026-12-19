@@ -18,12 +18,12 @@
   «Imaginen un enlace 6G a trescientos gigahercios hablando en plena lluvia con un tren o un avión rápido. Cada onda mide apenas un milímetro. Si solo calculan si llega señal fuerte, pueden diseñar un enlace con potencia de sobra que igual se desconecte porque la velocidad rompe el sincronismo.»
 - *Tip para Sheyla:* Arranca mirando al público. Haz una pausa breve antes de «porque la velocidad rompe el sincronismo».
 
-### L02 (0:20–0:40) · Pregunta Faro aprobada, métricas operativas y contraste E18
+### L02 (0:20–0:40) · Pregunta Faro aprobada y decisión operativa
 - **Shark objetivo:** Shark Faro
-- **Visual:** Pregunta Faro aprobada intacta + métricas operativas (`K` y `b`) + usuario que decide + contraste explícito con caso primo E18 (`HORIZON` 26 GHz fijo)
-- **Guion hablado (52 pal.):**
-  «Nuestra Pregunta Faro es cómo modelar un radioenlace móvil de alta frecuencia para saber bajo qué movimiento, atmósfera y geometría se sostiene la sincronización y llega potencia suficiente. Operacionalizamos la decisión con ganancia de lazo K y distancia b para el planificador 6G, contrastando frente al enlace fijo E18.»
-- *Tip para Sheyla:* Señala claramente las dos perillas (`K` y `b`) y menciona el contraste con `E18 HORIZON`.
+- **Visual:** Pregunta Faro aprobada intacta + usuario que decide + métricas operativas (`K` y `b`) + alcance físico sub-THz integrado
+- **Guion hablado (49 pal.):**
+  «Nuestra Pregunta Faro es cómo modelar un radioenlace móvil de alta frecuencia para saber bajo qué movimiento, atmósfera y geometría se mantiene la sincronización y llega suficiente potencia. Con la ganancia de lazo K y la distancia b, quien planifica el enlace decide su diseño antes de instalar.»
+- *Tip para Sheyla:* Señala claramente al usuario que decide y las dos métricas operativas (`K` y `b`).
 
 ### L03 (0:40–1:00) · El pedido al Council: 75 HMP por el 15 % del Roadmap
 - **Shark objetivo:** Shark Capital *(Operador de telecomunicaciones con fondo 6G)*
