@@ -13,16 +13,16 @@
 
 ### L01 (0:00–0:20) · Gancho: a 300 GHz el enlace puede fallar aunque sobre potencia
 - **Shark objetivo:** Shark Faro *(Planificador de red regional 6G)*
-- **Visual:** Portada cinematográfica 300 GHz en cañón urbano costero bajo lluvia hacia tren y avión (`mira_pitch_cover.jpg`)
+- **Visual:** Portada oficial de MIRA con vehículo móvil en vía costera bajo lluvia y haz sub-THz desde torre en azotea (`image1.png`)
 - **Guion hablado (49 pal.):**
   «Imaginen un enlace 6G a trescientos gigahercios hablando en plena lluvia con un tren o un avión rápido. Cada onda mide apenas un milímetro. Si solo calculan si llega señal fuerte, pueden diseñar un enlace con potencia de sobra que igual se desconecte porque la velocidad rompe el sincronismo.»
 - *Tip para Sheyla:* Arranca mirando al público. Haz una pausa breve antes de «porque la velocidad rompe el sincronismo».
 
-### L02 (0:20–0:40) · Pregunta Faro acotada y quien decide (cierra Discrepancia #1 y #3)
+### L02 (0:20–0:40) · Pregunta Faro aprobada, métricas operativas y contraste E18
 - **Shark objetivo:** Shark Faro
-- **Visual:** Pregunta Faro exacta con las 2 perillas (`K` y `b`) + usuario que decide + contraste explícito con caso primo E18 (`HORIZON` 26 GHz fijo)
-- **Guion hablado (51 pal.):**
-  «Mi Pregunta Faro para el Tanque es concreta: ¿qué ganancia de lazo K y qué distancia máxima b garantizan potencia suficiente y enganche de fase a trescientos gigahercios bajo lluvia y movilidad? Quien decide es el planificador de red 6G, contrastando nuestro caso móvil frente al enlace fijo E18.»
+- **Visual:** Pregunta Faro aprobada intacta + métricas operativas (`K` y `b`) + usuario que decide + contraste explícito con caso primo E18 (`HORIZON` 26 GHz fijo)
+- **Guion hablado (52 pal.):**
+  «Nuestra Pregunta Faro es cómo modelar un radioenlace móvil de alta frecuencia para saber bajo qué movimiento, atmósfera y geometría se sostiene la sincronización y llega potencia suficiente. Operacionalizamos la decisión con ganancia de lazo K y distancia b para el planificador 6G, contrastando frente al enlace fijo E18.»
 - *Tip para Sheyla:* Señala claramente las dos perillas (`K` y `b`) y menciona el contraste con `E18 HORIZON`.
 
 ### L03 (0:40–1:00) · El pedido al Council: 75 HMP por el 15 % del Roadmap
