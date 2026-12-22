@@ -1,11 +1,13 @@
 {
   "title": "MIRA E17: Modelado e Ingeniería de Radioenlaces Avanzados (Sub-THz 300 GHz)",
   "upload_type": "software",
-  "version": "2.0.0",
-  "description": "Paquete técnico-científico abierto para simulación de radioenlaces móviles sub-THz (300 GHz): propagación con atenuación por lluvia ITU-R P.838-3, validación experimental real con el dataset de la Universidad de Niigata (154/300 GHz, arXiv:2509.10752), sincronización de fase Adler (1946) y visor 3D CAD interactivo.",
+  "version": "2.1.0",
+  "publication_date": "2026-12-22",
+  "language": "spa",
+  "description": "Paquete técnico-científico abierto MIRA v2.1.0 (cierre W3-3 · due diligence LLM Council) para simulación de radioenlaces móviles sub-THz (300 GHz): atenuación por lluvia ITU-R P.838-3, sensibilidad de gases ITU-R P.676-13 acotada (5–40 dB/km), contraste experimental real con el dataset de la Universidad de Niigata (30 posiciones, 23 LoS y 29 válidas a 300 GHz, arXiv:2509.10752), prototipo K(SNR) sobre la frontera SNIC de Adler (1946), control FPIC, semáforo de decisión operativa y visor 3D CAD interactivo.",
   "creators": [
     {
-      "name": "Castañeda Rubio, Sheyla",
+      "name": "Castañeda Rubio, Sheyla Margarita",
       "affiliation": "Universidad del Magdalena · Maestría en Ingeniería (M&S 2026-II)"
     },
     {
@@ -19,6 +21,8 @@
     "300 GHz",
     "mobile radio link",
     "Adler phase locking",
+    "K(SNR)",
+    "FPIC",
     "ITU-R P.838-3",
     "Niigata dataset",
     "modeling and simulation"

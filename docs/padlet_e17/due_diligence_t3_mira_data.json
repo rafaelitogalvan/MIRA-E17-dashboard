@@ -1,0 +1,1057 @@
+{
+  "niigata": {
+    "total_positions": 30,
+    "los_count": 23,
+    "nlos_count": 7,
+    "valid_154_ghz": 30,
+    "valid_300_ghz": 29,
+    "excluded_300_ghz": [
+      "Rx26"
+    ],
+    "bias_los_300_vs_fspl_db": -3.016,
+    "rmse_los_300_vs_fspl_db": 3.121,
+    "rmse_los_154_vs_fspl_db": 2.755
+  },
+  "gamma_r_300ghz_h": {
+    "0": 0.0,
+    "5": 4.49,
+    "25": 12.36,
+    "50": 19.12,
+    "100": 29.59
+  },
+  "gas_sensitivity_matrix": [
+    {
+      "gas_db_km": 5.0,
+      "by_rain": {
+        "0": {
+          "gamma_R_db_km": 0.0,
+          "margin_100m_db": 27.51,
+          "d_max_m": 1235.1
+        },
+        "5": {
+          "gamma_R_db_km": 4.49,
+          "margin_100m_db": 27.06,
+          "d_max_m": 920.3
+        },
+        "25": {
+          "gamma_R_db_km": 12.36,
+          "margin_100m_db": 26.27,
+          "d_max_m": 665.3
+        },
+        "50": {
+          "gamma_R_db_km": 19.12,
+          "margin_100m_db": 25.6,
+          "d_max_m": 548.4
+        },
+        "100": {
+          "gamma_R_db_km": 29.59,
+          "margin_100m_db": 24.55,
+          "d_max_m": 438.6
+        }
+      }
+    },
+    {
+      "gas_db_km": 10.5,
+      "by_rain": {
+        "0": {
+          "gamma_R_db_km": 0.0,
+          "margin_100m_db": 26.96,
+          "d_max_m": 874.1
+        },
+        "5": {
+          "gamma_R_db_km": 4.49,
+          "margin_100m_db": 26.51,
+          "d_max_m": 722.7
+        },
+        "25": {
+          "gamma_R_db_km": 12.36,
+          "margin_100m_db": 25.72,
+          "d_max_m": 566.4
+        },
+        "50": {
+          "gamma_R_db_km": 19.12,
+          "margin_100m_db": 25.05,
+          "d_max_m": 483.5
+        },
+        "100": {
+          "gamma_R_db_km": 29.59,
+          "margin_100m_db": 24.0,
+          "d_max_m": 398.9
+        }
+      }
+    },
+    {
+      "gas_db_km": 20.0,
+      "by_rain": {
+        "0": {
+          "gamma_R_db_km": 0.0,
+          "margin_100m_db": 26.01,
+          "d_max_m": 613.0
+        },
+        "5": {
+          "gamma_R_db_km": 4.49,
+          "margin_100m_db": 25.56,
+          "d_max_m": 543.4
+        },
+        "25": {
+          "gamma_R_db_km": 12.36,
+          "margin_100m_db": 24.77,
+          "d_max_m": 457.4
+        },
+        "50": {
+          "gamma_R_db_km": 19.12,
+          "margin_100m_db": 24.1,
+          "d_max_m": 405.3
+        },
+        "100": {
+          "gamma_R_db_km": 29.59,
+          "margin_100m_db": 23.05,
+          "d_max_m": 347.0
+        }
+      }
+    },
+    {
+      "gas_db_km": 30.0,
+      "by_rain": {
+        "0": {
+          "gamma_R_db_km": 0.0,
+          "margin_100m_db": 25.01,
+          "d_max_m": 479.7
+        },
+        "5": {
+          "gamma_R_db_km": 4.49,
+          "margin_100m_db": 24.56,
+          "d_max_m": 439.4
+        },
+        "25": {
+          "gamma_R_db_km": 12.36,
+          "margin_100m_db": 23.77,
+          "d_max_m": 384.9
+        },
+        "50": {
+          "gamma_R_db_km": 19.12,
+          "margin_100m_db": 23.1,
+          "d_max_m": 349.1
+        },
+        "100": {
+          "gamma_R_db_km": 29.59,
+          "margin_100m_db": 22.05,
+          "d_max_m": 306.7
+        }
+      }
+    },
+    {
+      "gas_db_km": 40.0,
+      "by_rain": {
+        "0": {
+          "gamma_R_db_km": 0.0,
+          "margin_100m_db": 24.01,
+          "d_max_m": 399.5
+        },
+        "5": {
+          "gamma_R_db_km": 4.49,
+          "margin_100m_db": 23.56,
+          "d_max_m": 372.7
+        },
+        "25": {
+          "gamma_R_db_km": 12.36,
+          "margin_100m_db": 22.77,
+          "d_max_m": 334.6
+        },
+        "50": {
+          "gamma_R_db_km": 19.12,
+          "margin_100m_db": 22.1,
+          "d_max_m": 308.3
+        },
+        "100": {
+          "gamma_R_db_km": 29.59,
+          "margin_100m_db": 21.05,
+          "d_max_m": 275.9
+        }
+      }
+    }
+  ],
+  "k_snr_esc3": {
+    "core_min_margin_db": -23.0577,
+    "step_a_const_k": {
+      "min_margin_db": -23.0577,
+      "k_eff_min_rad_s": 100.0,
+      "k_eff_max_rad_s": 100.0,
+      "max_r_eff": 0.5649,
+      "peak_abs_phi_rad": 0.596,
+      "phase_slips": 0,
+      "lost_lock": false,
+      "phi_final_rad": -0.596,
+      "series_sample": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          -1.95,
+          0.5793
+        ],
+        [
+          -1.9,
+          0.5706
+        ],
+        [
+          -1.85,
+          0.554
+        ],
+        [
+          -1.8,
+          0.5375
+        ],
+        [
+          -1.75,
+          0.5211
+        ],
+        [
+          -1.7,
+          0.5049
+        ],
+        [
+          -1.65,
+          0.4889
+        ],
+        [
+          -1.6,
+          0.4729
+        ],
+        [
+          -1.55,
+          0.4571
+        ],
+        [
+          -1.5,
+          0.4414
+        ],
+        [
+          -1.45,
+          0.4259
+        ],
+        [
+          -1.4,
+          0.4104
+        ],
+        [
+          -1.35,
+          0.3951
+        ],
+        [
+          -1.3,
+          0.3798
+        ],
+        [
+          -1.25,
+          0.3646
+        ],
+        [
+          -1.2,
+          0.3495
+        ],
+        [
+          -1.15,
+          0.3345
+        ],
+        [
+          -1.1,
+          0.3196
+        ],
+        [
+          -1.05,
+          0.3047
+        ],
+        [
+          -1.0,
+          0.29
+        ],
+        [
+          -0.95,
+          0.2752
+        ],
+        [
+          -0.9,
+          0.2606
+        ],
+        [
+          -0.85,
+          0.246
+        ],
+        [
+          -0.8,
+          0.2314
+        ],
+        [
+          -0.75,
+          0.2169
+        ],
+        [
+          -0.7,
+          0.2024
+        ],
+        [
+          -0.65,
+          0.188
+        ],
+        [
+          -0.6,
+          0.1736
+        ],
+        [
+          -0.55,
+          0.1593
+        ],
+        [
+          -0.5,
+          0.145
+        ],
+        [
+          -0.45,
+          0.1307
+        ],
+        [
+          -0.4,
+          0.1164
+        ],
+        [
+          -0.35,
+          0.1022
+        ],
+        [
+          -0.3,
+          0.088
+        ],
+        [
+          -0.25,
+          0.0738
+        ],
+        [
+          -0.2,
+          0.0596
+        ],
+        [
+          -0.15,
+          0.0454
+        ],
+        [
+          -0.1,
+          0.0313
+        ],
+        [
+          -0.05,
+          0.0171
+        ],
+        [
+          0.0,
+          0.003
+        ],
+        [
+          0.05,
+          -0.0112
+        ],
+        [
+          0.1,
+          -0.0253
+        ],
+        [
+          0.15,
+          -0.0395
+        ],
+        [
+          0.2,
+          -0.0536
+        ],
+        [
+          0.25,
+          -0.0678
+        ],
+        [
+          0.3,
+          -0.082
+        ],
+        [
+          0.35,
+          -0.0962
+        ],
+        [
+          0.4,
+          -0.1104
+        ],
+        [
+          0.45,
+          -0.1246
+        ],
+        [
+          0.5,
+          -0.1389
+        ],
+        [
+          0.55,
+          -0.1532
+        ],
+        [
+          0.6,
+          -0.1675
+        ],
+        [
+          0.65,
+          -0.1819
+        ],
+        [
+          0.7,
+          -0.1962
+        ],
+        [
+          0.75,
+          -0.2107
+        ],
+        [
+          0.8,
+          -0.2251
+        ],
+        [
+          0.85,
+          -0.2397
+        ],
+        [
+          0.9,
+          -0.2542
+        ],
+        [
+          0.95,
+          -0.2688
+        ],
+        [
+          1.0,
+          -0.2835
+        ],
+        [
+          1.05,
+          -0.2982
+        ],
+        [
+          1.1,
+          -0.313
+        ],
+        [
+          1.15,
+          -0.3279
+        ],
+        [
+          1.2,
+          -0.3428
+        ],
+        [
+          1.25,
+          -0.3579
+        ],
+        [
+          1.3,
+          -0.373
+        ],
+        [
+          1.35,
+          -0.3881
+        ],
+        [
+          1.4,
+          -0.4034
+        ],
+        [
+          1.45,
+          -0.4188
+        ],
+        [
+          1.5,
+          -0.4343
+        ],
+        [
+          1.55,
+          -0.4498
+        ],
+        [
+          1.6,
+          -0.4655
+        ],
+        [
+          1.65,
+          -0.4813
+        ],
+        [
+          1.7,
+          -0.4973
+        ],
+        [
+          1.75,
+          -0.5133
+        ],
+        [
+          1.8,
+          -0.5296
+        ],
+        [
+          1.85,
+          -0.5459
+        ],
+        [
+          1.9,
+          -0.5624
+        ],
+        [
+          1.95,
+          -0.5791
+        ],
+        [
+          2.0,
+          -0.596
+        ]
+      ]
+    },
+    "step_b_k_snr": {
+      "min_margin_db": -23.0577,
+      "k_eff_min_rad_s": 0.4921,
+      "k_eff_max_rad_s": 0.4941,
+      "max_r_eff": 114.7772,
+      "peak_abs_phi_rad": 56.6229,
+      "phase_slips": 9,
+      "lost_lock": true,
+      "phi_final_rad": 0.1912,
+      "series_sample": [
+        [
+          -2.0,
+          0.0
+        ],
+        [
+          -1.95,
+          2.7726
+        ],
+        [
+          -1.9,
+          5.507
+        ],
+        [
+          -1.85,
+          8.1465
+        ],
+        [
+          -1.8,
+          10.7254
+        ],
+        [
+          -1.75,
+          13.2437
+        ],
+        [
+          -1.7,
+          15.6634
+        ],
+        [
+          -1.65,
+          18.0483
+        ],
+        [
+          -1.6,
+          20.3383
+        ],
+        [
+          -1.55,
+          22.5544
+        ],
+        [
+          -1.5,
+          24.7303
+        ],
+        [
+          -1.45,
+          26.8033
+        ],
+        [
+          -1.4,
+          28.8088
+        ],
+        [
+          -1.35,
+          30.7739
+        ],
+        [
+          -1.3,
+          32.6413
+        ],
+        [
+          -1.25,
+          34.4261
+        ],
+        [
+          -1.2,
+          36.1733
+        ],
+        [
+          -1.15,
+          37.849
+        ],
+        [
+          -1.1,
+          39.4224
+        ],
+        [
+          -1.05,
+          40.9293
+        ],
+        [
+          -1.0,
+          42.396
+        ],
+        [
+          -0.95,
+          43.7929
+        ],
+        [
+          -0.9,
+          45.0913
+        ],
+        [
+          -0.85,
+          46.3065
+        ],
+        [
+          -0.8,
+          47.4686
+        ],
+        [
+          -0.75,
+          48.5839
+        ],
+        [
+          -0.7,
+          49.6315
+        ],
+        [
+          -0.65,
+          50.5904
+        ],
+        [
+          -0.6,
+          51.4586
+        ],
+        [
+          -0.55,
+          52.2486
+        ],
+        [
+          -0.5,
+          52.9747
+        ],
+        [
+          -0.45,
+          53.6451
+        ],
+        [
+          -0.4,
+          54.2597
+        ],
+        [
+          -0.35,
+          54.813
+        ],
+        [
+          -0.3,
+          55.2978
+        ],
+        [
+          -0.25,
+          55.7087
+        ],
+        [
+          -0.2,
+          56.0429
+        ],
+        [
+          -0.15,
+          56.3001
+        ],
+        [
+          -0.1,
+          56.4814
+        ],
+        [
+          -0.05,
+          56.5884
+        ],
+        [
+          0.0,
+          56.6229
+        ],
+        [
+          0.05,
+          56.5867
+        ],
+        [
+          0.1,
+          56.4816
+        ],
+        [
+          0.15,
+          56.3091
+        ],
+        [
+          0.2,
+          56.0707
+        ],
+        [
+          0.25,
+          55.7675
+        ],
+        [
+          0.3,
+          55.3993
+        ],
+        [
+          0.35,
+          54.9642
+        ],
+        [
+          0.4,
+          54.4581
+        ],
+        [
+          0.45,
+          53.8745
+        ],
+        [
+          0.5,
+          53.2067
+        ],
+        [
+          0.55,
+          52.4517
+        ],
+        [
+          0.6,
+          51.6156
+        ],
+        [
+          0.65,
+          50.7136
+        ],
+        [
+          0.7,
+          49.7601
+        ],
+        [
+          0.75,
+          48.7554
+        ],
+        [
+          0.8,
+          47.681
+        ],
+        [
+          0.85,
+          46.5145
+        ],
+        [
+          0.9,
+          45.256
+        ],
+        [
+          0.95,
+          43.9353
+        ],
+        [
+          1.0,
+          42.5724
+        ],
+        [
+          1.05,
+          41.1431
+        ],
+        [
+          1.1,
+          39.614
+        ],
+        [
+          1.15,
+          38.0043
+        ],
+        [
+          1.2,
+          36.3546
+        ],
+        [
+          1.25,
+          34.6411
+        ],
+        [
+          1.3,
+          32.8238
+        ],
+        [
+          1.35,
+          30.9419
+        ],
+        [
+          1.4,
+          29.0199
+        ],
+        [
+          1.45,
+          27.0013
+        ],
+        [
+          1.5,
+          24.9025
+        ],
+        [
+          1.55,
+          22.7675
+        ],
+        [
+          1.6,
+          20.5361
+        ],
+        [
+          1.65,
+          18.2307
+        ],
+        [
+          1.7,
+          15.8837
+        ],
+        [
+          1.75,
+          13.431
+        ],
+        [
+          1.8,
+          10.9312
+        ],
+        [
+          1.85,
+          8.3581
+        ],
+        [
+          1.9,
+          5.6983
+        ],
+        [
+          1.95,
+          2.9969
+        ],
+        [
+          2.0,
+          0.1912
+        ]
+      ]
+    },
+    "hysteresis_roundtrip_rad_s": 0.0,
+    "clear_sky_open": {
+      "min_margin_db": 26.5393,
+      "k_eff_min_rad_s": 100.0,
+      "k_eff_max_rad_s": 100.0,
+      "max_r_eff": 0.542,
+      "peak_abs_phi_rad": 0.5721,
+      "phase_slips": 0,
+      "lost_lock": false,
+      "phi_final_rad": -0.5721
+    },
+    "clear_sky_k_snr": {
+      "min_margin_db": 26.5393,
+      "k_eff_min_rad_s": 99.7786,
+      "k_eff_max_rad_s": 99.799,
+      "max_r_eff": 0.5432,
+      "peak_abs_phi_rad": 0.5735,
+      "phase_slips": 0,
+      "lost_lock": false,
+      "phi_final_rad": -0.5735
+    }
+  },
+  "control_comparison": {
+    "nominal_h_2_60": {
+      "r": 0.5,
+      "h": 2.6,
+      "open_final_err": 0.4476,
+      "piecewise_final_err": 0.0,
+      "fpic_final_err": 0.0,
+      "piecewise_tail_amp": 5e-06,
+      "fpic_tail_amp": 0.0
+    },
+    "refinement_h_1_30": {
+      "r": 0.5,
+      "h": 1.3,
+      "open_final_err": 0.0,
+      "piecewise_final_err": 0.0,
+      "fpic_final_err": 0.0,
+      "piecewise_tail_amp": 0.0,
+      "fpic_tail_amp": 0.0
+    }
+  },
+  "semaphore_faro": [
+    {
+      "v_m_s": 3.0,
+      "speed_label": "Baja (11 km/h · peatonal/barco lento)",
+      "rain_mm_h": 0.0,
+      "rain_label": "Sin lluvia",
+      "d_safe_nom_m": 874.0,
+      "d_safe_range_m": "399–1235 m",
+      "k_req_const_rad_s": 188.6,
+      "k_req_snr0_rad_s": 377.3,
+      "status": "VERDE"
+    },
+    {
+      "v_m_s": 3.0,
+      "speed_label": "Baja (11 km/h · peatonal/barco lento)",
+      "rain_mm_h": 5.0,
+      "rain_label": "Lluvia moderada (5 mm/h)",
+      "d_safe_nom_m": 723.0,
+      "d_safe_range_m": "373–920 m",
+      "k_req_const_rad_s": 188.6,
+      "k_req_snr0_rad_s": 377.3,
+      "status": "VERDE"
+    },
+    {
+      "v_m_s": 3.0,
+      "speed_label": "Baja (11 km/h · peatonal/barco lento)",
+      "rain_mm_h": 25.0,
+      "rain_label": "Aguacero Caribe (25 mm/h)",
+      "d_safe_nom_m": 566.0,
+      "d_safe_range_m": "335–665 m",
+      "k_req_const_rad_s": 188.6,
+      "k_req_snr0_rad_s": 377.3,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 3.0,
+      "speed_label": "Baja (11 km/h · peatonal/barco lento)",
+      "rain_mm_h": 50.0,
+      "rain_label": "Aguacero fuerte (50 mm/h)",
+      "d_safe_nom_m": 483.0,
+      "d_safe_range_m": "308–548 m",
+      "k_req_const_rad_s": 188.6,
+      "k_req_snr0_rad_s": 377.3,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 3.0,
+      "speed_label": "Baja (11 km/h · peatonal/barco lento)",
+      "rain_mm_h": 100.0,
+      "rain_label": "Tormenta extrema (100 mm/h)",
+      "d_safe_nom_m": 399.0,
+      "d_safe_range_m": "276–439 m",
+      "k_req_const_rad_s": 188.6,
+      "k_req_snr0_rad_s": 377.3,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 10.0,
+      "speed_label": "Urbana (36 km/h · vehículo)",
+      "rain_mm_h": 0.0,
+      "rain_label": "Sin lluvia",
+      "d_safe_nom_m": 874.0,
+      "d_safe_range_m": "399–1235 m",
+      "k_req_const_rad_s": 628.8,
+      "k_req_snr0_rad_s": 1257.5,
+      "status": "VERDE"
+    },
+    {
+      "v_m_s": 10.0,
+      "speed_label": "Urbana (36 km/h · vehículo)",
+      "rain_mm_h": 5.0,
+      "rain_label": "Lluvia moderada (5 mm/h)",
+      "d_safe_nom_m": 723.0,
+      "d_safe_range_m": "373–920 m",
+      "k_req_const_rad_s": 628.8,
+      "k_req_snr0_rad_s": 1257.5,
+      "status": "VERDE"
+    },
+    {
+      "v_m_s": 10.0,
+      "speed_label": "Urbana (36 km/h · vehículo)",
+      "rain_mm_h": 25.0,
+      "rain_label": "Aguacero Caribe (25 mm/h)",
+      "d_safe_nom_m": 566.0,
+      "d_safe_range_m": "335–665 m",
+      "k_req_const_rad_s": 628.8,
+      "k_req_snr0_rad_s": 1257.5,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 10.0,
+      "speed_label": "Urbana (36 km/h · vehículo)",
+      "rain_mm_h": 50.0,
+      "rain_label": "Aguacero fuerte (50 mm/h)",
+      "d_safe_nom_m": 483.0,
+      "d_safe_range_m": "308–548 m",
+      "k_req_const_rad_s": 628.8,
+      "k_req_snr0_rad_s": 1257.5,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 10.0,
+      "speed_label": "Urbana (36 km/h · vehículo)",
+      "rain_mm_h": 100.0,
+      "rain_label": "Tormenta extrema (100 mm/h)",
+      "d_safe_nom_m": 399.0,
+      "d_safe_range_m": "276–439 m",
+      "k_req_const_rad_s": 628.8,
+      "k_req_snr0_rad_s": 1257.5,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 30.0,
+      "speed_label": "Alta (108 km/h · tren rápido)",
+      "rain_mm_h": 0.0,
+      "rain_label": "Sin lluvia",
+      "d_safe_nom_m": 874.0,
+      "d_safe_range_m": "399–1235 m",
+      "k_req_const_rad_s": 1886.3,
+      "k_req_snr0_rad_s": 3772.5,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 30.0,
+      "speed_label": "Alta (108 km/h · tren rápido)",
+      "rain_mm_h": 5.0,
+      "rain_label": "Lluvia moderada (5 mm/h)",
+      "d_safe_nom_m": 723.0,
+      "d_safe_range_m": "373–920 m",
+      "k_req_const_rad_s": 1886.3,
+      "k_req_snr0_rad_s": 3772.5,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 30.0,
+      "speed_label": "Alta (108 km/h · tren rápido)",
+      "rain_mm_h": 25.0,
+      "rain_label": "Aguacero Caribe (25 mm/h)",
+      "d_safe_nom_m": 566.0,
+      "d_safe_range_m": "335–665 m",
+      "k_req_const_rad_s": 1886.3,
+      "k_req_snr0_rad_s": 3772.5,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 30.0,
+      "speed_label": "Alta (108 km/h · tren rápido)",
+      "rain_mm_h": 50.0,
+      "rain_label": "Aguacero fuerte (50 mm/h)",
+      "d_safe_nom_m": 483.0,
+      "d_safe_range_m": "308–548 m",
+      "k_req_const_rad_s": 1886.3,
+      "k_req_snr0_rad_s": 3772.5,
+      "status": "AMARILLO"
+    },
+    {
+      "v_m_s": 30.0,
+      "speed_label": "Alta (108 km/h · tren rápido)",
+      "rain_mm_h": 100.0,
+      "rain_label": "Tormenta extrema (100 mm/h)",
+      "d_safe_nom_m": 399.0,
+      "d_safe_range_m": "276–439 m",
+      "k_req_const_rad_s": 1886.3,
+      "k_req_snr0_rad_s": 3772.5,
+      "status": "AMARILLO"
+    }
+  ]
+}
